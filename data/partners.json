@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "name": "Maersk Line",
+    "status": "Active",
+    "contactName": "John Smith",
+    "contactEmail": "john.smith@maersk.com",
+    "accessRole": "Admin",
+    "subscriptions": [
+      {
+        "messageType": "COPARN",
+        "status": "Active",
+        "dateSubscribed": "2024-01-15"
+      },
+      {
+        "messageType": "CODECO",
+        "status": "Active",
+        "dateSubscribed": "2024-01-15"
+      }
+    ],
+    "uatProgress": {
+      "completed": 4,
+      "required": 4,
+      "percentage": 100
+    },
+    "goLiveStatus": "Approved",
+    "dateRegistered": "2024-01-15",
+    "auditTrail": [
+      {
+        "action": "Registration Submitted",
+        "timestamp": "2024-01-15T09:00:00Z",
+        "user": "System"
+      },
+      {
+        "action": "UAT Completed",
+        "timestamp": "2024-01-20T14:30:00Z",
+        "user": "John Smith"
+      },
+      {
+        "action": "Go-Live Approved",
+        "timestamp": "2024-01-22T10:15:00Z",
+        "user": "Admin"
+      }
+    ]
+  }
+]

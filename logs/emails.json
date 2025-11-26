@@ -1,0 +1,68 @@
+[
+  {
+    "timestamp": "2025-11-26T12:06:32.537Z",
+    "type": "new_registration",
+    "to": "aaron@despq.com",
+    "data": {
+      "companyName": "Email Test Co",
+      "contactEmail": "john@emailtest.com",
+      "contactName": "John Test",
+      "selectedMessageTypes": [
+        "COPARN"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-26T12:52:59.587Z",
+    "type": "new_registration",
+    "to": "aaron@despq.com",
+    "data": {
+      "companyName": "Manual Test Company",
+      "contactEmail": "manual.tester@test.com",
+      "contactName": "Manual Tester",
+      "selectedMessageTypes": [
+        "COPARN",
+        "CUSDEC"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-26T12:54:20.952Z",
+    "type": "new_registration",
+    "to": "aaron@despaq.com",
+    "data": {
+      "companyName": "DespAQ Test Co",
+      "contactEmail": "aaron.test@despaq.com",
+      "contactName": "Aaron Test",
+      "selectedMessageTypes": [
+        "COPARN"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-26T12:54:25.917Z",
+    "type": "new_registration",
+    "to": "aaron@despaq.com",
+    "data": {
+      "companyName": "DespAQ Verified",
+      "contactEmail": "aaron@verified.com",
+      "contactName": "Aaron Verified",
+      "selectedMessageTypes": [
+        "CODECO"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-26T12:58:43.000Z",
+    "type": "new_registration",
+    "to": "aaron@despaq.com",
+    "data": {
+      "companyName": "Gmail Test",
+      "contactEmail": "test@gmail.com",
+      "contactName": "Test Gmail",
+      "selectedMessageTypes": [
+        "COPARN"
+      ]
+    }
+  }
+]

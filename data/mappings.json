@@ -1,0 +1,152 @@
+{
+  "mappingTemplates": [
+    {
+      "id": 1,
+      "name": "EDIFACT COPARN to JSON",
+      "sourceFormat": "EDIFACT",
+      "targetFormat": "JSON",
+      "version": "2.1",
+      "status": "Active",
+      "partnersUsing": 8,
+      "lastModified": "2024-10-01T14:30:00Z"
+    },
+    {
+      "id": 2,
+      "name": "X12 856 to XML",
+      "sourceFormat": "X12",
+      "targetFormat": "XML",
+      "version": "1.5",
+      "status": "Active",
+      "partnersUsing": 12,
+      "lastModified": "2024-09-28T09:15:00Z"
+    },
+    {
+      "id": 3,
+      "name": "CSV to JSON Transform",
+      "sourceFormat": "CSV",
+      "targetFormat": "JSON",
+      "version": "1.0",
+      "status": "Draft",
+      "partnersUsing": 0,
+      "lastModified": "2024-10-03T16:45:00Z"
+    }
+  ],
+  "mappingRules": [
+    {
+      "id": 1,
+      "type": "direct",
+      "source": "BGM[2]",
+      "target": "bookingReference",
+      "enabled": true
+    },
+    {
+      "id": 2,
+      "type": "conditional",
+      "condition": "MEA[1] === \"AAE\"",
+      "target": "weight.unit",
+      "elseValue": "KGM",
+      "enabled": true
+    },
+    {
+      "id": 3,
+      "type": "lookup",
+      "source": "LOC[2]",
+      "target": "location.portCode",
+      "lookupTable": "port-codes",
+      "enabled": true
+    },
+    {
+      "id": 4,
+      "type": "mandatory",
+      "source": "NAD[2]",
+      "errorMessage": "Carrier information is required",
+      "enabled": true
+    },
+    {
+      "id": 5,
+      "type": "default",
+      "target": "messageStatus",
+      "defaultValue": "PROCESSED",
+      "enabled": true
+    }
+  ],
+  "approvalWorkflows": [
+    {
+      "id": 1,
+      "name": "Technical Review",
+      "description": "Validate mapping rules and syntax",
+      "status": "completed",
+      "assignee": "Technical Team",
+      "dueDate": "2024-10-01",
+      "comments": ""
+    },
+    {
+      "id": 2,
+      "name": "Business Approval",
+      "description": "Confirm business logic and requirements",
+      "status": "current",
+      "assignee": "Business Analyst",
+      "dueDate": "2024-10-06",
+      "comments": ""
+    },
+    {
+      "id": 3,
+      "name": "Compliance Check",
+      "description": "Ensure regulatory compliance",
+      "status": "pending",
+      "assignee": "Compliance Officer",
+      "dueDate": "2024-10-08",
+      "comments": ""
+    },
+    {
+      "id": 4,
+      "name": "Production Deployment",
+      "description": "Deploy to live environment",
+      "status": "pending",
+      "assignee": "DevOps Team",
+      "dueDate": "2024-10-10",
+      "comments": ""
+    }
+  ],
+  "auditTrail": [
+    {
+      "id": 1,
+      "action": "Template Created",
+      "user": "John Smith",
+      "timestamp": "2024-10-01T09:00:00Z",
+      "comments": "Initial COPARN mapping template"
+    },
+    {
+      "id": 2,
+      "action": "Rules Modified",
+      "user": "Jane Doe",
+      "timestamp": "2024-10-02T14:30:00Z",
+      "comments": "Added mandatory validation for carrier"
+    },
+    {
+      "id": 3,
+      "action": "Testing Completed",
+      "user": "Test Team",
+      "timestamp": "2024-10-03T11:15:00Z",
+      "comments": "All test cases passed successfully"
+    }
+  ],
+  "partnerVariations": [
+    {
+      "id": 1,
+      "partnerName": "Maersk Line",
+      "baseTemplate": "EDIFACT COPARN to JSON",
+      "customRules": ["Port Code Mapping", "Date Format"],
+      "status": "Active",
+      "appliedDate": "2024-09-15T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "partnerName": "CMA CGM",
+      "baseTemplate": "EDIFACT COPARN to JSON",
+      "customRules": ["Container Type Override", "Weight Conversion"],
+      "status": "Testing",
+      "appliedDate": "2024-10-01T00:00:00Z"
+    }
+  ]
+}

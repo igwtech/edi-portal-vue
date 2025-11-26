@@ -1,0 +1,721 @@
+{
+  "messageTypes": [
+    {
+      "id": 1,
+      "code": "COPARN",
+      "name": "Container Announcement",
+      "description": "Used to announce the arrival of containers to a terminal/warehouse",
+      "standardBody": "UN/EDIFACT",
+      "version": "D.03B",
+      "structure": {
+        "segments": [
+          {
+            "tag": "UNH",
+            "name": "Message Header",
+            "description": "Service string advice",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Message Reference Number", "format": "AN", "length": "14", "example": "00000000000001"},
+              {"position": 2, "name": "Message Type", "format": "AN", "length": "6", "example": "COPARN"}
+            ]
+          },
+          {
+            "tag": "BGM",
+            "name": "Beginning of Message",
+            "description": "Document information",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Document Type Code", "format": "AN", "length": "3", "example": "85"},
+              {"position": 2, "name": "Document Number", "format": "AN", "length": "35", "example": "BOOKING123"},
+              {"position": 3, "name": "Message Function Code", "format": "AN", "length": "3", "example": "9"}
+            ]
+          },
+          {
+            "tag": "DTM",
+            "name": "Date/Time/Period",
+            "description": "Date and time information",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Date/Time Qualifier", "format": "AN", "length": "3", "example": "137"},
+              {"position": 2, "name": "Date", "format": "N", "length": "8", "example": "20241015"},
+              {"position": 3, "name": "Time", "format": "N", "length": "4", "example": "1430"}
+            ]
+          },
+          {
+            "tag": "RFF",
+            "name": "Reference",
+            "description": "Reference information",
+            "mandatory": false,
+            "fields": [
+              {"position": 1, "name": "Reference Code", "format": "AN", "length": "3", "example": "BN"},
+              {"position": 2, "name": "Reference Number", "format": "AN", "length": "35", "example": "BOOKING123"}
+            ]
+          },
+          {
+            "tag": "NAD",
+            "name": "Name and Address",
+            "description": "Party identification",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Party Qualifier", "format": "AN", "length": "3", "example": "CZ"},
+              {"position": 2, "name": "Party Name", "format": "AN", "length": "35", "example": "MAERSK LINE"},
+              {"position": 3, "name": "Street Address", "format": "AN", "length": "70"}
+            ]
+          },
+          {
+            "tag": "GID",
+            "name": "Goods Item Details",
+            "description": "Container information",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Item Number", "format": "N", "length": "5", "example": "1"},
+              {"position": 2, "name": "Container Details", "format": "AN", "length": "35", "example": "1:CT"}
+            ]
+          },
+          {
+            "tag": "MEA",
+            "name": "Measurements",
+            "description": "Weight and dimension data",
+            "mandatory": false,
+            "fields": [
+              {"position": 1, "name": "Measurement Qualifier", "format": "AN", "length": "3", "example": "AAE"},
+              {"position": 2, "name": "Measurement Type", "format": "AN", "length": "3", "example": "G"},
+              {"position": 3, "name": "Measurement (Value+Unit)", "format": "AN", "length": "35", "example": "KGM:12500"}
+            ]
+          },
+          {
+            "tag": "LOC",
+            "name": "Place/Location Identification",
+            "description": "Location information",
+            "mandatory": false,
+            "fields": [
+              {"position": 1, "name": "Location Qualifier", "format": "AN", "length": "3", "example": "5"},
+              {"position": 2, "name": "Port Code", "format": "AN", "length": "3", "example": "USNYC"}
+            ]
+          },
+          {
+            "tag": "TDT",
+            "name": "Transport Details",
+            "description": "Transport mode information",
+            "mandatory": false,
+            "fields": [
+              {"position": 1, "name": "Transport Stage Qualifier", "format": "AN", "length": "3", "example": "1"},
+              {"position": 2, "name": "Transport Mode Code", "format": "AN", "length": "3"},
+              {"position": 3, "name": "Vessel Name", "format": "AN", "length": "35", "example": "SHIP NAME"}
+            ]
+          },
+          {
+            "tag": "UNT",
+            "name": "Message Trailer",
+            "description": "Message statistics",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Segment Count", "format": "N", "length": "6"},
+              {"position": 2, "name": "Message Reference Number", "format": "AN", "length": "14"}
+            ]
+          }
+        ]
+      },
+      "sampleData": {
+        "edifact": "UNH+1+COPARN:D:03B:UN:ITG13'BGM+85+BOOKING123+9'DTM+137:20241015:1430'RFF+BN:BOOKING123'NAD+CZ+++MAERSK LINE'GID+1+1:CT'MEA+AAE+G+KGM:12500'LOC+5+USNYC'TDT+1++3:172:20'UNT+9+1'",
+        "json": {
+          "messageType": "COPARN",
+          "messageVersion": "D.03B",
+          "messageReference": "00000000000001",
+          "documentType": "85",
+          "documentNumber": "BOOKING123",
+          "messageFunction": "9",
+          "messageDate": "2024-10-15",
+          "messageTime": "14:30",
+          "bookingReference": "BOOKING123",
+          "carrier": {
+            "name": "MAERSK LINE",
+            "code": "MAE"
+          },
+          "containers": [
+            {
+              "sequence": 1,
+              "type": "CT",
+              "weight": {
+                "value": 12500,
+                "unit": "KGM"
+              }
+            }
+          ],
+          "location": {
+            "portCode": "USNYC",
+            "portName": "New York"
+          },
+          "vessel": {
+            "transportMode": "3",
+            "vesselName": "SHIP NAME"
+          }
+        }
+      },
+      "mappingRules": [
+        {
+          "id": 1,
+          "type": "direct",
+          "sourceField": "BGM[2]",
+          "targetField": "documentNumber",
+          "description": "Document number mapping"
+        },
+        {
+          "id": 2,
+          "type": "direct",
+          "sourceField": "DTM[2]",
+          "targetField": "messageDate",
+          "description": "Message date (YYYYMMDD format)"
+        },
+        {
+          "id": 3,
+          "type": "lookup",
+          "sourceField": "NAD[2]",
+          "targetField": "carrier.code",
+          "lookupTable": "carrier-codes",
+          "description": "Carrier name to code mapping"
+        },
+        {
+          "id": 4,
+          "type": "mandatory",
+          "sourceField": "NAD",
+          "errorMessage": "Carrier information is required",
+          "description": "NAD segment is mandatory"
+        },
+        {
+          "id": 5,
+          "type": "conditional",
+          "condition": "MEA[1] === 'AAE'",
+          "sourceField": "MEA[3]",
+          "targetField": "weight",
+          "description": "Weight extraction from MEA segment"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "CODECO",
+      "name": "Container Gate Movement",
+      "description": "Used to report container gate movements at a terminal or depot",
+      "standardBody": "UN/EDIFACT",
+      "version": "D.03B",
+      "structure": {
+        "segments": [
+          {
+            "tag": "UNH",
+            "name": "Message Header",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Message Reference Number", "format": "AN", "length": "14"},
+              {"position": 2, "name": "Message Type", "format": "AN", "length": "6"}
+            ]
+          },
+          {
+            "tag": "BGM",
+            "name": "Beginning of Message",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Document Type Code", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Document Number", "format": "AN", "length": "35"}
+            ]
+          },
+          {
+            "tag": "DTM",
+            "name": "Date/Time/Period",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Date/Time Qualifier", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Date", "format": "N", "length": "8"}
+            ]
+          },
+          {
+            "tag": "CNT",
+            "name": "Control Total",
+            "mandatory": false,
+            "fields": [
+              {"position": 1, "name": "Control Qualifier", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Control Value", "format": "N", "length": "18"}
+            ]
+          },
+          {
+            "tag": "LOC",
+            "name": "Place/Location Identification",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Location Qualifier", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Location Code", "format": "AN", "length": "25"}
+            ]
+          },
+          {
+            "tag": "EQD",
+            "name": "Equipment Details",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Equipment Type Code", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Equipment Identification", "format": "AN", "length": "35"}
+            ]
+          },
+          {
+            "tag": "SEL",
+            "name": "Seal Number",
+            "mandatory": false,
+            "fields": [
+              {"position": 1, "name": "Seal Number", "format": "AN", "length": "17"},
+              {"position": 2, "name": "Seal Type", "format": "AN", "length": "3"}
+            ]
+          },
+          {
+            "tag": "GDS",
+            "name": "Nature of Cargo",
+            "mandatory": false,
+            "fields": [
+              {"position": 1, "name": "Cargo Description Code", "format": "AN", "length": "3"}
+            ]
+          },
+          {
+            "tag": "UNT",
+            "name": "Message Trailer",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Segment Count", "format": "N", "length": "6"},
+              {"position": 2, "name": "Message Reference Number", "format": "AN", "length": "14"}
+            ]
+          }
+        ]
+      },
+      "sampleData": {
+        "edifact": "UNH+1+CODECO:D:03B:UN:ITG13'BGM+315+MOVE001+9'DTM+137:20241015:1430'CNT+16:5'LOC+9+TERMINAL01'EQD+CN+MSKU1234567'SEL+SL123456+SH'GDS+CONTAINERLOAD'UNT+8+1'",
+        "json": {
+          "messageType": "CODECO",
+          "messageVersion": "D.03B",
+          "messageReference": "00000000000001",
+          "documentType": "315",
+          "documentNumber": "MOVE001",
+          "messageFunction": "9",
+          "eventDate": "2024-10-15",
+          "eventTime": "14:30",
+          "totalContainers": 5,
+          "location": {
+            "locationCode": "TERMINAL01",
+            "locationType": "Terminal"
+          },
+          "containers": [
+            {
+              "number": "MSKU1234567",
+              "type": "CN",
+              "seals": [
+                {
+                  "number": "SL123456",
+                  "type": "SH"
+                }
+              ],
+              "cargo": "CONTAINERLOAD"
+            }
+          ]
+        }
+      },
+      "mappingRules": [
+        {
+          "id": 1,
+          "type": "direct",
+          "sourceField": "BGM[2]",
+          "targetField": "documentNumber"
+        },
+        {
+          "id": 2,
+          "type": "direct",
+          "sourceField": "CNT[2]",
+          "targetField": "totalContainers"
+        },
+        {
+          "id": 3,
+          "type": "direct",
+          "sourceField": "EQD[2]",
+          "targetField": "containerNumber"
+        },
+        {
+          "id": 4,
+          "type": "mandatory",
+          "sourceField": "EQD",
+          "errorMessage": "Equipment details are required"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "COARRI",
+      "name": "Container Arrival Notice",
+      "description": "Used to notify the arrival of containers at a terminal or location",
+      "standardBody": "UN/EDIFACT",
+      "version": "D.03B",
+      "structure": {
+        "segments": [
+          {
+            "tag": "UNH",
+            "name": "Message Header",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Message Reference Number", "format": "AN", "length": "14"},
+              {"position": 2, "name": "Message Type", "format": "AN", "length": "6"}
+            ]
+          },
+          {
+            "tag": "BGM",
+            "name": "Beginning of Message",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Document Type Code", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Document Number", "format": "AN", "length": "35"}
+            ]
+          },
+          {
+            "tag": "DTM",
+            "name": "Date/Time/Period",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Date/Time Qualifier", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Arrival Date", "format": "N", "length": "8"}
+            ]
+          },
+          {
+            "tag": "LOC",
+            "name": "Place/Location Identification",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Location Qualifier", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Port Code", "format": "AN", "length": "3"}
+            ]
+          },
+          {
+            "tag": "TDT",
+            "name": "Transport Details",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Transport Stage", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Vessel Name", "format": "AN", "length": "35"},
+              {"position": 3, "name": "Voyage Number", "format": "AN", "length": "17"}
+            ]
+          },
+          {
+            "tag": "CNT",
+            "name": "Control Total",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Container Count", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Number of Containers", "format": "N", "length": "18"}
+            ]
+          },
+          {
+            "tag": "EQD",
+            "name": "Equipment Details",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Equipment Type", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Container Number", "format": "AN", "length": "35"}
+            ]
+          },
+          {
+            "tag": "UNT",
+            "name": "Message Trailer",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Segment Count", "format": "N", "length": "6"},
+              {"position": 2, "name": "Message Reference Number", "format": "AN", "length": "14"}
+            ]
+          }
+        ]
+      },
+      "sampleData": {
+        "edifact": "UNH+1+COARRI:D:03B:UN:ITG13'BGM+35+ARRIVAL001'DTM+137:20241015'LOC+9+USNYC'TDT+20+VESSEL001+VOYAGE001'CNT+16:250'EQD+CN+MSKU1234567'UNT+7+1'",
+        "json": {
+          "messageType": "COARRI",
+          "messageVersion": "D.03B",
+          "messageReference": "00000000000001",
+          "documentNumber": "ARRIVAL001",
+          "arrivalDate": "2024-10-15",
+          "location": {
+            "portCode": "USNYC",
+            "locationType": "Port"
+          },
+          "vessel": {
+            "name": "VESSEL001",
+            "voyageNumber": "VOYAGE001"
+          },
+          "containerCount": 250,
+          "containers": [
+            {
+              "number": "MSKU1234567",
+              "type": "CN"
+            }
+          ]
+        }
+      },
+      "mappingRules": [
+        {
+          "id": 1,
+          "type": "direct",
+          "sourceField": "DTM[2]",
+          "targetField": "arrivalDate"
+        },
+        {
+          "id": 2,
+          "type": "direct",
+          "sourceField": "TDT[2]",
+          "targetField": "vessel.name"
+        },
+        {
+          "id": 3,
+          "type": "direct",
+          "sourceField": "CNT[2]",
+          "targetField": "containerCount"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "CUSDEC",
+      "name": "Customs Declaration",
+      "description": "Used for customs clearance and declaration of goods/containers",
+      "standardBody": "UN/EDIFACT",
+      "version": "D.03B",
+      "structure": {
+        "segments": [
+          {
+            "tag": "UNH",
+            "name": "Message Header",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Message Reference Number", "format": "AN", "length": "14"},
+              {"position": 2, "name": "Message Type", "format": "AN", "length": "6"}
+            ]
+          },
+          {
+            "tag": "BGM",
+            "name": "Beginning of Message",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Document Type Code", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Declaration Number", "format": "AN", "length": "35"}
+            ]
+          },
+          {
+            "tag": "DTM",
+            "name": "Date/Time/Period",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Date/Time Qualifier", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Declaration Date", "format": "N", "length": "8"}
+            ]
+          },
+          {
+            "tag": "NAD",
+            "name": "Name and Address",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Party Qualifier", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Party Name", "format": "AN", "length": "35"}
+            ]
+          },
+          {
+            "tag": "GDS",
+            "name": "Nature of Cargo",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Cargo Description Code", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Cargo Description", "format": "AN", "length": "70"}
+            ]
+          },
+          {
+            "tag": "MEA",
+            "name": "Measurements",
+            "mandatory": false,
+            "fields": [
+              {"position": 1, "name": "Measurement Qualifier", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Measurement Unit", "format": "AN", "length": "3"},
+              {"position": 3, "name": "Measurement Value", "format": "N", "length": "15"}
+            ]
+          },
+          {
+            "tag": "CNT",
+            "name": "Control Total",
+            "mandatory": false,
+            "fields": [
+              {"position": 1, "name": "Package Count Type", "format": "AN", "length": "3"},
+              {"position": 2, "name": "Package Count", "format": "N", "length": "18"}
+            ]
+          },
+          {
+            "tag": "UNT",
+            "name": "Message Trailer",
+            "mandatory": true,
+            "fields": [
+              {"position": 1, "name": "Segment Count", "format": "N", "length": "6"},
+              {"position": 2, "name": "Message Reference Number", "format": "AN", "length": "14"}
+            ]
+          }
+        ]
+      },
+      "sampleData": {
+        "edifact": "UNH+1+CUSDEC:D:03B:UN:ITG13'BGM+351+CUST001'DTM+137:20241015'NAD+BY+++IMPORTER'GDS+GOODS+Electronics and Components'MEA+AAE+KGM+12500'CNT+16:250'UNT+7+1'",
+        "json": {
+          "messageType": "CUSDEC",
+          "messageVersion": "D.03B",
+          "messageReference": "00000000000001",
+          "declarationNumber": "CUST001",
+          "declarationDate": "2024-10-15",
+          "importer": {
+            "role": "BY",
+            "name": "IMPORTER"
+          },
+          "goods": {
+            "description": "Electronics and Components",
+            "code": "GOODS"
+          },
+          "weight": {
+            "value": 12500,
+            "unit": "KGM"
+          },
+          "packageCount": 250
+        }
+      },
+      "mappingRules": [
+        {
+          "id": 1,
+          "type": "direct",
+          "sourceField": "BGM[2]",
+          "targetField": "declarationNumber"
+        },
+        {
+          "id": 2,
+          "type": "direct",
+          "sourceField": "GDS[2]",
+          "targetField": "goods.description"
+        },
+        {
+          "id": 3,
+          "type": "mandatory",
+          "sourceField": "NAD",
+          "errorMessage": "Importer information is required"
+        }
+      ]
+    }
+  ],
+  "downloadableTemplates": [
+    {
+      "id": 1,
+      "messageCode": "COPARN",
+      "fileName": "COPARN_Mapping_Template_v1.0",
+      "formats": [
+        {
+          "format": "xlsx",
+          "description": "Excel spreadsheet with mapping columns and sample data",
+          "fileSize": "85KB"
+        },
+        {
+          "format": "csv",
+          "description": "CSV format for import into systems",
+          "fileSize": "25KB"
+        },
+        {
+          "format": "json",
+          "description": "JSON schema for programmatic integration",
+          "fileSize": "45KB"
+        },
+        {
+          "format": "pdf",
+          "description": "PDF documentation with field descriptions",
+          "fileSize": "320KB"
+        }
+      ],
+      "lastUpdated": "2024-10-01T00:00:00Z",
+      "version": "1.0"
+    },
+    {
+      "id": 2,
+      "messageCode": "CODECO",
+      "fileName": "CODECO_Mapping_Template_v1.0",
+      "formats": [
+        {
+          "format": "xlsx",
+          "description": "Excel spreadsheet with mapping columns and sample data",
+          "fileSize": "92KB"
+        },
+        {
+          "format": "csv",
+          "description": "CSV format for import into systems",
+          "fileSize": "28KB"
+        },
+        {
+          "format": "json",
+          "description": "JSON schema for programmatic integration",
+          "fileSize": "52KB"
+        },
+        {
+          "format": "pdf",
+          "description": "PDF documentation with field descriptions",
+          "fileSize": "340KB"
+        }
+      ],
+      "lastUpdated": "2024-10-01T00:00:00Z",
+      "version": "1.0"
+    },
+    {
+      "id": 3,
+      "messageCode": "COARRI",
+      "fileName": "COARRI_Mapping_Template_v1.0",
+      "formats": [
+        {
+          "format": "xlsx",
+          "description": "Excel spreadsheet with mapping columns and sample data",
+          "fileSize": "78KB"
+        },
+        {
+          "format": "csv",
+          "description": "CSV format for import into systems",
+          "fileSize": "22KB"
+        },
+        {
+          "format": "json",
+          "description": "JSON schema for programmatic integration",
+          "fileSize": "48KB"
+        },
+        {
+          "format": "pdf",
+          "description": "PDF documentation with field descriptions",
+          "fileSize": "310KB"
+        }
+      ],
+      "lastUpdated": "2024-10-01T00:00:00Z",
+      "version": "1.0"
+    },
+    {
+      "id": 4,
+      "messageCode": "CUSDEC",
+      "fileName": "CUSDEC_Mapping_Template_v1.0",
+      "formats": [
+        {
+          "format": "xlsx",
+          "description": "Excel spreadsheet with mapping columns and sample data",
+          "fileSize": "88KB"
+        },
+        {
+          "format": "csv",
+          "description": "CSV format for import into systems",
+          "fileSize": "26KB"
+        },
+        {
+          "format": "json",
+          "description": "JSON schema for programmatic integration",
+          "fileSize": "50KB"
+        },
+        {
+          "format": "pdf",
+          "description": "PDF documentation with field descriptions",
+          "fileSize": "330KB"
+        }
+      ],
+      "lastUpdated": "2024-10-01T00:00:00Z",
+      "version": "1.0"
+    }
+  ]
+}

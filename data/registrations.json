@@ -1,0 +1,191 @@
+[
+  {
+    "id": 1764158410534,
+    "companyName": "Information Test",
+    "companyEmail": "aaron@despaq.com",
+    "companyPhone": "60163236530",
+    "companyAddress": "Lot 14233, Jalan Perusahaan 24",
+    "contactFirstName": "Aaron",
+    "contactLastName": "Sutha",
+    "contactEmail": "aaron@despaq.com",
+    "contactPhone": "60163236530",
+    "jobTitle": "Technical Manager",
+    "selectedMessageTypes": [
+      "COPARN",
+      "CUSDEC"
+    ],
+    "status": "Pending Approval",
+    "submittedAt": "2025-11-26T12:00:10.534Z",
+    "approvedAt": null,
+    "rejectedAt": null,
+    "adminNotes": null
+  },
+  {
+    "id": 1764158650454,
+    "companyPhone": "1234567",
+    "companyAddress": "123 Test St",
+    "contactEmail": "john@test.com",
+    "companyName": "Test Company",
+    "companyEmail": "test@example.com",
+    "jobTitle": "Manager",
+    "contactFirstName": "John",
+    "selectedMessageTypes": [
+      "COPARN",
+      "CODECO"
+    ],
+    "contactLastName": "Doe",
+    "contactPhone": "1234567",
+    "status": "Pending Approval",
+    "submittedAt": "2025-11-26T12:04:10.454Z",
+    "approvedAt": null,
+    "rejectedAt": null,
+    "adminNotes": null
+  },
+  {
+    "id": 1764158656313,
+    "companyPhone": "1234567",
+    "companyAddress": "123 Test St",
+    "contactEmail": "john@test.com",
+    "companyName": "Test Company",
+    "companyEmail": "test@example.com",
+    "jobTitle": "Manager",
+    "contactFirstName": "John",
+    "selectedMessageTypes": [
+      "COPARN",
+      "CODECO"
+    ],
+    "contactLastName": "Doe",
+    "contactPhone": "1234567",
+    "status": "Pending Approval",
+    "submittedAt": "2025-11-26T12:04:16.313Z",
+    "approvedAt": null,
+    "rejectedAt": null,
+    "adminNotes": null
+  },
+  {
+    "id": 1764158674326,
+    "companyName": "PowerShell Test",
+    "companyEmail": "ps@test.com",
+    "companyPhone": "5551234",
+    "companyAddress": "123 PS St",
+    "contactFirstName": "PowerShell",
+    "contactLastName": "User",
+    "contactEmail": "ps.user@test.com",
+    "contactPhone": "5551234",
+    "jobTitle": "Tester",
+    "selectedMessageTypes": [
+      "COPARN"
+    ],
+    "status": "Pending Approval",
+    "submittedAt": "2025-11-26T12:04:34.326Z",
+    "approvedAt": null,
+    "rejectedAt": null,
+    "adminNotes": null
+  },
+  {
+    "id": 1764158792536,
+    "companyName": "Email Test Co",
+    "companyEmail": "email@test.com",
+    "companyPhone": "5551234",
+    "companyAddress": "123 Email St",
+    "contactFirstName": "John",
+    "contactLastName": "Test",
+    "contactEmail": "john@emailtest.com",
+    "contactPhone": "5551234",
+    "jobTitle": "Director",
+    "selectedMessageTypes": [
+      "COPARN"
+    ],
+    "status": "Pending Approval",
+    "submittedAt": "2025-11-26T12:06:32.536Z",
+    "approvedAt": null,
+    "rejectedAt": null,
+    "adminNotes": null,
+    "approvedMessageTypes": null
+  },
+  {
+    "id": 1764161579586,
+    "companyName": "Manual Test Company",
+    "companyEmail": "manual@test.com",
+    "companyPhone": "5551234",
+    "companyAddress": "999 Manual Road",
+    "contactFirstName": "Manual",
+    "contactLastName": "Tester",
+    "contactEmail": "manual.tester@test.com",
+    "contactPhone": "5551234",
+    "jobTitle": "QA",
+    "selectedMessageTypes": [
+      "COPARN",
+      "CUSDEC"
+    ],
+    "status": "Pending Approval",
+    "submittedAt": "2025-11-26T12:52:59.586Z",
+    "approvedAt": null,
+    "rejectedAt": null,
+    "adminNotes": null,
+    "approvedMessageTypes": null
+  },
+  {
+    "id": 1764161660951,
+    "companyName": "DespAQ Test Co",
+    "companyEmail": "despaq@test.com",
+    "companyPhone": "5551234",
+    "companyAddress": "123 DespAQ Ave",
+    "contactFirstName": "Aaron",
+    "contactLastName": "Test",
+    "contactEmail": "aaron.test@despaq.com",
+    "contactPhone": "5551234",
+    "jobTitle": "Director",
+    "selectedMessageTypes": [
+      "COPARN"
+    ],
+    "status": "Pending Approval",
+    "submittedAt": "2025-11-26T12:54:20.951Z",
+    "approvedAt": null,
+    "rejectedAt": null,
+    "adminNotes": null,
+    "approvedMessageTypes": null
+  },
+  {
+    "id": 1764161665917,
+    "companyName": "DespAQ Verified",
+    "companyEmail": "verified@test.com",
+    "companyPhone": "5551234",
+    "companyAddress": "123 Test St",
+    "contactFirstName": "Aaron",
+    "contactLastName": "Verified",
+    "contactEmail": "aaron@verified.com",
+    "contactPhone": "5551234",
+    "jobTitle": "Manager",
+    "selectedMessageTypes": [
+      "CODECO"
+    ],
+    "status": "Pending Approval",
+    "submittedAt": "2025-11-26T12:54:25.917Z",
+    "approvedAt": null,
+    "rejectedAt": null,
+    "adminNotes": null,
+    "approvedMessageTypes": null
+  },
+  {
+    "id": 1764161922999,
+    "companyName": "Gmail Test",
+    "companyEmail": "gmail@test.com",
+    "companyPhone": "5551234",
+    "companyAddress": "123 Gmail St",
+    "contactFirstName": "Test",
+    "contactLastName": "Gmail",
+    "contactEmail": "test@gmail.com",
+    "contactPhone": "5551234",
+    "jobTitle": "Tester",
+    "selectedMessageTypes": [
+      "COPARN"
+    ],
+    "status": "Pending Approval",
+    "submittedAt": "2025-11-26T12:58:42.999Z",
+    "approvedAt": null,
+    "rejectedAt": null,
+    "adminNotes": null,
+    "approvedMessageTypes": null
+  }
+]
