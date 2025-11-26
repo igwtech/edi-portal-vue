@@ -103,6 +103,16 @@
           </router-link>
         </li>
         <li>
+          <router-link to="/adapter-configs" class="menu-item" active-class="is-active">
+            <font-awesome-icon icon="plug" class="icon is-small"></font-awesome-icon> Adapter Configs
+          </router-link>
+        </li>
+        <li>
+          <router-link to="/system-integration" class="menu-item" active-class="is-active">
+            <font-awesome-icon icon="server" class="icon is-small"></font-awesome-icon> System Integration
+          </router-link>
+        </li>
+        <li>
           <router-link to="/self-test" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="flask" class="icon is-small"></font-awesome-icon> Self Test
           </router-link>

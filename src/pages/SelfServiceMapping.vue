@@ -166,258 +166,127 @@
               </div>
             </div>
 
-            <!-- Step 3: Visual Field Mapping Widget -->
+            <!-- Step 3: Visual Field Mapping Widget (Line Drawing) -->
             <div v-show="currentStep === 3" class="step-content">
-              <p class="heading mb-3">Step 3: Map Your Fields (Drag & Drop)</p>
-              <p class="mb-4">Drag fields from the left (your format) to the right (Westport required fields). All required fields must be mapped.</p>
-
-              <div class="mapping-widget-container">
-                <!-- Left Panel: Your Fields -->
-                <div class="mapping-panel source-panel">
-                  <div class="panel-header">
-                    <p class="heading is-size-6 mb-0">
-                      <font-awesome-icon icon="list" class="mr-2" />
-                      Your Fields ({{ userFormatFields.length }})
-                    </p>
-                  </div>
-                  <div class="panel-content">
-                    <div class="source-fields">
-                      <div 
-                        v-for="field in userFormatFields"
-                        :key="field"
-                        @dragstart="dragStart($event, field)"
-                        @dragend="dragEnd()"
-                        draggable="true"
-                        class="field-token source-field"
-                        :class="{ 'is-mapped': fieldMappings[field] }"
-                      >
-                        <span class="field-name">{{ field }}</span>
-                        <span class="field-value is-size-7">{{ uploadedFormatData[field] }}</span>
-                        <span v-if="fieldMappings[field]" class="mapped-indicator">
-                          ✓ {{ fieldMappings[field].split('.')[1] }}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right Panel: Westport Required Fields -->
-                <div class="mapping-panel target-panel">
-                  <div class="panel-header">
-                    <p class="heading is-size-6 mb-0">
-                      <font-awesome-icon icon="star" class="mr-2 has-text-warning" />
-                      Required Fields ({{ getRequiredTargetFields().length }})
-                    </p>
-                  </div>
-                  <div class="panel-content">
-                    <div class="target-fields">
-                      <div 
-                        v-for="field in getRequiredTargetFields()"
-                        :key="field"
-                        @dragover="dragOver($event)"
-                        @drop="dragDrop($event, field)"
-                        @dragleave="dragLeave($event)"
-                        class="field-drop-zone target-field"
-                        :class="{ 
-                          'is-mapped': getMappingSource(field), 
-                          'is-drag-over': dragOverField === field,
-                          'is-error': false
-                        }"
-                      >
-                        <div class="field-label">
-                          <span class="field-name">{{ field.split('.')[1] }}</span>
-                          <span class="field-segment is-size-7">{{ field.split('.')[0] }}</span>
-                        </div>
-                        
-                        <div v-if="getMappingSource(field)" class="mapping-info">
-                          <div class="mapped-field-info">
-                            <span class="mapped-source">{{ getMappingSource(field) }}</span>
-                            <div class="transform-rule" v-if="fieldTransforms[getMappingSource(field)]">
-                              <span class="tag is-small is-info">
-                                {{ fieldTransforms[getMappingSource(field)] }}
-                              </span>
-                            </div>
-                          </div>
-                          <button 
-                            @click="unmapField(field)"
-                            class="button is-small is-danger is-light"
-                            title="Unmap this field"
-                          >
-                            <span class="icon is-small"><font-awesome-icon icon="trash" /></span>
-                          </button>
-                        </div>
-                        <div v-else class="empty-drop-zone">
-                          <span class="icon"><font-awesome-icon icon="arrows-alt" /></span>
-                          <p class="is-size-7">Drop field here</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Mapping Status -->
-              <div class="mapping-status-container mt-4">
-                <div class="box">
-                  <div class="level mb-3">
-                    <div class="level-left">
-                      <div class="level-item">
-                        <p class="heading is-size-6">
-                          <font-awesome-icon 
-                            :icon="mappingProgress === 100 ? 'check-circle' : 'circle'"
-                            :class="mappingProgress === 100 ? 'has-text-success' : 'has-text-warning'"
-                            class="mr-2"
-                          />
-                          Mapping Progress
-                        </p>
-                      </div>
-                    </div>
-                    <div class="level-right">
-                      <div class="level-item">
-                        <p class="heading is-size-6">{{ mappingProgress }}%</p>
-                      </div>
-                    </div>
-                  </div>
-                  <progress class="progress is-success" :value="mappingProgress" max="100"></progress>
-                  <p class="is-size-7 has-text-grey mt-2">
-                    {{ getMappedFieldCount() }} / {{ getRequiredTargetFields().length }} required fields mapped
-                  </p>
-                </div>
-              </div>
-
-              <!-- Transformation Rules -->
-              <div v-if="hasAnyMapping()" class="transformation-config mt-4">
-                <div class="box">
-                  <p class="heading is-size-6 mb-3">Transformation Rules (Optional)</p>
-                  <div class="transformation-rules">
-                    <div 
-                      v-for="field in userFormatFields.filter(f => fieldMappings[f])" 
-                      :key="field"
-                      class="rule-config"
-                    >
-                      <div class="level mb-2">
-                        <div class="level-left">
-                          <div class="level-item">
-                            <span class="field-name has-text-weight-bold">{{ field }}</span>
-                            <span class="arrow-icon">→</span>
-                            <span class="field-name has-text-info">{{ fieldMappings[field].split('.')[1] }}</span>
-                          </div>
-                        </div>
-                        <div class="level-right">
-                          <div class="level-item">
-                            <div class="select is-small">
-                              <select v-model="fieldTransforms[field]">
-                                <option value="direct">Direct</option>
-                                <option value="uppercase">Uppercase</option>
-                                <option value="lowercase">Lowercase</option>
-                                <option value="trim">Trim</option>
-                                <option value="date">Date Format</option>
-                                <option value="custom">Custom</option>
-                              </select>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="level mt-5">
-                <div class="level-left">
-                  <div class="level-item">
-                    <button @click="goToStep(2)" class="button">
-                      <span class="icon"><font-awesome-icon icon="arrow-left" /></span>
-                      <span>Back</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="level-right">
-                  <div class="level-item">
-                    <button 
-                      @click="goToStep(4)"
-                      :disabled="mappingProgress !== 100"
-                      class="button is-primary"
-                      :title="mappingProgress === 100 ? 'All fields mapped!' : 'Please map all required fields first'"
-                    >
-                      <span class="icon"><font-awesome-icon icon="arrow-right" /></span>
-                      <span>Next: Test & Export</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <mapping-widget
+                :message-types="messageTypes"
+                :selected-target-message-type="selectedTargetMessageType"
+                :user-format-fields="userFormatFields"
+                :uploaded-format-data="uploadedFormatData"
+                :field-mappings="fieldMappings"
+                :field-transforms="fieldTransforms"
+                @back="goToStep(2)"
+                @next="goToStep(4)"
+              />
             </div>
 
-            <!-- Step 4: Test & Export -->
+            <!-- Step 4: Finalize & Deploy -->
             <div v-show="currentStep === 4" class="step-content">
-              <p class="heading mb-3">Step 4: Test and Export Mapping Configuration</p>
-              <p class="mb-4">Test your mapping with the uploaded sample data and export the configuration for use in your system.</p>
+              <p class="heading mb-3">Step 4: Finalize & Deploy</p>
+              <p class="mb-4">Your field mapping is configured! Now configure connectivity and run integration tests before production deployment.</p>
 
-              <div class="columns">
+              <!-- Next Steps -->
+              <div class="columns is-multiline mb-5">
+                <div class="column is-12">
+                  <p class="heading is-size-6 mb-4">Required Next Steps</p>
+                </div>
+
+                <!-- Step 1: Connectivity Setup -->
                 <div class="column is-6">
-                  <div class="box mb-4">
-                    <p class="heading is-size-6 mb-3">Test Mapping</p>
-                    <p class="is-size-7 mb-3">Click "Test Mapping" to validate your configuration with sample data.</p>
-                    <button 
-                      @click="testMapping"
-                      class="button is-info is-fullwidth"
-                    >
-                      <span class="icon"><font-awesome-icon icon="vial" /></span>
-                      <span>Run Test</span>
-                    </button>
-                  </div>
-
-                  <div v-if="testResult" class="box mb-4">
-                    <div v-if="testResult.success" class="message is-success">
-                      <div class="message-header">
-                        <p>✅ Test Passed</p>
-                      </div>
-                      <div class="message-body">
-                        <p class="is-size-7">{{ testResult.fieldsTransformed }} fields successfully transformed</p>
-                      </div>
+                  <div class="card">
+                    <div class="card-header has-background-info">
+                      <p class="card-header-title has-text-white">
+                        <font-awesome-icon icon="plug" class="mr-2" />
+                        Step 1: Configure Connectivity
+                      </p>
                     </div>
-                    <div v-else class="message is-danger">
-                      <div class="message-header">
-                        <p>❌ Test Failed</p>
-                      </div>
-                      <div class="message-body">
-                        <p class="is-size-7">{{ testResult.error }}</p>
-                      </div>
+                    <div class="card-content">
+                      <p class="is-size-7 mb-4">
+                        Select your preferred connectivity method (REST API, HTTPS, SFTP, Email, or EDI Network) 
+                        and configure the connection parameters.
+                      </p>
+                      <ul class="is-size-7 mb-4">
+                        <li><strong>REST API:</strong> Modern JSON-based integration</li>
+                        <li><strong>HTTPS POST:</strong> Secure web-based integration</li>
+                        <li><strong>SFTP:</strong> File transfer for batch processing</li>
+                        <li><strong>Email:</strong> Email-based message delivery</li>
+                        <li><strong>EDI Network:</strong> Enterprise VAN integration</li>
+                      </ul>
+                      <router-link to="/connectivity-setup" class="button is-info is-fullwidth">
+                        <span class="icon"><font-awesome-icon icon="arrow-right" /></span>
+                        <span>Go to Connectivity Setup</span>
+                      </router-link>
                     </div>
                   </div>
                 </div>
 
+                <!-- Step 2: Integration Testing -->
                 <div class="column is-6">
-                  <div class="box mb-4">
-                    <p class="heading is-size-6 mb-3">Save & Export</p>
-                    <p class="is-size-7 mb-3">Save your mapping configuration for future use and export it for integration.</p>
-                    <div class="buttons are-fullwidth">
-                      <button 
-                        @click="saveMappingConfig"
-                        class="button is-success"
-                      >
-                        <span class="icon"><font-awesome-icon icon="save" /></span>
-                        <span>Save</span>
-                      </button>
-                      <button 
-                        @click="exportMapping"
-                        :disabled="!savedMappingId"
-                        class="button is-primary"
-                      >
-                        <span class="icon"><font-awesome-icon icon="download" /></span>
-                        <span>Export</span>
-                      </button>
+                  <div class="card">
+                    <div class="card-header has-background-success">
+                      <p class="card-header-title has-text-white">
+                        <font-awesome-icon icon="flask" class="mr-2" />
+                        Step 2: Run Integration Tests
+                      </p>
                     </div>
-                  </div>
-
-                  <div v-if="savedMappingId" class="box has-background-success-light">
-                    <p class="heading is-size-6 mb-2">✅ Mapping Saved</p>
-                    <p class="is-size-7">Your configuration has been saved and is ready for export.</p>
+                    <div class="card-content">
+                      <p class="is-size-7 mb-4">
+                        Execute six mandatory test scenarios to validate your mapping and connectivity before production.
+                      </p>
+                      <ol class="is-size-7 mb-4">
+                        <li><strong>Send Message:</strong> Verify message delivery</li>
+                        <li><strong>Receive Status:</strong> Verify acknowledgments</li>
+                        <li><strong>Mandatory Fields:</strong> Validate required fields</li>
+                        <li><strong>Field Validation:</strong> Test transformations</li>
+                        <li><strong>Error Handling:</strong> Verify error management</li>
+                        <li><strong>Performance:</strong> Check processing speed</li>
+                      </ol>
+                      <router-link to="/integration-testing" class="button is-success is-fullwidth">
+                        <span class="icon"><font-awesome-icon icon="arrow-right" /></span>
+                        <span>Go to Integration Testing</span>
+                      </router-link>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div class="level mt-4">
+              <!-- Configuration Export -->
+              <div class="columns is-multiline mb-5">
+                <div class="column is-12">
+                  <div class="box">
+                    <p class="heading is-size-6 mb-4">Save & Export Your Mapping</p>
+                    <div class="columns">
+                      <div class="column is-6">
+                        <button 
+                          @click="saveMappingConfig"
+                          class="button is-success is-fullwidth"
+                        >
+                          <span class="icon"><font-awesome-icon icon="save" /></span>
+                          <span>Save Mapping Configuration</span>
+                        </button>
+                        <p class="help mt-2">Save your field mapping for future reference and editing.</p>
+                      </div>
+                      <div class="column is-6">
+                        <button 
+                          @click="exportMapping"
+                          :disabled="!savedMappingId"
+                          class="button is-primary is-fullwidth"
+                        >
+                          <span class="icon"><font-awesome-icon icon="download" /></span>
+                          <span>Export Configuration</span>
+                        </button>
+                        <p class="help mt-2">Download your configuration as JSON for integration.</p>
+                      </div>
+                    </div>
+                    <div v-if="savedMappingId" class="notification is-success is-light mt-4">
+                      <p>✅ Mapping configuration saved successfully</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="level mt-5">
                 <div class="level-left">
                   <div class="level-item">
                     <button @click="goToStep(3)" class="button">
@@ -436,6 +305,37 @@
                       <span>Start New Mapping</span>
                     </button>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message Sender Component -->
+    <message-sender></message-sender>
+
+    <!-- System Integration Link -->
+    <div class="columns is-multiline mt-5">
+      <div class="column is-12">
+        <div class="card has-background-info-light">
+          <div class="card-content">
+            <div class="level">
+              <div class="level-left">
+                <div class="level-item">
+                  <div>
+                    <p class="heading">Ready for Production?</p>
+                    <p class="subtitle is-6">Configure your target systems and set up message delivery</p>
+                  </div>
+                </div>
+              </div>
+              <div class="level-right">
+                <div class="level-item">
+                  <router-link to="/system-integration" class="button is-info">
+                    <span class="icon"><span class="icon"><font-awesome-icon icon="network-wired" /></span></span>
+                    <span>System Integration Setup</span>
+                  </router-link>
                 </div>
               </div>
             </div>
@@ -558,9 +458,15 @@
 
 <script>
 import { mapState } from 'vuex'
+import MappingWidget from '@/components/MappingWidget.vue'
+import MessageSender from '@/components/MessageSender.vue'
 
 export default {
   name: 'SelfServiceMapping',
+  components: {
+    MappingWidget,
+    MessageSender
+  },
   data() {
     return {
       currentStep: 1,
@@ -574,8 +480,8 @@ export default {
       savedMappings: [],
       savedMappingId: null,
       testResult: null,
-      draggedField: null,
-      dragOverField: null
+      lastAutoSaved: null,
+      autoSaveTimer: null
     }
   },
   computed: {
@@ -635,6 +541,7 @@ export default {
       return result
     },
     goToStep(step) {
+      this.autoSaveMapping()
       this.currentStep = step
     },
     getSelectedMessageDetails() {
@@ -686,128 +593,13 @@ export default {
     hasAnyMapping() {
       return Object.values(this.fieldMappings).some(v => v)
     },
-    // Drag and Drop Methods
-    dragStart(event, field) {
-      this.draggedField = field
-      event.dataTransfer.effectAllowed = 'move'
-      event.dataTransfer.setData('text/plain', field)
-      event.target.style.opacity = '0.7'
-    },
-    dragEnd() {
-      this.draggedField = null
-      this.dragOverField = null
-      document.querySelectorAll('.source-field').forEach(el => {
-        el.style.opacity = '1'
-      })
-    },
-    dragOver(event) {
-      event.preventDefault()
-      event.dataTransfer.dropEffect = 'move'
-    },
-    dragLeave(event) {
-      if (event.target.classList.contains('field-drop-zone')) {
-        this.dragOverField = null
-      }
-    },
-    dragDrop(event, targetField) {
-      event.preventDefault()
-      const sourceField = event.dataTransfer.getData('text/plain')
-      
-      if (sourceField && targetField) {
-        // Map the source field to target
-        this.fieldMappings[sourceField] = targetField
-        
-        // Initialize transformation if not already set
-        if (!this.fieldTransforms[sourceField]) {
-          this.fieldTransforms[sourceField] = 'direct'
-        }
-
-        console.log(`✓ Mapped: ${sourceField} → ${targetField}`)
-        this.dragOverField = null
-      }
-    },
-    unmapField(targetField) {
-      // Find and remove the mapping for this target field
-      for (const [sourceField, target] of Object.entries(this.fieldMappings)) {
-        if (target === targetField) {
-          delete this.fieldMappings[sourceField]
-          console.log(`✗ Unmapped: ${sourceField}`)
-          break
-        }
-      }
-    },
-    removeFieldMapping(field) {
-      delete this.fieldMappings[field]
-      delete this.fieldTransforms[field]
-      delete this.requiredFields[field]
-      this.userFormatFields = this.userFormatFields.filter(f => f !== field)
-    },
     isAllFieldsMapped() {
       const requiredFields = this.getRequiredTargetFields()
       return requiredFields.every(field => this.getMappingSource(field))
     },
-    testMapping() {
-      if (!this.selectedTargetMessageType) {
-        alert('Please select a target message type')
-        return
-      }
-
-      try {
-        console.log('🧪 Testing mapping with sample data...')
-
-        const transformedData = {}
-        let fieldsTransformed = 0
-
-        this.userFormatFields.forEach(sourceField => {
-          const targetField = this.fieldMappings[sourceField]
-          const transform = this.fieldTransforms[sourceField]
-
-          if (targetField && this.uploadedFormatData[sourceField] !== undefined) {
-            let value = this.uploadedFormatData[sourceField]
-
-            switch (transform) {
-              case 'uppercase':
-                value = String(value).toUpperCase()
-                break
-              case 'lowercase':
-                value = String(value).toLowerCase()
-                break
-              case 'trim':
-                value = String(value).trim()
-                break
-              case 'date':
-                value = new Date(value).toISOString().split('T')[0]
-                break
-            }
-
-            transformedData[targetField] = value
-            fieldsTransformed++
-          }
-        })
-
-        this.testResult = {
-          success: true,
-          fieldsTransformed,
-          transformedData
-        }
-
-        console.log(`✅ Test passed: ${fieldsTransformed} fields transformed`)
-      } catch (error) {
-        this.testResult = {
-          success: false,
-          error: error.message
-        }
-        console.error('❌ Test failed:', error)
-      }
-    },
     saveMappingConfig() {
       if (!this.selectedTargetMessageType) {
         alert('Please select a target message type')
-        return
-      }
-
-      if (!this.isAllFieldsMapped()) {
-        alert('Please map all fields before saving')
         return
       }
 
@@ -909,6 +701,42 @@ export default {
       if (saved) {
         this.savedMappings = JSON.parse(saved)
       }
+    },
+    autoSaveMapping() {
+      if (this.selectedTargetMessageType && this.userFormatFields.length > 0) {
+        const draft = {
+          currentStep: this.currentStep,
+          uploadedFormatName: this.uploadedFormat?.name,
+          uploadedFormatData: this.uploadedFormatData,
+          userFormatFields: this.userFormatFields,
+          selectedTargetMessageType: this.selectedTargetMessageType,
+          fieldMappings: this.fieldMappings,
+          fieldTransforms: this.fieldTransforms,
+          requiredFields: this.requiredFields,
+          savedAt: new Date().toISOString()
+        }
+        localStorage.setItem('mappingDraft', JSON.stringify(draft))
+        this.lastAutoSaved = new Date()
+        console.log('✅ Mapping draft auto-saved')
+      }
+    },
+    loadDraftMapping() {
+      const draft = localStorage.getItem('mappingDraft')
+      if (draft) {
+        try {
+          const data = JSON.parse(draft)
+          this.currentStep = data.currentStep || 1
+          this.uploadedFormatData = data.uploadedFormatData
+          this.userFormatFields = data.userFormatFields || []
+          this.selectedTargetMessageType = data.selectedTargetMessageType || ''
+          this.fieldMappings = data.fieldMappings || {}
+          this.fieldTransforms = data.fieldTransforms || {}
+          this.requiredFields = data.requiredFields || {}
+          console.log('✅ Draft mapping loaded')
+        } catch (error) {
+          console.error('Failed to load draft:', error)
+        }
+      }
     }
   },
   async mounted() {
@@ -921,7 +749,21 @@ export default {
     }
 
     this.loadSavedMappings()
+    this.loadDraftMapping()
     console.log(`📚 Loaded ${this.savedMappings.length} saved mappings`)
+
+    // Setup auto-save every 30 seconds
+    this.autoSaveTimer = setInterval(() => {
+      this.autoSaveMapping()
+    }, 30000)
+  },
+  beforeUnmount() {
+    // Save before leaving
+    this.autoSaveMapping()
+    // Clear auto-save timer
+    if (this.autoSaveTimer) {
+      clearInterval(this.autoSaveTimer)
+    }
   }
 }
 </script>
@@ -1014,271 +856,51 @@ progress {
   border-top: 1px solid #f0f0f0;
 }
 
-/* Drag and Drop Widget Styles */
-.mapping-widget-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin: 2rem 0;
-  min-height: 500px;
+/* Responsive */
+@media (max-width: 768px) {
+  .columns.is-multiline {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+    margin-top: -0.75rem;
+  }
+
+  .column {
+    padding: 0.75rem;
+  }
 }
 
-.mapping-panel {
-  display: flex;
-  flex-direction: column;
-  border: 2px solid #e9ecef;
-  border-radius: 8px;
-  background-color: #f8f9fa;
-  overflow: hidden;
+.test-scenario-card {
+  transition: all 0.3s ease;
+  border-left: 4px solid #e9ecef;
 }
 
-.panel-header {
-  padding: 1rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-bottom: 2px solid #e9ecef;
-}
-
-.source-panel .panel-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-.target-panel .panel-header {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-}
-
-.panel-content {
-  flex: 1;
-  overflow-y: auto;
-  padding: 1rem;
-}
-
-.source-fields,
-.target-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-/* Source Fields (Your Fields) */
-.field-token {
-  padding: 0.75rem;
-  background: white;
-  border: 2px solid #e9ecef;
-  border-radius: 6px;
-  cursor: grab;
-  transition: all 0.2s ease;
-  user-select: none;
-}
-
-.field-token:hover {
-  border-color: #667eea;
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+.test-scenario-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   transform: translateY(-2px);
 }
 
-.field-token:active {
-  cursor: grabbing;
+.test-scenario-card.is-success {
+  border-left-color: #48c774;
+  background-color: #f0fdf4;
 }
 
-.field-token.is-mapped {
-  background-color: #e8f5e9;
-  border-color: #4caf50;
+.test-scenario-card.is-danger {
+  border-left-color: #f14668;
+  background-color: #fdf4f6;
 }
 
-.source-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.field-name {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: #363636;
-}
-
-.field-value {
-  color: #7a7a7a;
-  font-style: italic;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mapped-indicator {
-  display: inline-block;
-  padding: 0.25rem 0.5rem;
-  background-color: #4caf50;
-  color: white;
+code {
+  background-color: #f5f5f5;
+  padding: 0.2rem 0.4rem;
   border-radius: 3px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 0.875rem;
 }
 
-/* Target Fields (Required Westport Fields) */
-.field-drop-zone {
-  padding: 1rem;
-  background: white;
-  border: 2px dashed #ccc;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-  min-height: 80px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.field-drop-zone:hover {
-  border-color: #667eea;
-  background-color: #f5f7ff;
-}
-
-.field-drop-zone.is-drag-over {
-  border-color: #667eea;
-  background-color: #e8eaf6;
-  border-style: solid;
-  box-shadow: inset 0 0 8px rgba(102, 126, 234, 0.2);
-}
-
-.field-drop-zone.is-mapped {
-  border-color: #4caf50;
-  background-color: #f1f8f5;
-  border-style: solid;
-}
-
-.field-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.field-label .field-name {
-  font-weight: 600;
-  color: #363636;
-}
-
-.field-segment {
-  display: inline-block;
-  padding: 0.25rem 0.5rem;
-  background-color: #e9ecef;
-  border-radius: 3px;
-  color: #7a7a7a;
-  font-weight: 500;
-}
-
-.empty-drop-zone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  color: #bbb;
-}
-
-.empty-drop-zone .icon {
-  font-size: 1.5rem;
-}
-
-.mapping-info {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 0.5rem;
-  border-top: 1px solid #e9ecef;
-}
-
-.mapped-field-info {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.mapped-source {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  background-color: #667eea;
-  color: white;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.transform-rule {
-  display: inline-block;
-}
-
-/* Mapping Status */
-.mapping-status-container {
-  margin: 1.5rem 0;
-}
-
-.mapping-status-container .box {
-  background-color: #f8f9fa;
-  border: 1px solid #e9ecef;
-}
-
-progress {
-  height: 1rem;
-  border-radius: 4px;
-}
-
-/* Transformation Config */
-.transformation-config {
-  border: 1px solid #e9ecef;
-  border-radius: 6px;
-}
-
-.transformation-rules {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.rule-config {
-  padding: 0.75rem;
-  background-color: #f8f9fa;
-  border-radius: 4px;
-  border-left: 4px solid #667eea;
-}
-
-.rule-config .level {
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-.rule-config .field-name {
-  display: inline;
-  padding: 0.25rem 0.5rem;
-  background-color: #e9ecef;
-  border-radius: 3px;
-  font-size: 0.85rem;
-}
-
-.rule-config .arrow-icon {
-  margin: 0 0.5rem;
-  color: #bbb;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .mapping-widget-container {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    min-height: auto;
-  }
-
-  .field-token,
-  .field-drop-zone {
-    min-width: 100%;
-  }
-
-  .panel-content {
-    min-height: 300px;
-  }
+pre {
+  font-family: 'Monaco', 'Menlo', monospace;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
 }
 </style>

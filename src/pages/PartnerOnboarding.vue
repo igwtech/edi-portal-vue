@@ -261,6 +261,102 @@
       </div>
     </div>
 
+    <!-- Pending Go-Live Requests Section -->
+    <div v-if="pendingGoLiveRequests.length > 0" class="card mb-5">
+      <header class="card-header has-background-success-light">
+        <p class="card-header-title">
+          <font-awesome-icon icon="rocket" class="mr-2 has-text-success" />
+          Pending Go-Live Approval Requests ({{ pendingGoLiveRequests.length }})
+        </p>
+      </header>
+      <div class="card-content">
+        <div v-for="goLiveRequest in pendingGoLiveRequests" :key="goLiveRequest.id" class="box mb-4 go-live-card">
+          <div class="columns is-multiline">
+            <!-- Partner Info -->
+            <div class="column is-3">
+              <div class="box has-background-white-bis">
+                <p class="heading">Partner</p>
+                <p class="title is-5">{{ goLiveRequest.partnerName }}</p>
+                <p class="is-size-7"><strong>Request ID:</strong> {{ goLiveRequest.id }}</p>
+                <p class="is-size-7 mt-2"><strong>Date:</strong> {{ formatDate(goLiveRequest.requestDate) }}</p>
+              </div>
+            </div>
+
+            <!-- Test Results -->
+            <div class="column is-3">
+              <div class="box has-background-white-bis">
+                <p class="heading">Test Results</p>
+                <div class="mb-3">
+                  <p class="is-size-7"><strong>Success Rate:</strong></p>
+                  <progress 
+                    class="progress is-small"
+                    :class="goLiveRequest.testSuccessRate === 100 ? 'is-success' : 'is-warning'"
+                    :value="goLiveRequest.testSuccessRate"
+                    max="100"
+                  ></progress>
+                  <p class="is-size-7 has-text-centered">{{ goLiveRequest.testSuccessRate }}%</p>
+                </div>
+                <p class="is-size-7"><strong>Connectivity:</strong> {{ getGoLiveConnectivityLabel(goLiveRequest.connectivityMethod) }}</p>
+              </div>
+            </div>
+
+            <!-- Configuration Summary -->
+            <div class="column is-3">
+              <div class="box has-background-white-bis">
+                <p class="heading">Configuration</p>
+                <p class="is-size-7 mb-2">
+                  <strong>Message Fields:</strong> {{ countMappedFields(goLiveRequest.mappingConfig) }}
+                </p>
+                <p class="is-size-7 mb-2">
+                  <strong>Transformations:</strong> {{ countTransformations(goLiveRequest.mappingConfig) }}
+                </p>
+                <p v-if="goLiveRequest.comments" class="is-size-7 mt-2">
+                  <strong>Comments:</strong> {{ goLiveRequest.comments.substring(0, 100) }}...
+                </p>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="column is-3">
+              <div class="box has-background-white-bis">
+                <p class="heading">Actions</p>
+                <div class="buttons is-vertical is-fullwidth">
+                  <button 
+                    @click="viewGoLiveDetails(goLiveRequest)"
+                    class="button is-info is-small"
+                  >
+                    <span class="icon"><font-awesome-icon icon="eye" /></span>
+                    <span>Review</span>
+                  </button>
+                  <button 
+                    @click="approveGoLive(goLiveRequest)"
+                    class="button is-success is-small"
+                  >
+                    <span class="icon"><font-awesome-icon icon="check" /></span>
+                    <span>Approve</span>
+                  </button>
+                  <button 
+                    @click="requestGoLiveClarification(goLiveRequest)"
+                    class="button is-warning is-small"
+                  >
+                    <span class="icon"><font-awesome-icon icon="question" /></span>
+                    <span>Request Info</span>
+                  </button>
+                  <button 
+                    @click="requestGoLiveRetesting(goLiveRequest)"
+                    class="button is-danger is-small"
+                  >
+                    <span class="icon"><font-awesome-icon icon="redo" /></span>
+                    <span>Re-Test</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Partners Management -->
     <div class="columns">
       <!-- Partner List -->
@@ -806,6 +902,128 @@
         </footer>
       </div>
     </div>
+
+    <!-- Go-Live Details Modal -->
+    <div class="modal" :class="{ 'is-active': showGoLiveDetailsModal }">
+      <div class="modal-background" @click="showGoLiveDetailsModal = false"></div>
+      <div class="modal-card" v-if="selectedGoLiveRequest">
+        <header class="modal-card-head has-background-success-light">
+          <p class="modal-card-title has-text-success">
+            <font-awesome-icon icon="rocket" class="mr-2" />
+            Go-Live Request Details
+          </p>
+          <button class="delete" aria-label="close" @click="showGoLiveDetailsModal = false"></button>
+        </header>
+        <section class="modal-card-body">
+          <!-- Partner Info -->
+          <div class="box mb-4">
+            <p class="heading">Partner Information</p>
+            <div class="columns">
+              <div class="column is-6">
+                <p><strong>Partner Name:</strong> {{ selectedGoLiveRequest.partnerName }}</p>
+                <p><strong>Request ID:</strong> {{ selectedGoLiveRequest.id }}</p>
+                <p><strong>Status:</strong> <span class="tag is-warning">{{ selectedGoLiveRequest.status }}</span></p>
+              </div>
+              <div class="column is-6">
+                <p><strong>Request Date:</strong> {{ formatDate(selectedGoLiveRequest.requestDate) }}</p>
+                <p><strong>Connectivity Method:</strong> {{ getGoLiveConnectivityLabel(selectedGoLiveRequest.connectivityMethod) }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Test Results -->
+          <div class="box mb-4">
+            <p class="heading mb-3">Test Results Summary</p>
+            <progress 
+              class="progress"
+              :class="selectedGoLiveRequest.testSuccessRate === 100 ? 'is-success' : 'is-warning'"
+              :value="selectedGoLiveRequest.testSuccessRate"
+              max="100"
+            ></progress>
+            <p class="is-size-7 mt-2">Overall Success Rate: {{ selectedGoLiveRequest.testSuccessRate }}%</p>
+            <div class="columns is-multiline mt-4" v-if="selectedGoLiveRequest.testResults">
+              <div v-for="(result, testName) in selectedGoLiveRequest.testResults" :key="testName" class="column is-6">
+                <div class="box" :class="result.passed ? 'has-background-success-light' : 'has-background-danger-light'">
+                  <p class="is-size-7"><strong>{{ formatTestName(testName) }}:</strong></p>
+                  <p class="is-size-7" :class="result.passed ? 'has-text-success' : 'has-text-danger'">
+                    {{ result.passed ? '✓ PASSED' : '✗ FAILED' }}
+                  </p>
+                  <p class="is-size-7 mt-2 has-text-grey">{{ result.message }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuration Details -->
+          <div class="box mb-4">
+            <p class="heading mb-3">Configuration Summary</p>
+            <div class="columns is-multiline">
+              <div class="column is-6">
+                <p><strong>Mapped Fields:</strong> {{ countMappedFields(selectedGoLiveRequest.mappingConfig) }}</p>
+                <p><strong>Transformations:</strong> {{ countTransformations(selectedGoLiveRequest.mappingConfig) }}</p>
+              </div>
+              <div class="column is-6">
+                <p v-if="selectedGoLiveRequest.attachmentName"><strong>Attachment:</strong> {{ selectedGoLiveRequest.attachmentName }}</p>
+                <p><strong>Comments:</strong> {{ selectedGoLiveRequest.comments || 'N/A' }}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <footer class="modal-card-foot">
+          <div class="buttons">
+            <button class="button" @click="showGoLiveDetailsModal = false">Close</button>
+            <button class="button is-success" @click="approveGoLiveFromModal">
+              <span class="icon"><font-awesome-icon icon="check" /></span>
+              <span>Approve & Activate</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Go-Live Response Modal -->
+    <div class="modal" :class="{ 'is-active': showGoLiveResponseModal }">
+      <div class="modal-background" @click="showGoLiveResponseModal = false"></div>
+      <div class="modal-card" v-if="selectedGoLiveRequest">
+        <header class="modal-card-head">
+          <p class="modal-card-title">
+            <font-awesome-icon :icon="goLiveResponseType === 'approve' ? 'check' : goLiveResponseType === 'clarify' ? 'question' : 'redo'" class="mr-2" />
+            {{ goLiveResponseTitle }}
+          </p>
+          <button class="delete" aria-label="close" @click="showGoLiveResponseModal = false"></button>
+        </header>
+        <section class="modal-card-body">
+          <div class="field">
+            <label class="label">{{ goLiveResponseLabel }}</label>
+            <div class="control">
+              <textarea 
+                v-model="goLiveResponse" 
+                class="textarea" 
+                :placeholder="goLiveResponsePlaceholder"
+                rows="6"
+              ></textarea>
+            </div>
+          </div>
+          <div v-if="goLiveResponseType === 'clarify'" class="field">
+            <label class="checkbox">
+              <input type="checkbox" v-model="sendDocumentRequest">
+              Request additional documentation
+            </label>
+          </div>
+        </section>
+        <footer class="modal-card-foot">
+          <button class="button" @click="showGoLiveResponseModal = false">Cancel</button>
+          <button 
+            class="button"
+            :class="goLiveResponseType === 'approve' ? 'is-success' : goLiveResponseType === 'clarify' ? 'is-warning' : 'is-danger'"
+            @click="submitGoLiveResponse"
+          >
+            <span class="icon"><font-awesome-icon :icon="goLiveResponseType === 'approve' ? 'check' : goLiveResponseType === 'clarify' ? 'question' : 'redo'" /></span>
+            <span>{{ goLiveResponseButtonText }}</span>
+          </button>
+        </footer>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -820,13 +1038,19 @@ export default {
       showApprovalModal: false,
       showRejectionModal: false,
       showDetailsModal: false,
+      showGoLiveDetailsModal: false,
+      showGoLiveResponseModal: false,
       detailsTab: 'company',
       selectedRegistration: null,
+      selectedGoLiveRequest: null,
       detailsRegistration: null,
       editedDetails: {},
       approvalMessageTypes: [],
       approvalNotes: '',
       rejectionReason: '',
+      goLiveResponse: '',
+      goLiveResponseType: 'approve', // 'approve', 'clarify', 'retest'
+      sendDocumentRequest: false,
       statusFilter: '',
       isSubmitting: false,
       newPartner: {
@@ -898,6 +1122,11 @@ export default {
     pendingRegistrations() {
       return this.$store.state.partners.registrationRequests?.filter(r => r.status === 'Pending Approval') || []
     },
+
+    pendingGoLiveRequests() {
+      const requests = JSON.parse(localStorage.getItem('goLiveRequests') || '[]')
+      return requests.filter(r => r.status === 'Pending Review')
+    },
     
     filteredPartners() {
       if (!this.statusFilter) return this.partners
@@ -919,6 +1148,42 @@ export default {
       })
       
       return stats
+    },
+
+    goLiveResponseTitle() {
+      const titles = {
+        approve: 'Approve Go-Live Request',
+        clarify: 'Request Additional Information',
+        retest: 'Request Re-Testing'
+      }
+      return titles[this.goLiveResponseType] || 'Go-Live Request'
+    },
+
+    goLiveResponseLabel() {
+      const labels = {
+        approve: 'Approval Confirmation Message',
+        clarify: 'Clarification Questions/Notes',
+        retest: 'Reason for Re-Testing'
+      }
+      return labels[this.goLiveResponseType] || 'Message'
+    },
+
+    goLiveResponsePlaceholder() {
+      const placeholders = {
+        approve: 'Enter a confirmation message to be sent to the partner...',
+        clarify: 'Specify what information or clarifications are needed...',
+        retest: 'Explain which tests need to be repeated and why...'
+      }
+      return placeholders[this.goLiveResponseType] || 'Enter message...'
+    },
+
+    goLiveResponseButtonText() {
+      const buttons = {
+        approve: 'Approve & Activate',
+        clarify: 'Send Request',
+        retest: 'Request Re-Testing'
+      }
+      return buttons[this.goLiveResponseType] || 'Send'
     },
     
     pendingApprovalsCount() {
@@ -1298,6 +1563,185 @@ export default {
         case 'info': return 'fas fa-info-circle has-text-info'
         default: return 'fas fa-bell has-text-grey'
       }
+    },
+    
+    // Go-Live Request Methods
+    viewGoLiveDetails(goLiveRequest) {
+      this.selectedGoLiveRequest = goLiveRequest
+      this.showGoLiveDetailsModal = true
+    },
+
+    countMappedFields(mappingConfig) {
+      if (!mappingConfig || !mappingConfig.fieldMappings) return 0
+      return Object.keys(mappingConfig.fieldMappings || {}).length
+    },
+
+    countTransformations(mappingConfig) {
+      if (!mappingConfig || !mappingConfig.fieldTransforms) return 0
+      return Object.keys(mappingConfig.fieldTransforms || {}).length
+    },
+
+    getGoLiveConnectivityLabel(method) {
+      const labels = {
+        api: 'REST API (JSON)',
+        https: 'HTTPS POST',
+        sftp: 'SFTP',
+        email: 'Email',
+        edi: 'EDI Network (VAN)'
+      }
+      return labels[method] || method
+    },
+
+    formatTestName(testName) {
+      const names = {
+        sendMessage: 'Send Message',
+        statusMessage: 'Receive Status',
+        mandatoryFields: 'Mandatory Fields',
+        fieldValidation: 'Field Validation',
+        errorHandling: 'Error Handling',
+        performance: 'Performance'
+      }
+      return names[testName] || testName
+    },
+
+    approveGoLive(goLiveRequest) {
+      this.selectedGoLiveRequest = goLiveRequest
+      this.goLiveResponseType = 'approve'
+      this.goLiveResponse = `Congratulations! Your go-live request for ${goLiveRequest.partnerName} has been approved.\n\nYour account is now promoted to production capability. You can begin sending live messages through your configured connectivity method.`
+      this.showGoLiveResponseModal = true
+    },
+
+    requestGoLiveClarification(goLiveRequest) {
+      this.selectedGoLiveRequest = goLiveRequest
+      this.goLiveResponseType = 'clarify'
+      this.goLiveResponse = ''
+      this.sendDocumentRequest = false
+      this.showGoLiveResponseModal = true
+    },
+
+    requestGoLiveRetesting(goLiveRequest) {
+      this.selectedGoLiveRequest = goLiveRequest
+      this.goLiveResponseType = 'retest'
+      this.goLiveResponse = ''
+      this.showGoLiveResponseModal = true
+    },
+
+    approveGoLiveFromModal() {
+      this.goLiveResponseType = 'approve'
+      this.goLiveResponse = `Congratulations! Your go-live request has been approved.\n\nYour account is now promoted to production capability.`
+      this.submitGoLiveResponse()
+    },
+
+    submitGoLiveResponse() {
+      if (!this.goLiveResponse) {
+        alert('Please enter a response message')
+        return
+      }
+
+      try {
+        // Update go-live request status in localStorage
+        const goLiveRequests = JSON.parse(localStorage.getItem('goLiveRequests') || '[]')
+        const index = goLiveRequests.findIndex(r => r.id === this.selectedGoLiveRequest.id)
+        
+        if (index !== -1) {
+          if (this.goLiveResponseType === 'approve') {
+            // Approve and activate
+            goLiveRequests[index].status = 'Approved'
+            goLiveRequests[index].approvalDate = new Date().toISOString()
+            goLiveRequests[index].approvalNotes = this.goLiveResponse
+            goLiveRequests[index].adminEmail = this.$store.state.user.profile?.email || 'admin@westport.io'
+
+            // Create or update partner status to Active (Production)
+            const partner = this.partners.find(p => p.name === this.selectedGoLiveRequest.partnerName)
+            if (partner) {
+              this.$store.commit('partners/UPDATE_PARTNER', {
+                id: partner.id,
+                updates: {
+                  status: 'Active',
+                  goLiveStatus: 'Production',
+                  promotedToProductionAt: new Date().toISOString()
+                }
+              })
+            }
+
+            // Send approval email to partner
+            this.sendGoLiveApprovalEmail(this.selectedGoLiveRequest)
+            alert('✅ Go-Live request approved and partner promoted to production!')
+          } else if (this.goLiveResponseType === 'clarify') {
+            // Request clarification
+            goLiveRequests[index].status = 'Pending Review'
+            goLiveRequests[index].clarificationRequest = this.goLiveResponse
+            goLiveRequests[index].documentRequestRequired = this.sendDocumentRequest
+            goLiveRequests[index].clarificationDate = new Date().toISOString()
+
+            this.sendGoLiveClarificationEmail(this.selectedGoLiveRequest)
+            alert('✅ Clarification request sent to partner')
+          } else if (this.goLiveResponseType === 'retest') {
+            // Request re-testing
+            goLiveRequests[index].status = 'Pending Review'
+            goLiveRequests[index].retestRequest = this.goLiveResponse
+            goLiveRequests[index].retestDate = new Date().toISOString()
+
+            this.sendGoLiveRetestEmail(this.selectedGoLiveRequest)
+            alert('✅ Re-testing request sent to partner')
+          }
+
+          localStorage.setItem('goLiveRequests', JSON.stringify(goLiveRequests))
+        }
+
+        this.showGoLiveResponseModal = false
+        this.selectedGoLiveRequest = null
+        this.goLiveResponse = ''
+      } catch (error) {
+        console.error('Error submitting go-live response:', error)
+        alert('❌ Error processing go-live response')
+      }
+    },
+
+    sendGoLiveApprovalEmail(goLiveRequest) {
+      const email = {
+        to: goLiveRequest.partnerName + '@example.com', // In production, get actual email
+        subject: `Go-Live Approval: Your Account is Now in Production`,
+        template: 'go_live_approval',
+        data: {
+          partnerName: goLiveRequest.partnerName,
+          requestId: goLiveRequest.id,
+          approvalDate: new Date().toLocaleDateString(),
+          connectivityMethod: this.getGoLiveConnectivityLabel(goLiveRequest.connectivityMethod)
+        }
+      }
+      console.log('📧 Go-Live Approval Email:', email)
+      localStorage.setItem('lastPartnerEmail', JSON.stringify(email))
+    },
+
+    sendGoLiveClarificationEmail(goLiveRequest) {
+      const email = {
+        to: goLiveRequest.partnerName + '@example.com',
+        subject: `Go-Live Request: Additional Information Required`,
+        template: 'go_live_clarification',
+        data: {
+          partnerName: goLiveRequest.partnerName,
+          requestId: goLiveRequest.id,
+          clarificationRequest: this.goLiveResponse
+        }
+      }
+      console.log('📧 Clarification Email:', email)
+      localStorage.setItem('lastPartnerEmail', JSON.stringify(email))
+    },
+
+    sendGoLiveRetestEmail(goLiveRequest) {
+      const email = {
+        to: goLiveRequest.partnerName + '@example.com',
+        subject: `Go-Live Request: Re-Testing Required`,
+        template: 'go_live_retest',
+        data: {
+          partnerName: goLiveRequest.partnerName,
+          requestId: goLiveRequest.id,
+          retestReason: this.goLiveResponse
+        }
+      }
+      console.log('📧 Re-Test Email:', email)
+      localStorage.setItem('lastPartnerEmail', JSON.stringify(email))
     },
     
     // Utility Methods
