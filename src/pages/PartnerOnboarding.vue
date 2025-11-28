@@ -25,7 +25,7 @@
                 </button>
                 <button class="button is-light" @click="downloadTemplates" title="Download Templates">
                   <span class="icon">
-                    <font-awesome-icon icon="download" />
+                    <font-awesome-icon icon="file-download" />
                   </span>
                 </button>
               </div>
@@ -119,77 +119,7 @@
     </div>
 
     <!-- Partner Journey Progress -->
-    <div class="card mb-5">
-      <header class="card-header">
-        <p class="card-header-title">
-          <font-awesome-icon icon="route" class="mr-2" />
-          Partner Onboarding Journey
-        </p>
-      </header>
-      <div class="card-content">
-        <div class="steps">
-          <div class="step-item is-completed">
-            <div class="step-marker">
-              <span class="icon">
-                <font-awesome-icon icon="user-plus" />
-              </span>
-            </div>
-            <div class="step-details">
-              <p class="step-title">Registration</p>
-              <p class="has-text-grey">Secure registration with role-based access</p>
-            </div>
-          </div>
-          
-          <div class="step-item is-completed">
-            <div class="step-marker">
-              <span class="icon">
-                <font-awesome-icon icon="cog" />
-              </span>
-            </div>
-            <div class="step-details">
-              <p class="step-title">Profile Setup</p>
-              <p class="has-text-grey">Create profile and subscribe to message types</p>
-            </div>
-          </div>
-          
-          <div class="step-item is-active">
-            <div class="step-marker">
-              <span class="icon">
-                <font-awesome-icon icon="vial" />
-              </span>
-            </div>
-            <div class="step-details">
-              <p class="step-title">UAT Testing</p>
-              <p class="has-text-grey">Complete UAT with 2+ test transactions per message type</p>
-            </div>
-          </div>
-          
-          <div class="step-item">
-            <div class="step-marker">
-              <span class="icon">
-                <font-awesome-icon icon="check-double" />
-              </span>
-            </div>
-            <div class="step-details">
-              <p class="step-title">Go-Live Approval</p>
-              <p class="has-text-grey">Submit go-live request through approval workflow</p>
-            </div>
-          </div>
-          
-          <div class="step-item">
-            <div class="step-marker">
-              <span class="icon">
-                <font-awesome-icon icon="rocket" />
-              </span>
-            </div>
-            <div class="step-details">
-              <p class="step-title">Production Ready</p>
-              <p class="has-text-grey">Activated in production with full compliance</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+
 
     <!-- Pending Registration Approvals Section -->
     <div v-if="pendingRegistrations.length > 0" class="card mb-5">
@@ -339,7 +269,7 @@
                     @click="requestGoLiveClarification(goLiveRequest)"
                     class="button is-warning is-small"
                   >
-                    <span class="icon"><font-awesome-icon icon="question" /></span>
+                    <span class="icon"><font-awesome-icon icon="question-circle" /></span>
                     <span>Request Info</span>
                   </button>
                   <button 
@@ -424,7 +354,7 @@
                       </div>
                     </td>
                     <td>
-                      <div class="progress-wrapper">
+                      <div class="progress-wrapper" v-if="partner.uatProgress">
                         <progress 
                           class="progress is-small"
                           :class="getUATProgressClass(partner.uatProgress.percentage)"
@@ -434,6 +364,14 @@
                           {{ partner.uatProgress.percentage }}%
                         </progress>
                         <small>{{ partner.uatProgress.completed }}/{{ partner.uatProgress.required }} tests</small>
+                      </div>
+                      <div v-else class="progress-wrapper">
+                        <progress 
+                          class="progress is-small"
+                          :value="0" 
+                          max="100"
+                        ></progress>
+                        <small>0/0 tests</small>
                       </div>
                     </td>
                     <td>
@@ -595,7 +533,7 @@
               <label class="label">Message Type Subscriptions</label>
               <div class="control">
                 <div class="columns is-multiline">
-                  <div v-for="messageType in availableMessageTypes" :key="messageType.code" class="column is-half">
+                  <div v-if="availableMessageTypes && availableMessageTypes.length > 0" v-for="messageType in availableMessageTypes" :key="messageType.code" class="column is-half">
                     <label class="checkbox">
                       <input 
                         type="checkbox" 
@@ -606,6 +544,9 @@
                       <br>
                       <small class="has-text-grey">{{ messageType.description }}</small>
                     </label>
+                  </div>
+                  <div v-else class="column is-12">
+                    <p class="has-text-grey">Loading message types...</p>
                   </div>
                 </div>
               </div>
@@ -626,7 +567,7 @@
             </div>
           </form>
         </section>
-        <footer class="modal-card-foot">
+        <footer class="modal-card-foot buttons">
           <button class="button is-primary" @click="submitRegistration" :disabled="isSubmitting">
             <span v-if="isSubmitting" class="icon">
               <font-awesome-icon icon="spinner" spin />
@@ -794,7 +735,7 @@
             </div>
           </div>
         </section>
-        <footer class="modal-card-foot">
+        <footer class="modal-card-foot buttons">
           <button class="button is-success" @click="selectForApproval(detailsRegistration)">
             <span class="icon"><font-awesome-icon icon="check" /></span>
             <span>Approve Registration</span>
@@ -1049,7 +990,7 @@ export default {
       approvalNotes: '',
       rejectionReason: '',
       goLiveResponse: '',
-      goLiveResponseType: 'approve', // 'approve', 'clarify', 'retest'
+      goLiveResponseType: 'approve',
       sendDocumentRequest: false,
       statusFilter: '',
       isSubmitting: false,
@@ -1061,28 +1002,6 @@ export default {
         accessRole: '',
         status: 'Registration'
       },
-      availableMessageTypes: [
-        {
-          code: 'COPARN',
-          name: 'Container Announcement',
-          description: 'Container discharge/loading lists and stowage plans'
-        },
-        {
-          code: 'CODECO', 
-          name: 'Container Gate Movement',
-          description: 'Container gate-in/gate-out and equipment status'
-        },
-        {
-          code: 'COARRI',
-          name: 'Container Arrival Notice', 
-          description: 'Vessel and container arrival notifications'
-        },
-        {
-          code: 'CUSDEC',
-          name: 'Customs Declaration',
-          description: 'Customs clearance and declaration messages'
-        }
-      ],
       recentNotifications: [
         {
           id: 1,
@@ -1118,6 +1037,7 @@ export default {
   computed: {
     ...mapState('partners', ['partners']),
     ...mapGetters('partners', ['activePartners']),
+    ...mapGetters('documents', ['allDocuments']),
     
     pendingRegistrations() {
       return this.$store.state.partners.registrationRequests?.filter(r => r.status === 'Pending Approval') || []
@@ -1187,7 +1107,18 @@ export default {
     },
     
     pendingApprovalsCount() {
-      return this.partners.filter(p => p.status === 'Pending Approval').length
+      return this.pendingRegistrations.length + this.pendingGoLiveRequests.length
+    },
+
+    availableMessageTypes() {
+      if (!this.allDocuments || this.allDocuments.length === 0) {
+        return []
+      }
+      return this.allDocuments.map(doc => ({
+        code: doc.code,
+        name: doc.name,
+        description: `${doc.name} - ${doc.category}`
+      }))
     }
   },
   methods: {
@@ -1779,6 +1710,36 @@ export default {
 </script>
 
 <style scoped>
+.button.is-success {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-success:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-success .icon {
+  color: white !important;
+}
+
+.message.is-info {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-header {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-body {
+  background-color: #0a3a52 !important;
+  color: white !important;
+}
+
 .partner-portal {
   padding: 0 1rem;
 }
@@ -1948,9 +1909,18 @@ export default {
 }
 
 /* Modal Improvements */
+.modal {
+  z-index: 1040 !important;
+}
+
+.modal-background {
+  z-index: 1030 !important;
+}
+
 .modal-card {
   width: 600px;
   max-width: 90vw;
+  z-index: 1050 !important;
 }
 
 /* Responsive Design */

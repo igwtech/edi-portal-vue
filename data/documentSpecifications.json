@@ -1,0 +1,752 @@
+{
+  "documentSpecifications": [
+    {
+      "id": 1,
+      "code": "CODECO",
+      "name": "Container Gate In/Out",
+      "category": "Gate Movement",
+      "direction": "Both",
+      "primaryFormat": "JSON",
+      "primaryInterface": "DB API/REST",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D95B",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "SFTP",
+          "supported": true
+        },
+        {
+          "method": "FTP",
+          "supported": true
+        },
+        {
+          "method": "Email",
+          "supported": true
+        }
+      ],
+      "status": "Active"
+    },
+    {
+      "id": 2,
+      "code": "COARRI",
+      "name": "Vessel Discharge/Load",
+      "category": "Vessel Movement",
+      "direction": "Both",
+      "primaryFormat": "JSON",
+      "primaryInterface": "DB API/REST",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D95B",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "SFTP",
+          "supported": true
+        },
+        {
+          "method": "FTP",
+          "supported": true
+        },
+        {
+          "method": "Email",
+          "supported": true
+        }
+      ],
+      "status": "Active"
+    },
+    {
+      "id": 3,
+      "code": "COPARN",
+      "name": "Export Booking Laden/MT",
+      "category": "Booking",
+      "direction": "Inbound",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "SFTP/Email",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D95B",
+          "supported": true
+        },
+        {
+          "format": "EDIFACT",
+          "version": "D00B",
+          "supported": true
+        },
+        {
+          "format": "EDIFACT",
+          "version": "D10B",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "SFTP",
+          "supported": true
+        },
+        {
+          "method": "FTP",
+          "supported": true
+        },
+        {
+          "method": "Email",
+          "supported": true
+        }
+      ],
+      "status": "Active"
+    },
+    {
+      "id": 4,
+      "code": "IFTMBC",
+      "name": "Export Booking Laden/MT",
+      "category": "Booking",
+      "direction": "Inbound",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "SFTP/Email",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D98A",
+          "supported": true
+        },
+        {
+          "format": "EDIFACT",
+          "version": "D10B",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "SFTP",
+          "supported": true
+        },
+        {
+          "method": "FTP",
+          "supported": true
+        },
+        {
+          "method": "Email",
+          "supported": true
+        }
+      ],
+      "status": "Active"
+    },
+    {
+      "id": 5,
+      "code": "COPRAR",
+      "name": "Discharge and Loading Order",
+      "category": "Order",
+      "direction": "Inbound",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "SFTP/Email",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D95B",
+          "supported": true
+        },
+        {
+          "format": "EDIFACT",
+          "version": "D00B",
+          "supported": true
+        },
+        {
+          "format": "EDIFACT",
+          "version": "D10B",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "SFTP",
+          "supported": true
+        },
+        {
+          "method": "FTP",
+          "supported": true
+        },
+        {
+          "method": "Email",
+          "supported": true
+        }
+      ],
+      "status": "Active"
+    },
+    {
+      "id": 6,
+      "code": "COREOR",
+      "name": "EDO Release",
+      "category": "Release",
+      "direction": "Both",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "Email",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D98B",
+          "supported": true
+        },
+        {
+          "format": "EDIFACT",
+          "version": "D95B",
+          "supported": true
+        },
+        {
+          "format": "EDIFACT",
+          "version": "D10B",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "Email",
+          "supported": true
+        },
+        {
+          "method": "FTP",
+          "supported": true
+        }
+      ],
+      "status": "Active"
+    },
+    {
+      "id": 7,
+      "code": "COREOR-IMP",
+      "name": "FOT Creation in OPUS",
+      "category": "FOT",
+      "direction": "Outbound",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "DB",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D95B",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "FTP",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "Oracle JDBC",
+      "databaseSupported": true,
+      "status": "Active"
+    },
+    {
+      "id": 8,
+      "code": "CUSRES-EXP",
+      "name": "Export Release in OPUS",
+      "category": "Release",
+      "direction": "Outbound",
+      "primaryFormat": "TXT",
+      "primaryInterface": "JSON",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "JSON",
+          "supported": true
+        },
+        {
+          "format": "Text",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "FTP",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": true,
+      "status": "Active"
+    },
+    {
+      "id": 9,
+      "code": "ORDERS",
+      "name": "Work Order by SCN",
+      "category": "Order",
+      "direction": "Inbound",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "Email",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D00A",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "Email",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": false,
+      "status": "Active"
+    },
+    {
+      "id": 10,
+      "code": "CMA_BSR",
+      "name": "Export Booking for CMA",
+      "category": "Booking",
+      "direction": "Inbound",
+      "primaryFormat": "JSON",
+      "primaryInterface": "API/REST",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [],
+      "transportMethods": [
+        {
+          "method": "API/REST",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "None",
+      "databaseSupported": false,
+      "status": "Active"
+    },
+    {
+      "id": 11,
+      "code": "PKNET-INC",
+      "name": "Incoming Government",
+      "category": "Government",
+      "direction": "Inbound",
+      "primaryFormat": "CSV",
+      "primaryInterface": "FTP",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "CSV",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "FTP",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": false,
+      "status": "Active"
+    },
+    {
+      "id": 12,
+      "code": "PKNET-OUT",
+      "name": "Outgoing PKNET Data",
+      "category": "Government",
+      "direction": "Outbound",
+      "primaryFormat": "None",
+      "primaryInterface": "DB Oracle JDBC",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "CSV",
+          "supported": true
+        },
+        {
+          "format": "Excel",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "FTP",
+          "supported": false
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": true,
+      "status": "Active"
+    },
+    {
+      "id": 13,
+      "code": "CUSDEC-LPK",
+      "name": "LPK ZB Declaration",
+      "category": "Customs Declaration",
+      "direction": "Inbound",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "HTTPS",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "921",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "HTTPS",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": false,
+      "status": "Active"
+    },
+    {
+      "id": 14,
+      "code": "CUSDEC-PKFZ",
+      "name": "PKFZ ZB Declaration",
+      "category": "Customs Declaration",
+      "direction": "Inbound",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "FTP",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "921",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "FTP",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": false,
+      "status": "Active"
+    },
+    {
+      "id": 15,
+      "code": "GCS",
+      "name": "Import Release",
+      "category": "Release",
+      "direction": "Inbound",
+      "primaryFormat": "TXT",
+      "primaryInterface": "JSON",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "Text",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "FTP",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": false,
+      "status": "Active"
+    },
+    {
+      "id": 16,
+      "code": "VERMAS",
+      "name": "Verified Gross Mass",
+      "category": "Cargo Info",
+      "direction": "Inbound",
+      "primaryFormat": "None",
+      "primaryInterface": "DB Oracle JDBC",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D95B",
+          "supported": false
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "SFTP",
+          "supported": false
+        },
+        {
+          "method": "FTP",
+          "supported": false
+        },
+        {
+          "method": "Email",
+          "supported": false
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": true,
+      "status": "Active"
+    },
+    {
+      "id": 17,
+      "code": "CUSCAR-INC",
+      "name": "Container and Conventional",
+      "category": "Customs",
+      "direction": "Inbound",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "HTTPS",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "921",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "HTTPS",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": false,
+      "status": "Active"
+    },
+    {
+      "id": 18,
+      "code": "CUSCAR-OUT",
+      "name": "DMP6 Declaration",
+      "category": "Customs",
+      "direction": "Outbound",
+      "primaryFormat": "BAPI",
+      "primaryInterface": "API/REST",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [],
+      "transportMethods": [
+        {
+          "method": "API/REST",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "CUSCAR EDIFACT 921",
+      "databaseSupported": false,
+      "status": "Active"
+    },
+    {
+      "id": 19,
+      "code": "POPRES",
+      "name": "ZB Acknowledgement",
+      "category": "Acknowledgement",
+      "direction": "Outbound",
+      "primaryFormat": "None",
+      "primaryInterface": "DB Oracle JDBC",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "921",
+          "supported": false
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "HTTPS",
+          "supported": false
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": true,
+      "status": "Active"
+    },
+    {
+      "id": 20,
+      "code": "TPFREP",
+      "name": "Terminal Performance",
+      "category": "Performance",
+      "direction": "Outbound",
+      "primaryFormat": "BAPI",
+      "primaryInterface": "API/REST",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D00B",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "SFTP",
+          "supported": true
+        },
+        {
+          "method": "FTP",
+          "supported": true
+        },
+        {
+          "method": "Email",
+          "supported": true
+        }
+      ],
+      "status": "Active"
+    },
+    {
+      "id": 21,
+      "code": "UCUSTOMS-INC",
+      "name": "Customs Messages",
+      "category": "Customs",
+      "direction": "Inbound",
+      "primaryFormat": "XML",
+      "primaryInterface": "FTP",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "XML",
+          "version": "1.0",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "FTP",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": true,
+      "status": "Active"
+    },
+    {
+      "id": 22,
+      "code": "UCUSTOMS-OUT",
+      "name": "Internal Customs Messages",
+      "category": "Customs",
+      "direction": "Outbound",
+      "primaryFormat": "DB",
+      "primaryInterface": "DB Oracle JDBC",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "XML",
+          "version": "1.0",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "FTP",
+          "supported": true
+        }
+      ],
+      "backendDatabase": "DB Oracle JDBC",
+      "databaseSupported": true,
+      "status": "Active"
+    },
+    {
+      "id": 23,
+      "code": "INVOIC",
+      "name": "Invoice",
+      "category": "Invoice",
+      "direction": "Outbound",
+      "primaryFormat": "EDI",
+      "primaryInterface": "DB Oracle JDBC",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "D00A",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "SFTP",
+          "supported": true
+        },
+        {
+          "method": "FTP",
+          "supported": true
+        },
+        {
+          "method": "Email",
+          "supported": true
+        }
+      ],
+      "status": "Active"
+    },
+    {
+      "id": 24,
+      "code": "IFTDGN",
+      "name": "DG Declaration",
+      "category": "Dangerous Goods",
+      "direction": "Inbound",
+      "primaryFormat": "EDIFACT",
+      "primaryInterface": "HTTPS",
+      "primaryInterfaceSupported": true,
+      "alternateFormats": [
+        {
+          "format": "EDIFACT",
+          "version": "971",
+          "supported": true
+        },
+        {
+          "format": "EDIFACT",
+          "version": "D10B",
+          "supported": true
+        }
+      ],
+      "transportMethods": [
+        {
+          "method": "HTTPS",
+          "supported": true
+        },
+        {
+          "method": "FTP",
+          "supported": true
+        }
+      ],
+      "status": "Active"
+    }
+  ],
+  "categories": [
+    "Gate Movement",
+    "Vessel Movement",
+    "Booking",
+    "Order",
+    "Release",
+    "FOT",
+    "Government",
+    "Customs Declaration",
+    "Customs",
+    "Cargo Info",
+    "Acknowledgement",
+    "Performance",
+    "Invoice",
+    "Dangerous Goods"
+  ],
+  "supportedFormats": [
+    "JSON",
+    "EDIFACT",
+    "XML",
+    "CSV",
+    "TXT",
+    "EDI",
+    "BAPI"
+  ],
+  "supportedTransportMethods": [
+    "API/REST",
+    "SFTP",
+    "FTP",
+    "Email",
+    "HTTPS",
+    "DB Oracle JDBC"
+  ],
+  "directions": [
+    "Inbound",
+    "Outbound",
+    "Both"
+  ]
+}

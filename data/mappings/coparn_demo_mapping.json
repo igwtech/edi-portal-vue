@@ -1,0 +1,308 @@
+{
+  "id": "COPARN_DEMO_20250201",
+  "name": "COPARN EDIFACT Demo Mapping",
+  "description": "Complete field mapping configuration from COPARN EDIFACT to Westport JSON format",
+  "sourceFormat": "COPARN_EDIFACT",
+  "targetMessageType": "COPARN",
+  "createdAt": "2025-02-01T08:30:00Z",
+  "version": "1.0",
+  "status": "Active",
+  "fieldCount": 28,
+  "segments": 10,
+  "fieldMappings": {
+    "EDIFACT.UNB.SyntaxIdentifier": "UNB.SyntaxIdentifier",
+    "EDIFACT.UNB.Sender": "UNB.SenderIdentification",
+    "EDIFACT.UNB.Recipient": "UNB.RecipientIdentification",
+    "EDIFACT.UNB.PreparationDateTime": "UNB.PreparationDateAndTime",
+    "EDIFACT.UNB.ControlReference": "UNB.InterchangeControlReference",
+    "EDIFACT.UNH.MessageRefNumber": "UNH.MessageReferenceNumber",
+    "EDIFACT.UNH.MessageType": "UNH.MessageType",
+    "EDIFACT.UNH.MessageVersion": "UNH.MessageVersionNumber",
+    "EDIFACT.BGM.DocumentType": "BGM.DocumentTypeCode",
+    "EDIFACT.BGM.DocumentID": "BGM.DocumentIdentifier",
+    "EDIFACT.BGM.DocumentStatus": "BGM.DocumentStatus",
+    "EDIFACT.BGM.DocumentDate": "BGM.DocumentDate",
+    "EDIFACT.DTM.Qualifier": "DTM.DateTimeQualifier",
+    "EDIFACT.DTM.DateTime": "DTM.DateTimeValue",
+    "EDIFACT.DTM.Format": "DTM.DateFormatQualifier",
+    "EDIFACT.NAD.PartyRole": "NAD.PartyQualifier",
+    "EDIFACT.NAD.PartyID": "NAD.PartyIdentifier",
+    "EDIFACT.NAD.PartyName": "NAD.PartyName",
+    "EDIFACT.NAD.Address": "NAD.StreetAddress",
+    "EDIFACT.NAD.City": "NAD.City",
+    "EDIFACT.NAD.PostCode": "NAD.PostalCode",
+    "EDIFACT.NAD.Country": "NAD.Country",
+    "EDIFACT.TDT.TransportStage": "TDT.TransportStageQualifier",
+    "EDIFACT.TDT.TransportMeans": "TDT.TransportMeansCode",
+    "EDIFACT.TDT.Carrier": "TDT.CarrierIdentifier",
+    "EDIFACT.TDT.TransportID": "TDT.TransportIdentifier",
+    "EDIFACT.LOC.LocationRole": "LOC.LocationQualifier",
+    "EDIFACT.LOC.LocationID": "LOC.LocationIdentifier",
+    "EDIFACT.LOC.LocationName": "LOC.LocationName",
+    "EDIFACT.CNT.ControlQualifier": "CNT.ControlQualifier",
+    "EDIFACT.CNT.ControlValue": "CNT.ControlValue",
+    "EDIFACT.UNT.SegmentCount": "UNT.MessageSegmentCount",
+    "EDIFACT.UNT.MessageRefNumber": "UNT.MessageReferenceNumber",
+    "EDIFACT.UNZ.MessageCount": "UNZ.InterchangeControlCount",
+    "EDIFACT.UNZ.ControlReference": "UNZ.InterchangeControlReference"
+  },
+  "fieldTransforms": {
+    "UNB.PreparationDateAndTime": "DATE_ISO",
+    "BGM.DocumentDate": "DATE_ISO",
+    "DTM.DateTimeValue": "DATE_ISO",
+    "UNB.SenderIdentification": "UPPERCASE",
+    "UNB.RecipientIdentification": "UPPERCASE",
+    "UNH.MessageType": "UPPERCASE",
+    "TDT.TransportMeansCode": "UPPERCASE",
+    "NAD.PartyQualifier": "UPPERCASE",
+    "LOC.LocationQualifier": "UPPERCASE"
+  },
+  "requiredFields": [
+    "UNB.SyntaxIdentifier",
+    "UNB.SenderIdentification",
+    "UNB.RecipientIdentification",
+    "UNB.PreparationDateAndTime",
+    "UNB.InterchangeControlReference",
+    "UNH.MessageReferenceNumber",
+    "UNH.MessageType",
+    "UNH.MessageVersionNumber",
+    "BGM.DocumentTypeCode",
+    "BGM.DocumentIdentifier",
+    "BGM.DocumentStatus",
+    "NAD.PartyQualifier",
+    "NAD.PartyIdentifier",
+    "NAD.PartyName",
+    "TDT.TransportStageQualifier",
+    "TDT.TransportMeansCode",
+    "TDT.CarrierIdentifier",
+    "LOC.LocationQualifier",
+    "LOC.LocationIdentifier",
+    "UNT.MessageSegmentCount",
+    "UNT.MessageReferenceNumber",
+    "UNZ.InterchangeControlCount",
+    "UNZ.InterchangeControlReference"
+  ],
+  "validationRules": [
+    {
+      "field": "UNB.SenderIdentification",
+      "rule": "required|alphanumeric|maxLength:35",
+      "errorMessage": "Sender ID is required and must be alphanumeric"
+    },
+    {
+      "field": "UNB.RecipientIdentification",
+      "rule": "required|alphanumeric|maxLength:35",
+      "errorMessage": "Recipient ID is required and must be alphanumeric"
+    },
+    {
+      "field": "UNH.MessageReferenceNumber",
+      "rule": "required|numeric|maxLength:14",
+      "errorMessage": "Message Reference Number must be numeric"
+    },
+    {
+      "field": "BGM.DocumentTypeCode",
+      "rule": "required|equals:COPARN",
+      "errorMessage": "Document Type must be COPARN"
+    },
+    {
+      "field": "BGM.DocumentIdentifier",
+      "rule": "required|alphanumeric|maxLength:35",
+      "errorMessage": "Document ID is required"
+    },
+    {
+      "field": "NAD.PartyQualifier",
+      "rule": "required|in:MS,CF,CY,CS,SH,CN",
+      "errorMessage": "Party qualifier must be valid (MS, CF, CY, CS, SH, CN)"
+    },
+    {
+      "field": "LOC.LocationIdentifier",
+      "rule": "required|length:5|pattern:^[A-Z]{2}[A-Z0-9]{3}$",
+      "errorMessage": "Location ID must be valid UN/LOCODE format (e.g., MYPKG)"
+    },
+    {
+      "field": "TDT.CarrierIdentifier",
+      "rule": "required|alphanumeric|maxLength:17",
+      "errorMessage": "Carrier ID is required and must be alphanumeric"
+    }
+  ],
+  "testData": {
+    "sampleEDIFACT": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'\nUNH+000000001+COPARN:D:95B:UN:SMDG20'\nBGM+11+COPARN240201001+9'\nDTM+137:202502010830:203'\nTDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'\nNAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'\nNAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'\nLOC+9+MYPKG:139:6'\nLOC+11+SGSIN:139:6'\nCNT+16:1'\nUNT+10+000000001'\nUNZ+1+00000012345678'",
+    "expectedJSON": {
+      "interchange": {
+        "sender_id": "MAEU",
+        "receiver_id": "WSTPRTS",
+        "creation_date": "2025-02-01T08:30:00Z",
+        "interchange_id": "00000012345678"
+      },
+      "message": {
+        "message_reference": "000000001",
+        "message_type": "COPARN",
+        "version": "D95B",
+        "sender": {
+          "code": "MAEU",
+          "name": "MAERSK LINE MALAYSIA SDN BHD",
+          "address": "KUALA LUMPUR",
+          "country": "MY"
+        },
+        "receiver": {
+          "code": "WSTPRTS",
+          "name": "WESTPORTS MALAYSIA SDN BHD",
+          "address": "PORT KLANG",
+          "country": "MY"
+        }
+      }
+    }
+  },
+  "supportedVersions": [
+    "D:95B:UN:SMDG20",
+    "D:96A:UN:SMDG20"
+  ],
+  "messageStructure": {
+    "segments": [
+      {
+        "tag": "UNB",
+        "name": "Message Service String",
+        "mandatory": true,
+        "fields": [
+          "SyntaxIdentifier",
+          "SenderIdentification",
+          "RecipientIdentification",
+          "PreparationDateAndTime",
+          "InterchangeControlReference"
+        ]
+      },
+      {
+        "tag": "UNH",
+        "name": "Message Header",
+        "mandatory": true,
+        "fields": [
+          "MessageReferenceNumber",
+          "MessageType",
+          "MessageVersionNumber"
+        ]
+      },
+      {
+        "tag": "BGM",
+        "name": "Beginning of Message",
+        "mandatory": true,
+        "fields": [
+          "DocumentTypeCode",
+          "DocumentIdentifier",
+          "DocumentStatus",
+          "DocumentDate"
+        ]
+      },
+      {
+        "tag": "DTM",
+        "name": "Date/Time/Period",
+        "mandatory": false,
+        "fields": [
+          "DateTimeQualifier",
+          "DateTimeValue",
+          "DateFormatQualifier"
+        ]
+      },
+      {
+        "tag": "NAD",
+        "name": "Name and Address",
+        "mandatory": true,
+        "fields": [
+          "PartyQualifier",
+          "PartyIdentifier",
+          "PartyName",
+          "StreetAddress",
+          "City",
+          "PostalCode",
+          "Country"
+        ]
+      },
+      {
+        "tag": "TDT",
+        "name": "Transport Details",
+        "mandatory": true,
+        "fields": [
+          "TransportStageQualifier",
+          "TransportMeansCode",
+          "CarrierIdentifier",
+          "TransportIdentifier"
+        ]
+      },
+      {
+        "tag": "LOC",
+        "name": "Place/Location Identification",
+        "mandatory": true,
+        "fields": [
+          "LocationQualifier",
+          "LocationIdentifier",
+          "LocationName"
+        ]
+      },
+      {
+        "tag": "CNT",
+        "name": "Control Total",
+        "mandatory": false,
+        "fields": [
+          "ControlQualifier",
+          "ControlValue"
+        ]
+      },
+      {
+        "tag": "UNT",
+        "name": "Message Trailer",
+        "mandatory": true,
+        "fields": [
+          "MessageSegmentCount",
+          "MessageReferenceNumber"
+        ]
+      },
+      {
+        "tag": "UNZ",
+        "name": "Interchange Trailer",
+        "mandatory": true,
+        "fields": [
+          "InterchangeControlCount",
+          "InterchangeControlReference"
+        ]
+      }
+    ]
+  },
+  "testScenarios": [
+    {
+      "id": "COPARN_TEST_001",
+      "name": "Standard COPARN Message",
+      "description": "Test mapping of standard COPARN announcement message",
+      "expectedResult": "success",
+      "validationCheckpoints": [
+        "All required UNB fields present",
+        "Message type is COPARN",
+        "All NAD segments properly formatted",
+        "Location codes valid",
+        "Message counts match"
+      ]
+    },
+    {
+      "id": "COPARN_TEST_002",
+      "name": "Multiple Container Announcement",
+      "description": "Test mapping with multiple containers in single message",
+      "expectedResult": "success",
+      "validationCheckpoints": [
+        "CNT segment reflects correct container count",
+        "All containers properly tagged",
+        "Message integrity maintained"
+      ]
+    },
+    {
+      "id": "COPARN_TEST_003",
+      "name": "Dangerous Goods Handling",
+      "description": "Test COPARN with dangerous goods declarations",
+      "expectedResult": "success",
+      "validationCheckpoints": [
+        "IMO class codes present",
+        "UN numbers properly formatted",
+        "Commodity descriptions included",
+        "Temperature controls captured if applicable"
+      ]
+    }
+  ],
+  "exportedAt": "2025-02-01T08:30:00Z",
+  "notes": "This mapping configuration supports the complete COPARN EDIFACT to JSON transformation pipeline. All 10 mandatory and optional segments are included with full field mapping definitions. Validation rules ensure data quality at each stage of transformation."
+}

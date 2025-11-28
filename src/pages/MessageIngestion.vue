@@ -13,238 +13,10 @@
       </div>
     </div>
 
-    <!-- Channel Status Overview -->
-    <div class="columns is-multiline mb-5">
-      <div class="column is-12">
-        <div class="card">
-          <header class="card-header">
-            <p class="card-header-title">
-              <font-awesome-icon icon="network-wired" class="mr-2" />
-              Ingestion Channels Status
-            </p>
-            <div class="card-header-icon">
-              <button class="button is-small is-light" @click="refreshChannelStatus">
-                <font-awesome-icon icon="sync" :class="{ 'fa-spin': isRefreshingChannels }" />
-              </button>
-            </div>
-          </header>
-          <div class="card-content">
-            <div class="table-container channel-status-table">
-              <table class="table is-fullwidth is-hoverable">
-                <thead>
-                  <tr>
-                    <th>Channel</th>
-                    <th>Protocol</th>
-                    <th>Description</th>
-                    <th>Security</th>
-                    <th>Status</th>
-                    <th>Last Activity</th>
-                    <th>Messages Today</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="channel in ingestionChannels" :key="channel.id">
-                    <td>
-                      <div class="media">
-                        <div class="media-left">
-                          <font-awesome-icon :icon="channel.icon" size="lg" class="has-text-primary" />
-                        </div>
-                        <div class="media-content">
-                          <strong>{{ channel.name }}</strong>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span class="tag is-light">{{ channel.protocol }}</span>
-                    </td>
-                    <td>{{ channel.description }}</td>
-                    <td>
-                      <span class="tag" :class="channel.secure ? 'is-success' : 'is-warning'">
-                        <font-awesome-icon :icon="channel.secure ? 'lock' : 'unlock'" class="mr-1" />
-                        {{ channel.secure ? 'Encrypted' : 'Plain' }}
-                      </span>
-                    </td>
-                    <td>
-                      <span class="badge" :class="getStatusClass(channel.status)">
-                        <font-awesome-icon :icon="getStatusIcon(channel.status)" class="mr-1" />
-                        {{ channel.status }}
-                      </span>
-                    </td>
-                    <td>{{ channel.lastActivity }}</td>
-                    <td>
-                      <span class="has-text-weight-bold">{{ channel.messagesToday }}</span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+
 
     <section class="section pt-0">
       <div class="container">
-        <div class="columns">
-          <!-- Processing Pipeline -->
-          <div class="column is-4">
-            <div class="card">
-              <header class="card-header">
-                <p class="card-header-title">
-                  <font-awesome-icon icon="cogs" class="mr-2" />
-                  Processing Pipeline
-                </p>
-              </header>
-              <div class="card-content">
-                <div class="processing-steps">
-                  <div v-for="step in processingSteps" :key="step.id" class="step-item">
-                    <div class="step-indicator">
-                      <font-awesome-icon :icon="step.icon" :class="getStepClass(step.status)" />
-                    </div>
-                    <div class="step-content">
-                      <p class="has-text-weight-bold">{{ step.name }}</p>
-                      <p class="is-size-7">{{ step.description }}</p>
-                      <span class="badge is-small" :class="getStatusClass(step.status)">
-                        {{ step.status }}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Upload Zone -->
-          <div class="column is-4">
-            <div class="card">
-              <header class="card-header">
-                <p class="card-header-title">
-                  <font-awesome-icon icon="upload" class="mr-2" />
-                  Manual Upload
-                </p>
-              </header>
-              <div class="card-content">
-                <div 
-                  class="upload-zone"
-                  @dragover.prevent
-                  @drop.prevent="handleDrop"
-                  @click="$refs.fileInput.click()"
-                >
-                  <div class="upload-content">
-                    <font-awesome-icon icon="file-upload" size="2x" class="has-text-grey-light mb-3" />
-                    <p class="title is-6">Drop files here or click to browse</p>
-                    <p class="subtitle is-7">EDIFACT, X12, XML, JSON, CSV</p>
-                  </div>
-                  <input 
-                    ref="fileInput"
-                    type="file"
-                    @change="handleFileSelect"
-                    style="display: none"
-                    accept=".edi,.xml,.json,.txt,.csv"
-                  >
-                </div>
-
-                <div v-if="selectedFile" class="mt-4">
-                  <div class="field">
-                    <label class="label">Selected File</label>
-                    <div class="control">
-                      <input class="input" :value="selectedFile.name" readonly>
-                    </div>
-                  </div>
-
-                  <div class="field">
-                    <label class="label">Partner</label>
-                    <div class="control">
-                      <div class="select is-fullwidth">
-                        <select v-model="uploadForm.partner">
-                          <option value="">Select Partner</option>
-                          <option v-for="partner in activePartners" :key="partner.id" :value="partner.name">
-                            {{ partner.name }}
-                          </option>
-                        </select>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="field">
-                    <label class="label">Message Type</label>
-                    <div class="control">
-                      <div class="select is-fullwidth">
-                        <select v-model="uploadForm.type">
-                          <option value="">Select Type</option>
-                          <option v-for="type in messageTypes" :key="type.code" :value="type.code">
-                            {{ type.code }} - {{ type.name }}
-                          </option>
-                        </select>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="field">
-                    <div class="control">
-                      <button 
-                        @click="uploadMessage"
-                        class="button is-primary is-fullwidth"
-                        :disabled="!canUpload || isUploading"
-                      >
-                        <font-awesome-icon v-if="isUploading" icon="sync" spin class="mr-2" />
-                        {{ isUploading ? 'Processing...' : 'Process Message' }}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Message Normalization -->
-          <div class="column is-4">
-            <div class="card">
-              <header class="card-header">
-                <p class="card-header-title">
-                  <font-awesome-icon icon="exchange-alt" class="mr-2" />
-                  Message Normalization
-                </p>
-              </header>
-              <div class="card-content">
-                <div class="normalization-info">
-                  <div class="field">
-                    <label class="label">Source Format</label>
-                    <div class="control">
-                      <div class="select is-fullwidth">
-                        <select v-model="normalizationDemo.sourceFormat">
-                          <option v-for="format in supportedFormats" :key="format.code" :value="format.code">
-                            {{ format.name }}
-                          </option>
-                        </select>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div class="has-text-centered my-3">
-                    <font-awesome-icon icon="arrow-down" class="has-text-primary" />
-                  </div>
-                  
-                  <div class="canonical-model">
-                    <p class="has-text-weight-bold mb-2">Canonical JSON Model</p>
-                    <div class="json-preview">
-                      <pre class="is-size-7">{
-  "messageId": "{{ generateMessageId() }}",
-  "source": "{{ normalizationDemo.sourceFormat }}",
-  "partner": "{{ uploadForm.partner || 'Selected Partner' }}",
-  "timestamp": "{{ new Date().toISOString() }}",
-  "authentication": "verified",
-  "encryption": "AES-256",
-  "normalizedData": { ... }
-}</pre>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <!-- Real-time Monitoring -->
         <div class="card mt-5">
           <header class="card-header">
@@ -364,7 +136,11 @@
                     <td>{{ formatTime(message.timestamp) }}</td>
                     <td>
                       <div class="buttons are-small">
-                        <button class="button is-light is-small" title="View Details">
+                        <button 
+                          @click="viewMessageDetails(message)"
+                          class="button is-light is-small" 
+                          title="View Details"
+                        >
                           <font-awesome-icon icon="eye" />
                         </button>
                         <button 
@@ -377,6 +153,7 @@
                         </button>
                         <button 
                           v-if="message.status === 'Failed'"
+                          @click="sendNotification(message.id)"
                           class="button is-light is-small"
                           title="Send Notification"
                         >
@@ -392,14 +169,26 @@
         </div>
       </div>
     </section>
+
+    <!-- Message Details Drawer -->
+    <message-details-drawer 
+      :isOpen="showDetailsDrawer"
+      :message="selectedMessage"
+      @close="showDetailsDrawer = false"
+      @reprocessed="onMessageReprocessed"
+    />
   </div>
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
+import MessageDetailsDrawer from '../components/MessageDetailsDrawer.vue'
 
 export default {
   name: 'MessageIngestion',
+  components: {
+    MessageDetailsDrawer
+  },
   data() {
     return {
       selectedFile: null,
@@ -411,149 +200,63 @@ export default {
       },
       isUploading: false,
       isRefreshing: false,
-      isRefreshingChannels: false,
       messageFilter: 'all',
-      normalizationDemo: {
-        sourceFormat: 'EDIFACT'
-      },
-      ingestionChannels: [
-        { 
-          id: 'ftp', 
-          name: 'FTP', 
-          icon: 'server', 
-          protocol: 'FTP',
-          status: 'Green', 
-          description: 'File Transfer Protocol',
-          secure: false,
-          lastActivity: '2 minutes ago',
-          messagesToday: 247
-        },
-        { 
-          id: 'sftp', 
-          name: 'SFTP', 
-          icon: 'shield-alt', 
-          protocol: 'SSH/SFTP',
-          status: 'Green', 
-          description: 'Secure File Transfer Protocol',
-          secure: true,
-          lastActivity: '5 minutes ago',
-          messagesToday: 189
-        },
-        { 
-          id: 'ftps', 
-          name: 'FTPS', 
-          icon: 'lock', 
-          protocol: 'FTP/TLS',
-          status: 'Green', 
-          description: 'FTP over SSL/TLS',
-          secure: true,
-          lastActivity: '1 minute ago',
-          messagesToday: 156
-        },
-        { 
-          id: 'api', 
-          name: 'REST API', 
-          icon: 'code', 
-          protocol: 'HTTPS',
-          status: 'Green', 
-          description: 'RESTful Web Services',
-          secure: true,
-          lastActivity: '30 seconds ago',
-          messagesToday: 892
-        },
-        { 
-          id: 'https', 
-          name: 'HTTPS Upload', 
-          icon: 'globe', 
-          protocol: 'HTTPS',
-          status: 'Green', 
-          description: 'Secure Web Transfer',
-          secure: true,
-          lastActivity: '3 minutes ago',
-          messagesToday: 67
-        },
-        { 
-          id: 'email', 
-          name: 'Email Gateway', 
-          icon: 'envelope', 
-          protocol: 'SMTP/POP3',
-          status: 'Amber', 
-          description: 'Email-based Message Exchange',
-          secure: true,
-          lastActivity: '15 minutes ago',
-          messagesToday: 23
-        },
-        { 
-          id: 'db', 
-          name: 'Database Connect', 
-          icon: 'database', 
-          protocol: 'SQL/ODBC',
-          status: 'Green', 
-          description: 'Direct Database Connection',
-          secure: true,
-          lastActivity: '1 minute ago',
-          messagesToday: 134
-        },
-        { 
-          id: 'kafka', 
-          name: 'Kafka Stream', 
-          icon: 'stream', 
-          protocol: 'Kafka',
-          status: 'Green', 
-          description: 'Apache Kafka Event Streaming',
-          secure: true,
-          lastActivity: 'Real-time',
-          messagesToday: 1456
-        },
-        { 
-          id: 'amqp', 
-          name: 'Message Queue', 
-          icon: 'exchange-alt', 
-          protocol: 'AMQP',
-          status: 'Green', 
-          description: 'Advanced Message Queuing Protocol',
-          secure: true,
-          lastActivity: 'Real-time',
-          messagesToday: 678
-        }
-      ],
-      processingSteps: [
-        { id: 1, name: 'Authentication', icon: 'user-check', status: 'Green', description: 'Partner identity verification' },
-        { id: 2, name: 'Encryption Check', icon: 'lock', status: 'Green', description: 'Message security validation' },
-        { id: 3, name: 'Format Detection', icon: 'search', status: 'Green', description: 'Auto-detect message format' },
-        { id: 4, name: 'Normalization', icon: 'exchange-alt', status: 'Green', description: 'Convert to canonical JSON' },
-        { id: 5, name: 'Validation', icon: 'check-circle', status: 'Green', description: 'Business rule validation' },
-        { id: 6, name: 'Logging', icon: 'clipboard-list', status: 'Green', description: 'Audit trail creation' }
-      ],
-      supportedFormats: [
-        { code: 'EDIFACT', name: 'UN/EDIFACT' },
-        { code: 'X12', name: 'ANSI X12' },
-        { code: 'XML', name: 'XML Document' },
-        { code: 'JSON', name: 'JSON Object' },
-        { code: 'CSV', name: 'Comma Separated Values' },
-        { code: 'FLAT', name: 'Fixed Width / Flat File' }
-      ]
+      showDetailsDrawer: false,
+      selectedMessage: {}
     }
   },
   computed: {
     ...mapState('partners', ['partners', 'messageTypes']),
     ...mapState('messages', ['messages', 'channels']),
     ...mapGetters('partners', ['activePartners']),
+    apiChannels() {
+      return this.channels && this.channels.length > 0 ? this.channels : [
+        { id: 'FTP', name: 'FTP Upload', icon: 'server', color: 'is-info' },
+        { id: 'API', name: 'REST API', icon: 'code', color: 'is-success' },
+        { id: 'Email', name: 'Email Attachment', icon: 'envelope', color: 'is-warning' },
+        { id: 'DB', name: 'Database', icon: 'database', color: 'is-primary' }
+      ]
+    },
     recentMessages() {
-      return this.messages.slice(0, 20).map(message => ({
-        ...message,
-        authenticated: Math.random() > 0.1, // 90% success rate
-        encrypted: Math.random() > 0.05, // 95% encrypted
-        format: this.getRandomFormat()
-      }))
+      // Sort messages by timestamp, newest first
+      const sorted = [...this.messages].sort((a, b) => {
+        const timeA = new Date(a.timestamp || 0).getTime()
+        const timeB = new Date(b.timestamp || 0).getTime()
+        return timeB - timeA // Newest first
+      })
+      
+      return sorted.slice(0, 50).map(message => {
+        // Map API message format to UI format
+        let status = 'Processing'
+        if (message.status === 'validated' || message.status === 'Validated') {
+          status = 'Validated'
+        } else if (message.status === 'failed' || message.status === 'Failed') {
+          status = 'Failed'
+        } else if (message.status === 'processing' || message.status === 'Processing') {
+          status = 'Processing'
+        }
+        
+        const sla = status === 'Failed' ? 'Red' : status === 'Processing' ? 'Amber' : 'Green'
+        
+        return {
+          ...message,
+          status: status,
+          sla: sla,
+          type: message.type || message.messageType || 'Unknown',
+          authenticated: message.validationErrors && message.validationErrors.length === 0,
+          encrypted: true,
+          format: message.type || message.messageType || 'UNKNOWN',
+          timestamp: message.timestamp || new Date().toISOString()
+        }
+      })
     },
     filteredRecentMessages() {
       if (this.messageFilter === 'all') return this.recentMessages
       
       const statusMap = {
-        'success': ['Validated', 'Green'],
-        'failed': ['Failed', 'Red'],
-        'processing': ['Processing', 'Amber']
+        'success': ['Validated'],
+        'failed': ['Failed'],
+        'processing': ['Processing']
       }
       
       return this.recentMessages.filter(msg => 
@@ -610,26 +313,49 @@ export default {
     async uploadMessage() {
       this.isUploading = true
       try {
-        const messageData = {
-          ...this.uploadForm,
-          fileName: this.selectedFile.name,
-          size: this.formatFileSize(this.selectedFile.size),
-          content: this.filePreview
-        }
+        // Read file content
+        const fileContent = await new Promise((resolve, reject) => {
+          const reader = new FileReader()
+          reader.onload = (e) => resolve(e.target.result)
+          reader.onerror = reject
+          reader.readAsText(this.selectedFile)
+        })
         
-        const result = await this.$store.dispatch('messages/uploadMessage', messageData)
-        
-        if (result.success) {
-          this.resetForm()
-          this.$store.dispatch('addNotification', {
-            type: 'success',
-            message: 'Message uploaded successfully'
+        // Call /api/ingest endpoint directly
+        const response = await fetch('http://localhost:3001/api/ingest', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: fileContent,
+            partner: this.uploadForm.partner,
+            channel: this.uploadForm.channel,
+            fileName: this.selectedFile.name
           })
+        })
+        
+        if (!response.ok) {
+          throw new Error(`Upload failed: ${response.statusText}`)
         }
+        
+        const result = await response.json()
+        
+        // Refresh messages from store
+        await this.$store.dispatch('messages/fetchMessages')
+        
+        // Show result notification
+        this.$store.dispatch('addNotification', {
+          type: result.success ? 'success' : 'warning',
+          message: result.success 
+            ? `Message ${result.messageId} processed successfully` 
+            : `Message ${result.messageId} processed with validation errors - check Validation Console`
+        })
+        
+        // Reset form
+        this.resetForm()
       } catch (error) {
         this.$store.dispatch('addNotification', {
           type: 'error',
-          message: 'Failed to upload message'
+          message: `Upload error: ${error.message}`
         })
       } finally {
         this.isUploading = false
@@ -637,11 +363,25 @@ export default {
     },
     
     async reprocessMessage(messageId) {
-      await this.$store.dispatch('messages/reprocessMessage', messageId)
-      this.$store.dispatch('addNotification', {
-        type: 'info',
-        message: 'Message queued for reprocessing'
-      })
+      try {
+        const result = await this.$store.dispatch('messages/reprocessMessage', messageId)
+        if (result.success) {
+          this.$store.dispatch('addNotification', {
+            type: 'success',
+            message: 'Message reprocessed successfully'
+          })
+        } else {
+          this.$store.dispatch('addNotification', {
+            type: 'error',
+            message: 'Failed to reprocess message: ' + (result.error || 'Unknown error')
+          })
+        }
+      } catch (error) {
+        this.$store.dispatch('addNotification', {
+          type: 'error',
+          message: 'Error reprocessing message: ' + error.message
+        })
+      }
     },
     
     resetForm() {
@@ -654,7 +394,7 @@ export default {
       }
       this.$refs.fileInput.value = ''
     },
-    
+
     getStatusClass(status) {
       switch (status) {
         case 'Validated': 
@@ -678,7 +418,7 @@ export default {
     },
     
     getChannelIcon(channel) {
-      const channelInfo = this.channels.find(c => c.id === channel)
+      const channelInfo = this.apiChannels.find(c => c.id === channel)
       return channelInfo ? channelInfo.icon : 'network-wired'
     },
     
@@ -731,35 +471,68 @@ export default {
       }
     },
     
-    async refreshChannelStatus() {
-      this.isRefreshingChannels = true
-      try {
-        // Simulate API call to refresh channel status
-        await new Promise(resolve => setTimeout(resolve, 1500))
-        
-        // Update some channel data to show refresh effect
-        this.ingestionChannels.forEach(channel => {
-          if (Math.random() > 0.8) { // 20% chance to update
-            channel.lastActivity = 'Just now'
-            channel.messagesToday += Math.floor(Math.random() * 10)
-          }
-        })
-        
-        this.$store.dispatch('addNotification', {
-          type: 'success',
-          message: 'Channel status refreshed successfully'
-        })
-      } finally {
-        this.isRefreshingChannels = false
-      }
-    },
-    
     getStatusIcon(status) {
       switch (status) {
         case 'Green': return 'check-circle'
         case 'Amber': return 'exclamation-triangle'
         case 'Red': return 'times-circle'
         default: return 'question-circle'
+      }
+    },
+
+    viewMessageDetails(message) {
+      this.selectedMessage = message
+      this.showDetailsDrawer = true
+    },
+
+    async sendNotification(messageId) {
+      const message = this.messages.find(m => m.id === messageId)
+      if (!message) return
+
+      try {
+        // Send notification to partner about the failed message
+        const response = await fetch('/api/notifications', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'message_failed',
+            messageId: messageId,
+            partner: message.partner,
+            errors: message.errors,
+            subject: `Message Processing Failed: ${messageId}`,
+            body: `Your message ${messageId} failed validation. Details: ${message.errors.map(e => e.message).join('; ')}`
+          })
+        })
+
+        if (response.ok) {
+          this.$buefy.toast.open({
+            message: '✓ Notification sent to partner',
+            type: 'is-success',
+            duration: 3000
+          })
+        } else {
+          throw new Error('Failed to send notification')
+        }
+      } catch (error) {
+        this.$buefy.toast.open({
+          message: '✗ Error sending notification: ' + error.message,
+          type: 'is-danger',
+          duration: 4000
+        })
+      }
+    },
+
+    async onMessageReprocessed(result) {
+      // Refresh messages list
+      try {
+        await this.$store.dispatch('messages/fetchMessages')
+        
+        this.$store.dispatch('addNotification', {
+          type: 'success',
+          message: '✓ Message reprocessed and status updated to PROCESSED'
+        })
+      } catch (error) {
+        console.error('Error refreshing messages:', error)
       }
     }
   },

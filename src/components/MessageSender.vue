@@ -475,6 +475,35 @@ export default {
   padding: 1rem;
 }
 
+.card-header.has-background-info-light {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.card-header.has-background-info-light .card-header-title {
+  color: white !important;
+}
+
+.box.has-background-info-light {
+  background-color: #0a3a52 !important;
+  color: white !important;
+}
+
+.button.is-success {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-success:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-success .icon {
+  color: white !important;
+}
+
 .box {
   transition: all 0.3s ease;
 }

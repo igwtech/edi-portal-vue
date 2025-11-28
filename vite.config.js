@@ -15,5 +15,14 @@ export default defineConfig({
         api: 'modern-compiler' // Use modern Sass API
       }
     }
+  },
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3001',
+        changeOrigin: true,
+        rewrite: (path) => path
+      }
+    }
   }
 })

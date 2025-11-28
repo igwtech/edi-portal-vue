@@ -4,9 +4,9 @@
     
     <div class="notifications-container">
       <!-- Header -->
-      <div class="notifications-header">
-        <h3 class="title is-4">Notifications</h3>
-        <button class="delete" @click="closePanel"></button>
+      <div class="notifications-header" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%); color: white; border-bottom: 2px solid #082b3f;">
+        <h3 class="title is-4" style="color: white; margin: 0;">Notifications</h3>
+        <button class="delete" @click="closePanel" style="background-color: rgba(255,255,255,0.2);"></button>
       </div>
 
       <!-- Notifications List -->
@@ -193,7 +193,7 @@ export default {
 
 .notifications-header {
   padding: 1.5rem;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 2px solid #082b3f;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -224,7 +224,8 @@ export default {
 }
 
 .notification-item.is-unread {
-  background-color: #f0f7ff;
+  background-color: #e8f4f8;
+  border-left: 3px solid #082b3f;
 }
 
 .notification-icon {
@@ -275,13 +276,13 @@ export default {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #3273dc;
+  background-color: #082b3f;
   flex-shrink: 0;
 }
 
 .notifications-footer {
   padding: 1rem 1.5rem;
-  border-top: 1px solid #e8e8e8;
+  border-top: 2px solid #082b3f;
   display: flex;
   gap: 1rem;
   flex-shrink: 0;
@@ -290,6 +291,13 @@ export default {
 
 .notifications-footer .button {
   margin: 0;
+  color: #082b3f;
+  font-weight: 600;
+}
+
+.notifications-footer .button:hover {
+  background-color: #f5f5f5;
+  color: #0a3a52;
 }
 
 @media (max-width: 768px) {

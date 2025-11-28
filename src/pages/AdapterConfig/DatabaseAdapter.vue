@@ -228,8 +228,8 @@
               </tbody>
             </table>
             <button @click="addColumnMapping" class="button is-small is-info mt-2">
-              <span class="icon is-small"><i class="fas fa-plus"></i></span>
-              <span>Add Column</span>
+              <span class="icon"><i class="fas fa-plus"></i></span>
+              <span>Add Column Mapping</span>
             </button>
           </div>
 
@@ -634,7 +634,7 @@ ON CONFLICT (message_id) DO UPDATE SET
           <div class="level-item">
             <button 
               @click="saveConfiguration" 
-              :class="['button', 'is-success', { 'is-loading': saving }]"
+              :class="['button', 'is-info', { 'is-loading': saving }]"
             >
               <span class="icon"><i class="fas fa-save"></i></span>
               <span>Save Configuration</span>
@@ -793,6 +793,32 @@ export default {
   }
 }
 </script>
+
+<style scoped lang="scss">
+.button.is-info {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-info:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-info .icon {
+  color: white !important;
+}
+
+.notification.is-info {
+  background-color: #e8f4f8 !important;
+  border-color: #082b3f !important;
+}
+
+.notification.is-info strong {
+  color: #082b3f !important;
+}
+</style>
 
 <style scoped>
 .tabs a {

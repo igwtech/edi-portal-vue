@@ -14,11 +14,11 @@
       "COPARN",
       "CUSDEC"
     ],
-    "status": "Pending Approval",
+    "status": "Approved",
     "submittedAt": "2025-11-26T12:00:10.534Z",
-    "approvedAt": null,
+    "approvedAt": "2025-11-27T23:54:56.650Z",
     "rejectedAt": null,
-    "adminNotes": null
+    "adminNotes": ""
   },
   {
     "id": 1764158650454,
@@ -96,11 +96,11 @@
     "selectedMessageTypes": [
       "COPARN"
     ],
-    "status": "Pending Approval",
+    "status": "Approved",
     "submittedAt": "2025-11-26T12:06:32.536Z",
-    "approvedAt": null,
+    "approvedAt": "2025-11-28T00:08:18.474Z",
     "rejectedAt": null,
-    "adminNotes": null,
+    "adminNotes": "",
     "approvedMessageTypes": null
   },
   {

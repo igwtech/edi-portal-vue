@@ -42,5 +42,133 @@
         "user": "Admin"
       }
     ]
+  },
+  {
+    "id": 2,
+    "name": "Information Test",
+    "status": "Active",
+    "registrationDate": "2025-11-27T23:54:56.763Z",
+    "contactEmail": "aaron@despaq.com",
+    "contactPhone": "60163236530",
+    "messageTypes": [],
+    "uatProgress": {
+      "completed": 0,
+      "required": 0,
+      "percentage": 0
+    },
+    "goLiveStatus": "Not Started",
+    "approvalDate": "2025-11-27T23:54:56.764Z"
+  },
+  {
+    "id": 1764287701204,
+    "name": "Information Test",
+    "status": "Active",
+    "contactName": "Aaron Sutha",
+    "contactEmail": "aaron@despaq.com",
+    "accessRole": "Standard",
+    "subscriptions": [
+      {
+        "messageType": "COPARN",
+        "status": "Active",
+        "dateSubscribed": "2025-11-27T23:55:01.197Z"
+      },
+      {
+        "messageType": "CUSDEC",
+        "status": "Active",
+        "dateSubscribed": "2025-11-27T23:55:01.197Z"
+      }
+    ],
+    "uatProgress": {
+      "completed": 0,
+      "required": 4,
+      "percentage": 0
+    },
+    "goLiveStatus": "Not Started",
+    "dateRegistered": "2025-11-27T23:55:01.205Z",
+    "auditTrail": [
+      {
+        "action": "Partner created",
+        "timestamp": "2025-11-27T23:55:01.205Z",
+        "user": "System"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Email Test Co",
+    "status": "Active",
+    "registrationDate": "2025-11-28T00:08:17.272Z",
+    "contactEmail": "john@emailtest.com",
+    "contactPhone": "5551234",
+    "messageTypes": [],
+    "approvalDate": "2025-11-28T00:08:17.272Z"
+  },
+  {
+    "id": 1764288498493,
+    "name": "Email Test Co",
+    "status": "Active",
+    "contactName": "John Test",
+    "contactEmail": "john@emailtest.com",
+    "accessRole": "Standard",
+    "subscriptions": [
+      {
+        "messageType": "COPARN",
+        "status": "Active",
+        "dateSubscribed": "2025-11-28T00:08:18.487Z"
+      },
+      {
+        "messageType": "CODECO",
+        "status": "Active",
+        "dateSubscribed": "2025-11-28T00:08:18.487Z"
+      }
+    ],
+    "uatProgress": {
+      "completed": 0,
+      "required": 4,
+      "percentage": 0
+    },
+    "goLiveStatus": "Not Started",
+    "dateRegistered": "2025-11-28T00:08:18.493Z",
+    "auditTrail": [
+      {
+        "action": "Partner created",
+        "timestamp": "2025-11-28T00:08:18.493Z",
+        "user": "System"
+      }
+    ]
+  },
+  {
+    "id": 1764288500587,
+    "name": "Email Test Co",
+    "status": "Active",
+    "contactName": "John Test",
+    "contactEmail": "john@emailtest.com",
+    "accessRole": "Standard",
+    "subscriptions": [
+      {
+        "messageType": "COPARN",
+        "status": "Active",
+        "dateSubscribed": "2025-11-28T00:08:20.585Z"
+      },
+      {
+        "messageType": "CODECO",
+        "status": "Active",
+        "dateSubscribed": "2025-11-28T00:08:20.585Z"
+      }
+    ],
+    "uatProgress": {
+      "completed": 0,
+      "required": 4,
+      "percentage": 0
+    },
+    "goLiveStatus": "Not Started",
+    "dateRegistered": "2025-11-28T00:08:20.587Z",
+    "auditTrail": [
+      {
+        "action": "Partner created",
+        "timestamp": "2025-11-28T00:08:20.587Z",
+        "user": "System"
+      }
+    ]
   }
 ]

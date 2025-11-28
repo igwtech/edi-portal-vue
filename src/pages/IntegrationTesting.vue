@@ -80,7 +80,7 @@
             <button 
               @click="runTestScenario('sendMessage')"
               :disabled="!selectedConnectivityMethod || testRunning.sendMessage"
-              class="button is-info is-small"
+              class="button is-warning is-small"
               :class="{ 'is-loading': testRunning.sendMessage }"
             >
               Run Test
@@ -114,7 +114,7 @@
             <button 
               @click="runTestScenario('statusMessage')"
               :disabled="!selectedConnectivityMethod || !testResults.sendMessage?.passed || testRunning.statusMessage"
-              class="button is-info is-small"
+              class="button is-warning is-small"
               :class="{ 'is-loading': testRunning.statusMessage }"
             >
               Run Test
@@ -145,7 +145,7 @@
             <button 
               @click="runTestScenario('mandatoryFields')"
               :disabled="!selectedConnectivityMethod || testRunning.mandatoryFields"
-              class="button is-info is-small"
+              class="button is-warning is-small"
               :class="{ 'is-loading': testRunning.mandatoryFields }"
             >
               Run Test
@@ -179,7 +179,7 @@
             <button 
               @click="runTestScenario('fieldValidation')"
               :disabled="!selectedConnectivityMethod || testRunning.fieldValidation"
-              class="button is-info is-small"
+              class="button is-warning is-small"
               :class="{ 'is-loading': testRunning.fieldValidation }"
             >
               Run Test
@@ -210,7 +210,7 @@
             <button 
               @click="runTestScenario('errorHandling')"
               :disabled="!selectedConnectivityMethod || testRunning.errorHandling"
-              class="button is-info is-small"
+              class="button is-warning is-small"
               :class="{ 'is-loading': testRunning.errorHandling }"
             >
               Run Test
@@ -241,7 +241,7 @@
             <button 
               @click="runTestScenario('performance')"
               :disabled="!selectedConnectivityMethod || testRunning.performance"
-              class="button is-info is-small"
+              class="button is-warning is-small"
               :class="{ 'is-loading': testRunning.performance }"
             >
               Run Test
@@ -312,7 +312,7 @@
           </p>
           <button 
             @click="exportTestResults"
-            class="button is-primary is-fullwidth"
+            class="button is-info"
           >
             <span class="icon"><font-awesome-icon icon="file-pdf" /></span>
             <span>Generate Test Report (PDF)</span>
@@ -352,7 +352,7 @@
           <div class="buttons">
             <button 
               @click="saveAndContinue"
-              class="button is-primary"
+              class="button is-info"
               :disabled="!selectedConnectivityMethod"
             >
               <span class="icon"><font-awesome-icon icon="save" /></span>
@@ -360,7 +360,7 @@
             </button>
             <button 
               v-if="allTestsPassed && Object.keys(testResults).length === 6"
-              @click="showGoLiveModal = true"
+              @click="goToWelcomeGoLive"
               class="button is-success"
             >
               <span class="icon"><font-awesome-icon icon="rocket" /></span>
@@ -552,6 +552,10 @@ export default {
     goBack() {
       this.$router.push('/connectivity-setup')
     },
+    goToWelcomeGoLive() {
+      // Navigate to Welcome page with Go-Live phase parameter
+      this.$router.push({ path: '/welcome', query: { phase: 'golive' } })
+    },
     saveAndContinue() {
       const testConfig = {
         connectivity: this.selectedConnectivityMethod,
@@ -720,6 +724,66 @@ export default {
 </script>
 
 <style scoped>
+.button.is-success {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-success:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-success .icon {
+  color: white !important;
+}
+
+.message.is-info {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-header {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-body {
+  background-color: #0a3a52 !important;
+  color: white !important;
+}
+
+.button.is-info {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-info:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-info .icon {
+  color: white !important;
+}
+
+.button.is-warning {
+  background-color: #ffdd57 !important;
+  border-color: #ffdd57 !important;
+  color: #363636 !important;
+}
+
+.button.is-warning:hover {
+  background-color: #ffd93d !important;
+  border-color: #ffd93d !important;
+}
+
+.button.is-warning .icon {
+  color: #363636 !important;
+}
+
 .integration-testing {
   padding: 2rem 1rem;
 }

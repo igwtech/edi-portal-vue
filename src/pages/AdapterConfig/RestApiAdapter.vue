@@ -564,6 +564,32 @@ export default {
 }
 </script>
 
+<style scoped lang="scss">
+.button.is-info {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-info:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-info .icon {
+  color: white !important;
+}
+
+.notification.is-info {
+  background-color: #e8f4f8 !important;
+  border-color: #082b3f !important;
+}
+
+.notification.is-info strong {
+  color: #082b3f !important;
+}
+</style>
+
 <style scoped>
 .tabs a {
   cursor: pointer;

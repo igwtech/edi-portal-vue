@@ -1,0 +1,200 @@
+{
+  "rules": {
+    "COPARN": [
+      {
+        "id": "container-info-required",
+        "name": "Container Information Required",
+        "description": "Container details (number, type, weight) must be present",
+        "type": "mandatory",
+        "fields": ["containerNumber", "containerType", "grossWeight"],
+        "severity": "critical",
+        "active": true,
+        "order": 1
+      },
+      {
+        "id": "vessel-info-required",
+        "name": "Vessel Information Required",
+        "description": "Vessel name and code must be provided",
+        "type": "mandatory",
+        "fields": ["vesselName", "vesselCode"],
+        "severity": "critical",
+        "active": true,
+        "order": 2
+      },
+      {
+        "id": "parties-required",
+        "name": "Party Identification Required",
+        "description": "At least sender and receiver must be identified",
+        "type": "mandatory",
+        "fields": ["partiesList"],
+        "severity": "critical",
+        "active": true,
+        "order": 3
+      },
+      {
+        "id": "location-ports-required",
+        "name": "Port Locations Required",
+        "description": "Load and discharge ports must be specified",
+        "type": "mandatory",
+        "fields": ["loadPort", "dischargePort"],
+        "severity": "high",
+        "active": true,
+        "order": 4
+      },
+      {
+        "id": "date-format-iso8601",
+        "name": "Date Format ISO 8601",
+        "description": "All dates must follow ISO 8601 format (YYYY-MM-DD)",
+        "type": "format",
+        "fields": ["creationDate", "vesselArrivalDate"],
+        "severity": "high",
+        "active": true,
+        "order": 5
+      },
+      {
+        "id": "scn-exists",
+        "name": "SCN Existence Check",
+        "description": "Service Contract Number must exist in Westport systems",
+        "type": "business",
+        "fields": ["scn"],
+        "severity": "medium",
+        "active": true,
+        "order": 6
+      },
+      {
+        "id": "weight-limits",
+        "name": "Weight Limit Check",
+        "description": "Container weight must be within operational limits",
+        "type": "business",
+        "fields": ["grossWeight"],
+        "severity": "medium",
+        "active": true,
+        "order": 7
+      },
+      {
+        "id": "container-type-valid",
+        "name": "Container Type Validation",
+        "description": "Container type must be in approved list",
+        "type": "validation",
+        "fields": ["containerType"],
+        "severity": "high",
+        "active": true,
+        "order": 8
+      }
+    ],
+    "CODECO": [
+      {
+        "id": "equipment-details-required",
+        "name": "Equipment Details Required",
+        "description": "Equipment details must be present",
+        "type": "mandatory",
+        "fields": ["equipmentDetails"],
+        "severity": "critical",
+        "active": true,
+        "order": 1
+      },
+      {
+        "id": "container-number-required",
+        "name": "Container Number Required",
+        "description": "Container number must be specified",
+        "type": "mandatory",
+        "fields": ["containerNumber"],
+        "severity": "critical",
+        "active": true,
+        "order": 2
+      },
+      {
+        "id": "status-required",
+        "name": "Status Required",
+        "description": "Equipment status must be specified",
+        "type": "mandatory",
+        "fields": ["status"],
+        "severity": "high",
+        "active": true,
+        "order": 3
+      },
+      {
+        "id": "vessel-name-required",
+        "name": "Vessel Name Required",
+        "description": "Vessel name must be provided",
+        "type": "mandatory",
+        "fields": ["vesselName"],
+        "severity": "high",
+        "active": true,
+        "order": 4
+      },
+      {
+        "id": "parties-identification",
+        "name": "Party Identification",
+        "description": "Parties must be identified",
+        "type": "mandatory",
+        "fields": ["partiesList"],
+        "severity": "high",
+        "active": true,
+        "order": 5
+      },
+      {
+        "id": "location-information",
+        "name": "Location Information",
+        "description": "Location must be specified",
+        "type": "mandatory",
+        "fields": ["location"],
+        "severity": "medium",
+        "active": true,
+        "order": 6
+      }
+    ],
+    "COARRI": [
+      {
+        "id": "arrival-date-required",
+        "name": "Vessel Arrival Date Required",
+        "description": "Vessel arrival date must be specified",
+        "type": "mandatory",
+        "fields": ["vesselArrivalDate"],
+        "severity": "critical",
+        "active": true,
+        "order": 1
+      },
+      {
+        "id": "discharge-port-required",
+        "name": "Port of Discharge Required",
+        "description": "Port of discharge must be specified",
+        "type": "mandatory",
+        "fields": ["portOfDischarge"],
+        "severity": "critical",
+        "active": true,
+        "order": 2
+      },
+      {
+        "id": "container-reference-required",
+        "name": "Container Reference Required",
+        "description": "Container number or reference must be provided",
+        "type": "mandatory",
+        "fields": ["containerNumber"],
+        "severity": "high",
+        "active": true,
+        "order": 3
+      },
+      {
+        "id": "parties-notification",
+        "name": "Party Notification List",
+        "description": "Parties to be notified must be specified",
+        "type": "mandatory",
+        "fields": ["partiesList"],
+        "severity": "high",
+        "active": true,
+        "order": 4
+      },
+      {
+        "id": "reference-number-required",
+        "name": "Reference Number Required",
+        "description": "Message reference number must be provided",
+        "type": "mandatory",
+        "fields": ["referenceNumber"],
+        "severity": "medium",
+        "active": true,
+        "order": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "iso-20gp-001",
+    "code": "20GP",
+    "description": "20' General Purpose",
+    "effectiveDate": "2025-10-01",
+    "remarks": "Standard 20-foot container",
+    "createdBy": "admin@despaq.com",
+    "createdAt": "2025-10-01T09:33:00Z",
+    "lastModifiedBy": null,
+    "lastModifiedAt": null,
+    "status": "Active",
+    "versions": 1,
+    "versionHistory": [
+      {
+        "versionId": "v1.0",
+        "versionNumber": "v1.0",
+        "createdAt": "2025-10-01T09:33:00Z",
+        "createdBy": "admin@despaq.com",
+        "isCurrent": true,
+        "changes": [
+          {
+            "field": "code",
+            "oldValue": null,
+            "newValue": "20GP"
+          },
+          {
+            "field": "description",
+            "oldValue": null,
+            "newValue": "20' General Purpose"
+          }
+        ]
+      }
+    ],
+    "auditTrail": [
+      {
+        "action": "CREATE",
+        "field": "code",
+        "oldValue": null,
+        "newValue": "20GP",
+        "user": "admin@despaq.com",
+        "timestamp": "2025-10-01T09:33:00Z",
+        "version": "v1.0"
+      },
+      {
+        "action": "CREATE",
+        "field": "description",
+        "oldValue": null,
+        "newValue": "20' General Purpose",
+        "user": "admin@despaq.com",
+        "timestamp": "2025-10-01T09:33:00Z",
+        "version": "v1.0"
+      }
+    ]
+  },
+  {
+    "id": "iso-40hc-001",
+    "code": "40HC",
+    "description": "40' High Cube",
+    "effectiveDate": "2025-10-01",
+    "remarks": "High capacity 40-foot container",
+    "createdBy": "admin@despaq.com",
+    "createdAt": "2025-10-01T09:33:00Z",
+    "lastModifiedBy": null,
+    "lastModifiedAt": null,
+    "status": "Active",
+    "versions": 1,
+    "versionHistory": [
+      {
+        "versionId": "v1.0",
+        "versionNumber": "v1.0",
+        "createdAt": "2025-10-01T09:33:00Z",
+        "createdBy": "admin@despaq.com",
+        "isCurrent": true,
+        "changes": [
+          {
+            "field": "code",
+            "oldValue": null,
+            "newValue": "40HC"
+          },
+          {
+            "field": "description",
+            "oldValue": null,
+            "newValue": "40' High Cube"
+          }
+        ]
+      }
+    ],
+    "auditTrail": [
+      {
+        "action": "CREATE",
+        "field": "code",
+        "oldValue": null,
+        "newValue": "40HC",
+        "user": "admin@despaq.com",
+        "timestamp": "2025-10-01T09:33:00Z",
+        "version": "v1.0"
+      },
+      {
+        "action": "CREATE",
+        "field": "description",
+        "oldValue": null,
+        "newValue": "40' High Cube",
+        "user": "admin@despaq.com",
+        "timestamp": "2025-10-01T09:33:00Z",
+        "version": "v1.0"
+      }
+    ]
+  }
+]

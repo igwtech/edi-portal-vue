@@ -21,7 +21,7 @@
           <div class="level-right">
             <div class="level-item">
               <div class="buttons">
-                <button class="button is-info" @click="refreshRequests" :disabled="isLoading">
+                <button class="button" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%); color: white; border-color: #082b3f;" @click="refreshRequests" :disabled="isLoading">
                   <span class="icon">
                     <font-awesome-icon icon="sync" :spin="isLoading" />
                   </span>
@@ -37,7 +37,7 @@
     <!-- Statistics Cards -->
     <div class="columns">
       <div class="column is-3">
-        <div class="card has-background-info">
+        <div class="card gradient-blue-primary">
           <div class="card-content has-text-white">
             <div class="level">
               <div class="level-left">
@@ -57,7 +57,7 @@
       </div>
       
       <div class="column is-3">
-        <div class="card has-background-success">
+        <div class="card gradient-blue-secondary">
           <div class="card-content has-text-white">
             <div class="level">
               <div class="level-left">
@@ -97,7 +97,7 @@
       </div>
 
       <div class="column is-3">
-        <div class="card has-background-primary">
+        <div class="card gradient-blue-tertiary">
           <div class="card-content has-text-white">
             <div class="level">
               <div class="level-left">
@@ -157,13 +157,13 @@
 
     <!-- Requests List -->
     <div v-for="request in filteredRequests" :key="request.id" class="card mb-4">
-      <header class="card-header">
-        <div class="card-header-title">
+      <header class="card-header" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
+        <div class="card-header-title" style="color: #082b3f;">
           <div class="level is-fullwidth" style="margin: 0;">
             <div class="level-left">
               <div>
-                <p class="title is-5">{{ request.companyName }}</p>
-                <p class="subtitle is-6">
+                <p class="title is-5" style="color: #082b3f;">{{ request.companyName }}</p>
+                <p class="subtitle is-6" style="color: #0a3a52;">
                   <font-awesome-icon icon="user" class="mr-2" />
                   {{ request.contactFirstName }} {{ request.contactLastName }}
                 </p>
@@ -332,8 +332,8 @@
               </div>
 
               <!-- Admin Notes -->
-              <div class="box has-background-white">
-                <p class="heading mb-2">
+              <div class="box has-background-white" style="border-left-color: #082b3f;">
+                <p class="heading mb-2" style="color: #082b3f;">
                   <font-awesome-icon icon="sticky-note" class="mr-2" />
                   Admin Notes
                 </p>
@@ -385,7 +385,8 @@
       <footer v-if="request.status === 'Pending Approval' || editingId === request.id" class="card-footer">
         <div class="card-footer-item">
           <button 
-            class="button is-success is-fullwidth"
+            class="button is-fullwidth"
+            style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%); color: white; border-color: #082b3f; font-weight: 600;"
             @click="editingId === request.id ? saveEdits(request) : approveRequest(request)"
             :disabled="editingId !== request.id && getApprovalData(request.id).approvedMessageTypes.length === 0"
           >
@@ -408,7 +409,8 @@
         </div>
         <div v-if="editingId !== request.id" class="card-footer-item">
           <button 
-            class="button is-info is-fullwidth"
+            class="button is-fullwidth"
+            style="background: #f5f5f5; color: #082b3f; border-color: #ddd; font-weight: 600;"
             @click="editingId = request.id"
           >
             <span class="icon">
@@ -435,8 +437,8 @@
     <div class="modal" :class="{ 'is-active': showRejectionModal }">
       <div class="modal-background" @click="showRejectionModal = false"></div>
       <div class="modal-card">
-        <header class="modal-card-head">
-          <p class="modal-card-title">Reject Registration Request</p>
+        <header class="modal-card-head" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
+          <p class="modal-card-title" style="color: #082b3f; font-weight: bold;">Reject Registration Request</p>
           <button class="delete" @click="showRejectionModal = false"></button>
         </header>
         <section class="modal-card-body">
@@ -461,7 +463,8 @@
         <footer class="modal-card-foot">
           <button class="button" @click="showRejectionModal = false">Cancel</button>
           <button 
-            class="button is-danger"
+            class="button" 
+            style="background: #082b3f; color: white; border-color: #082b3f;"
             @click="confirmReject"
             :disabled="!rejectionReason"
           >
@@ -753,13 +756,29 @@ export default {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+/* Gradient KPI Card Classes */
+.gradient-blue-primary {
+  background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);
+  color: white;
+}
+
+.gradient-blue-secondary {
+  background: linear-gradient(135deg, #0a3a52 0%, #082b3f 100%);
+  color: white;
+}
+
+.gradient-blue-tertiary {
+  background: linear-gradient(135deg, #0a3a52 0%, #0a1821 100%);
+  color: white;
+}
+
 .card-header {
   background-color: #fafafa;
   border-bottom: 2px solid #f5f5f5;
 }
 
 .box {
-  border-left: 4px solid #0a3954;
+  border-left: 4px solid #082b3f;
   border-radius: 4px;
 }
 
@@ -768,7 +787,7 @@ export default {
 }
 
 .box.has-background-white {
-  border-left-color: #ffdd57;
+  border-left-color: #082b3f;
 }
 
 .tabs ul li a {
@@ -777,8 +796,9 @@ export default {
 }
 
 .tabs ul li.is-active a {
-  border-bottom-color: #0a3954;
-  color: #0a3954;
+  border-bottom-color: #082b3f;
+  color: #082b3f;
+  font-weight: 600;
 }
 
 .checkbox {
@@ -813,15 +833,20 @@ export default {
 }
 
 .button.is-success {
-  background-color: #48c774;
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+  font-weight: 600;
 }
 
 .button.is-success:hover {
-  background-color: #3aa373;
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
 }
 
 .button.is-danger {
   background-color: #f14668;
+  font-weight: 600;
 }
 
 .button.is-danger:hover {

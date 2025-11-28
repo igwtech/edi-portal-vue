@@ -5,8 +5,8 @@
       <div class="hero-body">
         <div class="container has-text-centered">
           <img src="@/assets/Logo_DespaQ.png" alt="DespaQ Logo" style="max-width: 150px; margin-bottom: 2rem;">
-          <h1 class="title">Westport EDI Portal</h1>
-          <p class="subtitle">Trading Partner UAT Account Registration</p>
+          <h1 class="title has-text-white">Westport EDI Portal</h1>
+          <p class="subtitle has-text-white">Trading Partner UAT Account Registration</p>
         </div>
       </div>
     </section>
@@ -21,7 +21,7 @@
                 <div class="card">
                   <div class="card-content has-text-centered">
                     <div class="icon is-large mb-3">
-                      <font-awesome-icon icon="users" size="2x" class="has-text-info" />
+                      <font-awesome-icon icon="users" size="2x" style="color: #082b3f;" />
                     </div>
                     <h3 class="title is-5">Easy Registration</h3>
                     <p class="has-text-grey">Complete your registration in minutes with our simple form</p>
@@ -33,7 +33,7 @@
                 <div class="card">
                   <div class="card-content has-text-centered">
                     <div class="icon is-large mb-3">
-                      <font-awesome-icon icon="vial" size="2x" class="has-text-success" />
+                      <font-awesome-icon icon="vial" size="2x" style="color: #082b3f;" />
                     </div>
                     <h3 class="title is-5">UAT Testing</h3>
                     <p class="has-text-grey">Test your EDI integrations in our secure sandbox environment</p>
@@ -45,7 +45,7 @@
                 <div class="card">
                   <div class="card-content has-text-centered">
                     <div class="icon is-large mb-3">
-                      <font-awesome-icon icon="rocket" size="2x" class="has-text-danger" />
+                      <font-awesome-icon icon="rocket" size="2x" style="color: #082b3f;" />
                     </div>
                     <h3 class="title is-5">Go Live</h3>
                     <p class="has-text-grey">Move to production after successful UAT completion</p>
@@ -358,6 +358,8 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
+
 export default {
   name: 'PartnerRegistration',
   data() {
@@ -377,34 +379,14 @@ export default {
         agreeTestingPolicy: false,
         agreeDataUsage: false
       },
-      messageTypes: [
-        {
-          code: 'COPARN',
-          name: 'Container Announcement',
-          description: 'Container discharge/loading lists and stowage plans'
-        },
-        {
-          code: 'CODECO', 
-          name: 'Container Gate Movement',
-          description: 'Container gate-in/gate-out and equipment status'
-        },
-        {
-          code: 'COARRI',
-          name: 'Container Arrival Notice', 
-          description: 'Vessel and container arrival notifications'
-        },
-        {
-          code: 'CUSDEC',
-          name: 'Customs Declaration',
-          description: 'Customs clearance and declaration messages'
-        }
-      ],
+      messageTypes: [],
       isSubmitting: false,
       registrationSuccess: false,
       registrationError: null
     }
   },
   computed: {
+    ...mapGetters('documents', ['allDocuments']),
     isFormValid() {
       const { companyName, companyEmail, companyPhone, companyAddress, contactFirstName, contactLastName, contactEmail, contactPhone, jobTitle, selectedMessageTypes, agreeTerms, agreeTestingPolicy } = this.form
       
@@ -490,6 +472,13 @@ export default {
     }
   },
   mounted() {
+    // Load message types from documents store
+    this.messageTypes = this.allDocuments.map(doc => ({
+      code: doc.code,
+      name: doc.name,
+      description: `${doc.name} - ${doc.category}`
+    }))
+    
     // Ensure not authenticated
     if (this.$store.state.isAuthenticated) {
       this.$router.push('/dashboard')
@@ -507,6 +496,8 @@ export default {
 
 .hero {
   background: linear-gradient(135deg, #0a1821 0%, #0a3954 100%);
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
 }
 
 .section {
@@ -570,11 +561,14 @@ export default {
 }
 
 .button.is-success {
-  background-color: #48c774;
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
 }
 
 .button.is-success:hover {
-  background-color: #3aa373;
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
 }
 
 .button:disabled {

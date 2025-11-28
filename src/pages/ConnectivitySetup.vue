@@ -760,6 +760,21 @@ export default {
 </script>
 
 <style scoped>
+.message.is-info {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-header {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-body {
+  background-color: #0a3a52 !important;
+  color: white !important;
+}
+
 .connectivity-setup {
   padding: 2rem 1rem;
 }
@@ -787,12 +802,32 @@ export default {
   color: white;
 }
 
+.box .content {
+  color: #363636;
+}
+
+.box .content p,
+.box .content h1,
+.box .content h2,
+.box .content h3,
+.box .content h4,
+.box .content h5,
+.box .content h6,
+.box .content strong {
+  color: #363636;
+}
+
+.box .content .heading {
+  color: #363636;
+}
+
 code {
   background-color: #f5f5f5;
   padding: 0.2rem 0.4rem;
   border-radius: 3px;
   font-family: 'Monaco', 'Menlo', monospace;
   font-size: 0.875rem;
+  color: #363636;
 }
 
 pre {

@@ -64,5 +64,25 @@
         "COPARN"
       ]
     }
+  },
+  {
+    "timestamp": "2025-11-27T23:54:56.774Z",
+    "type": "approval_confirmed",
+    "to": "aaron@despaq.com",
+    "data": {
+      "companyName": "Information Test",
+      "contactEmail": "aaron@despaq.com",
+      "approvedMessageTypes": []
+    }
+  },
+  {
+    "timestamp": "2025-11-28T00:08:17.273Z",
+    "type": "approval_confirmed",
+    "to": "aaron@despaq.com",
+    "data": {
+      "companyName": "Email Test Co",
+      "contactEmail": "john@emailtest.com",
+      "approvedMessageTypes": []
+    }
   }
 ]

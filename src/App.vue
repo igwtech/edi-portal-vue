@@ -12,6 +12,27 @@
             <span class="navbar-item has-text-white has-text-centered">
               Welcome back, {{ userProfile.firstName }} {{ userProfile.lastName }}!
             </span>
+            <!-- View As Dropdown -->
+            <div class="navbar-item has-dropdown is-hoverable ml-5">
+              <a class="navbar-link has-text-white">
+                <font-awesome-icon icon="eye" class="mr-2"></font-awesome-icon>
+                View As: <strong>{{ viewAsRole }}</strong>
+              </a>
+              <div class="navbar-dropdown is-left">
+                <a class="navbar-item" :class="{ 'is-active': currentViewAs === 'westport' }" @click="switchViewAs('westport')">
+                  <font-awesome-icon icon="building" class="mr-2"></font-awesome-icon>
+                  Westport (Admin)
+                </a>
+                <a class="navbar-item" :class="{ 'is-active': currentViewAs === 'partner-uat' }" @click="switchViewAs('partner-uat')">
+                  <font-awesome-icon icon="flask" class="mr-2"></font-awesome-icon>
+                  Partner (UAT)
+                </a>
+                <a class="navbar-item" :class="{ 'is-active': currentViewAs === 'partner-live' }" @click="switchViewAs('partner-live')">
+                  <font-awesome-icon icon="rocket" class="mr-2"></font-awesome-icon>
+                  Partner (LIVE)
+                </a>
+              </div>
+            </div>
           </template>
         </div>
         <div class="navbar-end">
@@ -39,94 +60,140 @@
     <aside v-if="$store.state.isAuthenticated" class="menu" style="margin-top: 52px;">
       <div class="menu-header">
         <img :src="logoUrl" alt="Westport Logo" class="menu-logo">
+        <p class="menu-role-indicator" :class="'role-' + currentViewAs">
+          {{ viewAsRole }}
+        </p>
       </div>
       <ul class="menu-list">
-        <li>
+        <!-- Dashboard - All except Partner UAT -->
+        <li v-if="currentViewAs !== 'partner-uat'">
           <router-link to="/dashboard" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="tachometer-alt" class="icon is-small"></font-awesome-icon> Dashboard
           </router-link>
         </li>
-        <li>
+
+        <!-- Partners - Westport only -->
+        <li v-if="currentViewAs === 'westport'">
           <router-link to="/partners" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="users" class="icon is-small"></font-awesome-icon> Partners
           </router-link>
         </li>
-        <li>
-          <router-link to="/admin-approvals" class="menu-item" active-class="is-active">
-            <font-awesome-icon icon="check-circle" class="icon is-small"></font-awesome-icon> Approvals
-            <span v-if="pendingApprovalsCount > 0" class="menu-badge">{{ pendingApprovalsCount }}</span>
+
+        <!-- Welcome/Onboarding - Partner UAT only -->
+        <li v-if="currentViewAs === 'partner-uat'">
+          <router-link to="/welcome" class="menu-item" active-class="is-active">
+            <font-awesome-icon icon="home" class="icon is-small"></font-awesome-icon> Welcome
           </router-link>
         </li>
-        <li>
+
+
+
+        <!-- Message Ingestion (Transactions for Partner LIVE) -->
+        <li v-if="currentViewAs === 'westport' || currentViewAs === 'partner-live'">
           <router-link to="/ingestion" class="menu-item" active-class="is-active">
-            <font-awesome-icon icon="upload" class="icon is-small"></font-awesome-icon> Message Ingestion
+            <font-awesome-icon icon="upload" class="icon is-small"></font-awesome-icon> 
+            {{ currentViewAs === 'partner-live' ? 'Transactions' : 'Message Ingestion' }}
           </router-link>
         </li>
+
+        <!-- Message Mapping - All roles -->
         <li>
           <router-link to="/mapping" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="project-diagram" class="icon is-small"></font-awesome-icon> Message Mapping
           </router-link>
         </li>
-        <li>
+
+        <!-- Validation Console - Westport only -->
+        <li v-if="currentViewAs === 'westport'">
           <router-link to="/validation" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="check-circle" class="icon is-small"></font-awesome-icon> Validation Console
           </router-link>
         </li>
-        <li>
+
+        <!-- SLA Monitor - Westport only -->
+        <li v-if="currentViewAs === 'westport'">
           <router-link to="/sla-monitor" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="chart-line" class="icon is-small"></font-awesome-icon> SLA Monitor
           </router-link>
         </li>
-        <li>
+
+        <!-- Governance & Audit - Westport only -->
+        <li v-if="currentViewAs === 'westport'">
           <router-link to="/governance" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="file-alt" class="icon is-small"></font-awesome-icon> Governance & Audit
           </router-link>
         </li>
-        <li>
-          <router-link to="/reporting" class="menu-item" active-class="is-active">
-            <font-awesome-icon icon="chart-bar" class="icon is-small"></font-awesome-icon> Reporting
-          </router-link>
-        </li>
-        <li>
-          <router-link to="/integration-monitor" class="menu-item" active-class="is-active">
-            <font-awesome-icon icon="network-wired" class="icon is-small"></font-awesome-icon> Integration Monitor
-          </router-link>
-        </li>
-        <li>
-          <router-link to="/worker-monitoring" class="menu-item" active-class="is-active">
-            <font-awesome-icon icon="server" class="icon is-small"></font-awesome-icon> Worker Monitor
-          </router-link>
-        </li>
-        <li>
-          <router-link to="/admin" class="menu-item" active-class="is-active">
-            <font-awesome-icon icon="cog" class="icon is-small"></font-awesome-icon> Admin Settings
-          </router-link>
-        </li>
+
+        <!-- Reporting - Westport only -->
+
+        <!-- Adapter Configs - All roles -->
         <li>
           <router-link to="/adapter-configs" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="plug" class="icon is-small"></font-awesome-icon> Adapter Configs
           </router-link>
         </li>
+
+        <!-- System Integration - All roles -->
         <li>
           <router-link to="/system-integration" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="server" class="icon is-small"></font-awesome-icon> System Integration
           </router-link>
         </li>
+
+        <!-- Integration Testing - All roles -->
         <li>
-          <router-link to="/self-test" class="menu-item" active-class="is-active">
-            <font-awesome-icon icon="flask" class="icon is-small"></font-awesome-icon> Self Test
+          <router-link to="/integration-testing" class="menu-item" active-class="is-active">
+            <font-awesome-icon icon="vial" class="icon is-small"></font-awesome-icon> Integration Testing
           </router-link>
         </li>
+
+
+
+        <!-- Settings - All except Partner UAT -->
+        <li v-if="currentViewAs !== 'partner-uat'">
+          <router-link to="/settings" class="menu-item" active-class="is-active">
+            <font-awesome-icon icon="cog" class="icon is-small"></font-awesome-icon> Settings
+          </router-link>
+        </li>
+
+ 
+
+        <!-- Learning Portal - All authenticated users -->
         <li>
+          <router-link to="/learning" class="menu-item" active-class="is-active">
+            <font-awesome-icon icon="graduation-cap" class="icon is-small"></font-awesome-icon> Learning Portal
+          </router-link>
+        </li>
+
+        <!-- Training Management - Westport (Admin) only -->
+        <li v-if="currentViewAs === 'westport'">
+          <router-link to="/training-management" class="menu-item" active-class="is-active">
+            <font-awesome-icon icon="chart-bar" class="icon is-small"></font-awesome-icon> Training Mgmt
+          </router-link>
+        </li>
+
+               <!-- Support - All except Partner UAT -->
+        <li v-if="currentViewAs !== 'partner-uat'">
           <router-link to="/support" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="headset" class="icon is-small"></font-awesome-icon> Support
           </router-link>
         </li>
-        <li>
+
+        <!-- AI Assistant - Westport only -->
+        <li v-if="currentViewAs === 'westport'">
           <router-link to="/ai-assistant" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="robot" class="icon is-small"></font-awesome-icon> AI Assistant
           </router-link>
         </li>
+
+                <!-- Self Test - Westport only -->
+        <li v-if="currentViewAs === 'westport'">
+          <router-link to="/self-test" class="menu-item" active-class="is-active">
+            <font-awesome-icon icon="flask" class="icon is-small"></font-awesome-icon> Self Test
+          </router-link>
+        </li>
+
+        <!-- My Profile - All roles -->
         <li>
           <router-link to="/profile" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="user" class="icon is-small"></font-awesome-icon> My Profile
@@ -169,18 +236,29 @@ export default {
   },
   data() {
     return {
-      logoUrl: logo,
+      logoUrl: logo
     }
   },
   computed: {
     ...mapState(['isAuthenticated']),
     ...mapGetters(['userProfile']),
     ...mapGetters('notifications', ['unreadCount']),
+    currentViewAs() {
+      return this.$store.state.viewAs
+    },
     notificationsCount() {
       return this.$store.state.notifications?.notifications?.length || 0
     },
     pendingApprovalsCount() {
       return this.$store.state.partners?.registrationRequests?.filter(r => r.status === 'Pending Approval')?.length || 0
+    },
+    viewAsRole() {
+      const roles = {
+        'westport': 'Westport (Admin)',
+        'partner-uat': 'Partner (UAT)',
+        'partner-live': 'Partner (LIVE)'
+      }
+      return roles[this.currentViewAs] || 'Westport (Admin)'
     }
   },
   methods: {
@@ -192,6 +270,16 @@ export default {
       console.log('🔔 Toggle notifications - Current unread count:', this.unreadCount)
       console.log('🔔 Total notifications in store:', this.$store.state.notifications?.notifications)
       this.$store.commit('notifications/togglePanel')
+    },
+    switchViewAs(role) {
+      this.$store.dispatch('setViewAs', role)
+      console.log('👁️ Switched view to:', role)
+      // Redirect to appropriate home page based on role
+      if (role === 'partner-uat') {
+        this.$router.push('/welcome')
+      } else {
+        this.$router.push('/dashboard')
+      }
     }
   },
   async mounted() {
@@ -224,6 +312,30 @@ export default {
     
     &:hover {
       background-color: #0a3954;
+    }
+  }
+
+  nav.navbar .navbar-dropdown {
+    background-color: #0a1821;
+    border: 1px solid #0a3954;
+    min-width: 200px;
+  }
+
+  nav.navbar .navbar-dropdown .navbar-item {
+    color: #fff !important;
+    background-color: #0a1821 !important;
+    display: block;
+    padding: 0.75rem 1.5rem;
+    white-space: nowrap;
+    
+    &:hover {
+      background-color: #0a3954 !important;
+      color: #fff !important;
+    }
+    
+    &.is-active {
+      background-color: #3273dc !important;
+      color: #fff !important;
     }
   }
 
@@ -260,6 +372,30 @@ export default {
 
     .menu-logo {
       max-width: 150px;
+    }
+
+    .menu-role-indicator {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-weight: bold;
+      display: inline-block;
+      
+      &.role-westport {
+        background-color: #dc3545;
+        color: white;
+      }
+      
+      &.role-partner-uat {
+        background-color: #ffc107;
+        color: #000;
+      }
+      
+      &.role-partner-live {
+        background-color: #28a745;
+        color: white;
+      }
     }
 
     .menu-list {

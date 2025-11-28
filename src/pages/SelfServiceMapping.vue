@@ -92,7 +92,7 @@
 
               <div v-if="uploadedFormatData" class="box mb-4">
                 <p class="heading is-size-6 mb-3">Uploaded Format Preview</p>
-                <div class="box has-background-dark">
+                <div class="box has-background-dark preview-box">
                   <pre class="is-size-7 has-text-white"><code>{{ JSON.stringify(uploadedFormatData, null, 2) }}</code></pre>
                 </div>
               </div>
@@ -126,8 +126,8 @@
                     <div class="select is-fullwidth">
                       <select v-model="selectedTargetMessageType">
                         <option value="">-- Select a message type --</option>
-                        <option v-for="msg in messageTypes" :key="msg.code" :value="msg.code">
-                          {{ msg.code }} - {{ msg.name }}
+                        <option v-for="doc in allDocuments" :key="doc.code" :value="doc.code">
+                          {{ doc.code }} - {{ doc.name }}
                         </option>
                       </select>
                     </div>
@@ -138,7 +138,7 @@
               <div v-if="selectedTargetMessageType" class="box mb-4 has-background-light">
                 <p class="heading is-size-6 mb-2">Selected: {{ selectedTargetMessageType }}</p>
                 <p class="is-size-7">
-                  {{ getSelectedMessageDetails().description }}
+                  {{ getSelectedMessageDetails().description || 'Loading...' }}
                 </p>
               </div>
 
@@ -194,7 +194,7 @@
                 <!-- Step 1: Connectivity Setup -->
                 <div class="column is-6">
                   <div class="card">
-                    <div class="card-header has-background-info">
+                    <div class="card-header card-header-step-1">
                       <p class="card-header-title has-text-white">
                         <font-awesome-icon icon="plug" class="mr-2" />
                         Step 1: Configure Connectivity
@@ -212,7 +212,7 @@
                         <li><strong>Email:</strong> Email-based message delivery</li>
                         <li><strong>EDI Network:</strong> Enterprise VAN integration</li>
                       </ul>
-                      <router-link to="/connectivity-setup" class="button is-info is-fullwidth">
+                      <router-link to="/connectivity-setup" class="button button-step-1 is-fullwidth">
                         <span class="icon"><font-awesome-icon icon="arrow-right" /></span>
                         <span>Go to Connectivity Setup</span>
                       </router-link>
@@ -223,8 +223,8 @@
                 <!-- Step 2: Integration Testing -->
                 <div class="column is-6">
                   <div class="card">
-                    <div class="card-header has-background-success">
-                      <p class="card-header-title has-text-white">
+                    <div class="card-header card-header-step-2">
+                      <p class="card-header-title has-text-dark">
                         <font-awesome-icon icon="flask" class="mr-2" />
                         Step 2: Run Integration Tests
                       </p>
@@ -241,7 +241,7 @@
                         <li><strong>Error Handling:</strong> Verify error management</li>
                         <li><strong>Performance:</strong> Check processing speed</li>
                       </ol>
-                      <router-link to="/integration-testing" class="button is-success is-fullwidth">
+                      <router-link to="/integration-testing" class="button button-step-2 is-fullwidth">
                         <span class="icon"><font-awesome-icon icon="arrow-right" /></span>
                         <span>Go to Integration Testing</span>
                       </router-link>
@@ -319,7 +319,7 @@
     <!-- System Integration Link -->
     <div class="columns is-multiline mt-5">
       <div class="column is-12">
-        <div class="card has-background-info-light">
+        <div class="card production-card">
           <div class="card-content">
             <div class="level">
               <div class="level-left">
@@ -332,7 +332,7 @@
               </div>
               <div class="level-right">
                 <div class="level-item">
-                  <router-link to="/system-integration" class="button is-info">
+                  <router-link to="/system-integration" class="button button-production">
                     <span class="icon"><span class="icon"><font-awesome-icon icon="network-wired" /></span></span>
                     <span>System Integration Setup</span>
                   </router-link>
@@ -457,7 +457,7 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
 import MappingWidget from '@/components/MappingWidget.vue'
 import MessageSender from '@/components/MessageSender.vue'
 
@@ -486,6 +486,7 @@ export default {
   },
   computed: {
     ...mapState('messages', ['messageTypes']),
+    ...mapGetters('documents', ['allDocuments']),
     mappingProgress() {
       const requiredFields = this.getRequiredTargetFields()
       if (requiredFields.length === 0) return 0
@@ -545,8 +546,14 @@ export default {
       this.currentStep = step
     },
     getSelectedMessageDetails() {
-      const msg = this.messageTypes.find(m => m.code === this.selectedTargetMessageType)
-      return msg || {}
+      const doc = this.allDocuments.find(d => d.code === this.selectedTargetMessageType)
+      if (doc) {
+        return {
+          name: doc.name,
+          description: `${doc.name} - Category: ${doc.category}, Direction: ${doc.direction}`
+        }
+      }
+      return {}
     },
     getAvailableTargetFields() {
       const targetMessage = this.messageTypes.find(m => m.code === this.selectedTargetMessageType)
@@ -748,6 +755,9 @@ export default {
       console.error('❌ Failed to load message types:', result.error)
     }
 
+    // Document specifications loaded from centralized store
+    console.log(`📚 Loaded ${this.allDocuments.length} document specifications from store`)
+
     this.loadSavedMappings()
     this.loadDraftMapping()
     console.log(`📚 Loaded ${this.savedMappings.length} saved mappings`)
@@ -769,6 +779,105 @@ export default {
 </script>
 
 <style scoped>
+.button.is-success {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-success:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-success .icon {
+  color: white !important;
+}
+
+.card-header-step-1 {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.card-header-step-2 {
+  background-color: #ffdd57 !important;
+  color: #363636 !important;
+}
+
+.button-step-1 {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button-step-1:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button-step-1 .icon {
+  color: white !important;
+}
+
+.button-step-2 {
+  background-color: #ffdd57 !important;
+  border-color: #ffdd57 !important;
+  color: #363636 !important;
+}
+
+.button-step-2:hover {
+  background-color: #ffd93d !important;
+  border-color: #ffd93d !important;
+}
+
+.button-step-2 .icon {
+  color: #363636 !important;
+}
+
+.production-card {
+  background-color: #0a3a52 !important;
+  color: white !important;
+  border: 2px solid #082b3f;
+}
+
+.production-card .heading {
+  color: white !important;
+}
+
+.production-card .subtitle {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.button-production {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button-production:hover {
+  background-color: #0d3a52 !important;
+  border-color: #0d3a52 !important;
+}
+
+.button-production .icon {
+  color: white !important;
+}
+
+.message.is-info {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-header {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-body {
+  background-color: #0a3a52 !important;
+  color: white !important;
+}
+
 .self-service-mapping {
   padding: 2rem 1rem;
 }
@@ -902,5 +1011,21 @@ pre {
   overflow-x: auto;
   white-space: pre-wrap;
   word-wrap: break-word;
+}
+
+.preview-box {
+  background-color: #1e1e1e !important;
+  color: #ffffff !important;
+  border: 1px solid #333 !important;
+}
+
+.preview-box pre {
+  color: #ffffff !important;
+  background-color: transparent !important;
+}
+
+.preview-box code {
+  color: #ffffff !important;
+  background-color: transparent !important;
 }
 </style>

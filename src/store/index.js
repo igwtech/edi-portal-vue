@@ -6,17 +6,21 @@ import audit from './modules/audit'
 import user from './modules/user'
 import notifications from './modules/notifications'
 import mappings from './modules/mappings'
+import documents from './modules/documents'
+import validationRules from './modules/validationRules'
+import lms from './modules/lms'
 
 export default createStore({
   state: {
     isAuthenticated: false,
     loading: false,
-    notifications: []
+    appNotifications: [],
+    viewAs: 'westport' // 'westport', 'partner-uat', 'partner-live'
   },
   getters: {
     userProfile: (state) => state.user.profile,
     isLoading: (state) => state.loading,
-    notifications: (state) => state.notifications
+    appNotifications: (state) => state.appNotifications
   },
   mutations: {
     SET_AUTHENTICATED(state, value) {
@@ -25,14 +29,17 @@ export default createStore({
     SET_LOADING(state, value) {
       state.loading = value
     },
+    SET_VIEW_AS(state, viewAs) {
+      state.viewAs = viewAs
+    },
     ADD_NOTIFICATION(state, notification) {
-      state.notifications.push({
+      state.appNotifications.push({
         id: Date.now(),
         ...notification
       })
     },
     REMOVE_NOTIFICATION(state, id) {
-      state.notifications = state.notifications.filter(n => n.id !== id)
+      state.appNotifications = state.appNotifications.filter(n => n.id !== id)
     }
   },
   actions: {
@@ -62,6 +69,9 @@ export default createStore({
         commit('SET_LOADING', false)
       }
     },
+    setViewAs({ commit }, viewAs) {
+      commit('SET_VIEW_AS', viewAs)
+    },
     logout({ commit }) {
       localStorage.removeItem('authToken')
       commit('SET_AUTHENTICATED', false)
@@ -82,6 +92,9 @@ export default createStore({
     audit,
     user,
     notifications,
-    mappings
+    mappings,
+    documents,
+    validationRules,
+    lms
   }
 })

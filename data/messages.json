@@ -1,0 +1,3406 @@
+[
+  {
+    "id": "MSG-1764236040412",
+    "partner": "Maersk Line",
+    "messageType": "COPARN",
+    "channel": "API",
+    "fileName": "COPARN_TEST.txt",
+    "status": "Processing",
+    "validationErrors": [
+      {
+        "ruleId": "container-info-required",
+        "ruleName": "Container Information Required",
+        "description": "Container details (number, type, weight) must be present",
+        "severity": "critical",
+        "failedFields": [
+          "containerNumber",
+          "containerType",
+          "grossWeight"
+        ],
+        "timestamp": "2025-11-27T09:34:00.414Z"
+      },
+      {
+        "ruleId": "date-format-iso8601",
+        "ruleName": "Date Format ISO 8601",
+        "description": "All dates must follow ISO 8601 format (YYYY-MM-DD)",
+        "severity": "high",
+        "failedFields": [
+          "creationDate",
+          "vesselArrivalDate"
+        ],
+        "timestamp": "2025-11-27T09:34:00.414Z"
+      },
+      {
+        "ruleId": "scn-exists",
+        "ruleName": "SCN Existence Check",
+        "description": "Service Contract Number must exist in Westport systems",
+        "severity": "medium",
+        "failedFields": [
+          "scn"
+        ],
+        "timestamp": "2025-11-27T09:34:00.414Z"
+      },
+      {
+        "ruleId": "container-type-valid",
+        "ruleName": "Container Type Validation",
+        "description": "Container type must be in approved list",
+        "severity": "high",
+        "failedFields": [
+          "containerType"
+        ],
+        "timestamp": "2025-11-27T09:34:00.414Z"
+      }
+    ],
+    "failedFields": [
+      "containerNumber",
+      "containerType",
+      "grossWeight",
+      "creationDate",
+      "vesselArrivalDate",
+      "scn",
+      "containerType"
+    ],
+    "criticalFieldsMissing": [
+      "containerNumber",
+      "containerType",
+      "grossWeight"
+    ],
+    "transformedData": {
+      "messageType": "COPARN",
+      "processingTimestamp": "2025-11-27T09:34:00.412Z",
+      "status": "pending",
+      "validationErrors": [],
+      "transformedData": {},
+      "containerInfo": {
+        "containerNumber": null,
+        "containerType": null,
+        "grossWeight": "30450",
+        "available": false
+      },
+      "vesselInfo": {
+        "vesselName": "VSL2025",
+        "vesselCode": "172",
+        "available": true
+      },
+      "partiesInfo": {
+        "count": 2,
+        "parties": [
+          "MS",
+          "CF"
+        ],
+        "available": true
+      },
+      "locationsInfo": {
+        "count": 2,
+        "locations": [
+          {
+            "qualifier": "9",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "11",
+            "code": "SGSIN"
+          }
+        ],
+        "available": true
+      }
+    },
+    "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'UNH+000000001+COPARN:D:95B:UN:SMDG20'BGM+11+COPARN240201001+9'DTM+137:202502010830:203'TDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'NAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'NAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'LOC+9+MYPKG:139:6'LOC+11+SGSIN:139:6'EQD+CN+MSKU1234567+45G1:102:5++2'MEA+AAE+VGM+KGM:30450'CNT+16:1'UNT+10+000000001'UNZ+1+00000012345678'",
+    "timestamp": "2025-11-27T09:34:00.414Z",
+    "processingTime": 0,
+    "size": "0.44 KB",
+    "updatedAt": "2025-11-27T09:44:35.708Z"
+  },
+  {
+    "id": "MSG-1764236050348",
+    "partner": "Maersk",
+    "messageType": "COPARN",
+    "channel": "API",
+    "fileName": null,
+    "status": "Success",
+    "validationErrors": [
+      {
+        "ruleId": "container-info-required",
+        "ruleName": "Container Information Required",
+        "description": "Container details (number, type, weight) must be present",
+        "severity": "critical",
+        "failedFields": [
+          "containerNumber",
+          "containerType",
+          "grossWeight"
+        ],
+        "timestamp": "2025-11-27T09:34:10.348Z"
+      },
+      {
+        "ruleId": "date-format-iso8601",
+        "ruleName": "Date Format ISO 8601",
+        "description": "All dates must follow ISO 8601 format (YYYY-MM-DD)",
+        "severity": "high",
+        "failedFields": [
+          "creationDate",
+          "vesselArrivalDate"
+        ],
+        "timestamp": "2025-11-27T09:34:10.349Z"
+      },
+      {
+        "ruleId": "scn-exists",
+        "ruleName": "SCN Existence Check",
+        "description": "Service Contract Number must exist in Westport systems",
+        "severity": "medium",
+        "failedFields": [
+          "scn"
+        ],
+        "timestamp": "2025-11-27T09:34:10.349Z"
+      },
+      {
+        "ruleId": "container-type-valid",
+        "ruleName": "Container Type Validation",
+        "description": "Container type must be in approved list",
+        "severity": "high",
+        "failedFields": [
+          "containerType"
+        ],
+        "timestamp": "2025-11-27T09:34:10.349Z"
+      }
+    ],
+    "failedFields": [
+      "containerNumber",
+      "containerType",
+      "grossWeight",
+      "creationDate",
+      "vesselArrivalDate",
+      "scn",
+      "containerType"
+    ],
+    "criticalFieldsMissing": [
+      "containerNumber",
+      "containerType",
+      "grossWeight"
+    ],
+    "transformedData": {
+      "messageType": "COPARN",
+      "processingTimestamp": "2025-11-27T09:34:10.348Z",
+      "status": "pending",
+      "validationErrors": [],
+      "transformedData": {},
+      "containerInfo": {
+        "containerNumber": null,
+        "containerType": null,
+        "grossWeight": "30450",
+        "available": false
+      },
+      "vesselInfo": {
+        "vesselName": "VSL2025",
+        "vesselCode": "172",
+        "available": true
+      },
+      "partiesInfo": {
+        "count": 2,
+        "parties": [
+          "MS",
+          "CF"
+        ],
+        "available": true
+      },
+      "locationsInfo": {
+        "count": 2,
+        "locations": [
+          {
+            "qualifier": "9",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "11",
+            "code": "SGSIN"
+          }
+        ],
+        "available": true
+      }
+    },
+    "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'UNH+000000001+COPARN:D:95B:UN:SMDG20'BGM+11+COPARN240201001+9'DTM+137:202502010830:203'TDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'NAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'NAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'LOC+9+MYPKG:139:6'LOC+11+SGSIN:139:6'EQD+CN+MSKU1234567+45G1:102:5++2'MEA+AAE+VGM+KGM:30450'CNT+16:1'UNT+10+000000001'UNZ+1+00000012345678'",
+    "timestamp": "2025-11-27T09:34:10.349Z",
+    "processingTime": 0,
+    "size": "0.44 KB",
+    "attemptCount": 1,
+    "updatedAt": "2025-11-27T10:04:08.018Z",
+    "nextRetryTime": "2025-11-27T10:09:07.009Z",
+    "auditTrail": [
+      {
+        "action": "Manual Resend",
+        "timestamp": "2025-11-27T10:04:07.009Z",
+        "user": "aaron@despaq.com",
+        "reason": "Manual resend from Live Monitoring dashboard"
+      }
+    ],
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Queued",
+        "timestamp": "2025-11-27T10:04:07.009Z",
+        "channel": "API",
+        "userId": "aaron@despaq.com"
+      }
+    ]
+  },
+  {
+    "id": "MSG-1764237784233-7xdeys",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:14:15.862Z",
+    "updatedAt": "2025-11-27T09:14:15.862Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:14:15.862Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784233-vy4f6i",
+    "messageType": "COPARN",
+    "partner": "MSC",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 2,
+    "createdAt": "2025-11-27T09:11:55.007Z",
+    "updatedAt": "2025-11-27T10:05:11.803Z",
+    "nextRetryTime": "2025-11-27T10:10:10.791Z",
+    "content": "EDI COPARN message from MSC via REST API",
+    "logs": [
+      {
+        "attemptNumber": 2,
+        "status": "Queued",
+        "timestamp": "2025-11-27T10:05:10.791Z",
+        "channel": "REST API",
+        "userId": "aaron@despaq.com"
+      },
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:11:55.007Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": "2025-11-27T10:08:04.233Z"
+      }
+    ],
+    "auditTrail": [
+      {
+        "action": "Manual Resend",
+        "timestamp": "2025-11-27T10:05:10.791Z",
+        "user": "aaron@despaq.com",
+        "reason": "Manual resend from Live Monitoring dashboard"
+      }
+    ],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784233-btn68a",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "Email",
+    "status": "Retrying",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:40:12.499Z",
+    "updatedAt": "2025-11-27T09:40:12.499Z",
+    "nextRetryTime": "2025-11-27T10:08:04.233Z",
+    "content": "EDI COPARN message from HAPAG via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:40:12.499Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": "2025-11-27T10:08:04.233Z"
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784233-knfecq",
+    "messageType": "COPARN",
+    "partner": "CMA-CGM",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T10:00:28.444Z",
+    "updatedAt": "2025-11-27T10:00:28.444Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from CMA-CGM via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T10:00:28.444Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784233-tgij2o",
+    "messageType": "CODECO",
+    "partner": "HAPAG",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:23:03.926Z",
+    "updatedAt": "2025-11-27T09:23:03.926Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from HAPAG via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:23:03.926Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784233-dehz9",
+    "messageType": "COPARN",
+    "partner": "CMA-CGM",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:41:23.017Z",
+    "updatedAt": "2025-11-27T09:41:23.017Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from CMA-CGM via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:41:23.017Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-90ie7",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "FTP",
+    "status": "Retrying",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:11:25.085Z",
+    "updatedAt": "2025-11-27T09:11:25.085Z",
+    "nextRetryTime": "2025-11-27T10:08:04.234Z",
+    "content": "EDI CODECO message from MAERSK via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:11:25.085Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": "2025-11-27T10:08:04.234Z"
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-jd9cp",
+    "messageType": "COARRI",
+    "partner": "CMA-CGM",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:18:48.037Z",
+    "updatedAt": "2025-11-27T09:18:48.037Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from CMA-CGM via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:18:48.037Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-eikpbn",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:57:40.704Z",
+    "updatedAt": "2025-11-27T09:57:40.704Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:57:40.704Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-f3eh6a",
+    "messageType": "COARRI",
+    "partner": "CMA-CGM",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:22:38.531Z",
+    "updatedAt": "2025-11-27T09:22:38.531Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from CMA-CGM via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:22:38.531Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-39gsii",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:17:22.057Z",
+    "updatedAt": "2025-11-27T09:17:22.057Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:17:22.057Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-wxlsun",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:43:57.787Z",
+    "updatedAt": "2025-11-27T09:43:57.787Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:43:57.787Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-twjcv",
+    "messageType": "COPARN",
+    "partner": "CMA-CGM",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:14:42.640Z",
+    "updatedAt": "2025-11-27T09:14:42.640Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from CMA-CGM via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:14:42.640Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-tevu0o",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:17:41.495Z",
+    "updatedAt": "2025-11-27T09:17:41.495Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from HAPAG via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:17:41.495Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-79sccw",
+    "messageType": "COARRI",
+    "partner": "HAPAG",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:11:30.798Z",
+    "updatedAt": "2025-11-27T09:11:30.798Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from HAPAG via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:11:30.798Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-nw9pdu",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:23:07.623Z",
+    "updatedAt": "2025-11-27T09:23:07.623Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from HAPAG via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:23:07.623Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-7rma9f",
+    "messageType": "CODECO",
+    "partner": "CMA-CGM",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:25:03.621Z",
+    "updatedAt": "2025-11-27T09:25:03.621Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from CMA-CGM via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:25:03.621Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-bfuwen",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:51:12.950Z",
+    "updatedAt": "2025-11-27T09:51:12.950Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from HAPAG via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:51:12.950Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-gjt5v9",
+    "messageType": "CODECO",
+    "partner": "CMA-CGM",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:54:55.137Z",
+    "updatedAt": "2025-11-27T09:54:55.137Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from CMA-CGM via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:54:55.137Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237784234-d1w6xl",
+    "messageType": "CODECO",
+    "partner": "CMA-CGM",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:45:42.771Z",
+    "updatedAt": "2025-11-27T09:45:42.771Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from CMA-CGM via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:45:42.771Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-fatwv2",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "FTPS",
+    "status": "Failed",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:30:52.774Z",
+    "updatedAt": "2025-11-27T09:30:52.774Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:30:52.774Z",
+        "channel": "FTPS",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237799248-lea3x",
+    "messageType": "COARRI",
+    "partner": "HAPAG",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T10:03:15.510Z",
+    "updatedAt": "2025-11-27T10:03:15.510Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from HAPAG via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T10:03:15.510Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-4o7at",
+    "messageType": "COARRI",
+    "partner": "CMA-CGM",
+    "channel": "REST API",
+    "status": "Failed",
+    "attemptCount": 3,
+    "createdAt": "2025-11-27T09:39:53.365Z",
+    "updatedAt": "2025-11-27T09:39:53.365Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from CMA-CGM via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:39:53.365Z",
+        "channel": "REST API",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237799248-938x7",
+    "messageType": "COARRI",
+    "partner": "HAPAG",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:29:05.719Z",
+    "updatedAt": "2025-11-27T09:29:05.719Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from HAPAG via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:29:05.719Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-c6ap0el",
+    "messageType": "COPARN",
+    "partner": "MAERSK",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:23:49.068Z",
+    "updatedAt": "2025-11-27T09:23:49.068Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MAERSK via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:23:49.068Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-4qj52oj",
+    "messageType": "CODECO",
+    "partner": "CMA-CGM",
+    "channel": "REST API",
+    "status": "Failed",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:28:09.040Z",
+    "updatedAt": "2025-11-27T09:28:09.040Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from CMA-CGM via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:28:09.040Z",
+        "channel": "REST API",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237799248-qf9yc9",
+    "messageType": "COPARN",
+    "partner": "MSC",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:28:42.221Z",
+    "updatedAt": "2025-11-27T09:28:42.221Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MSC via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:28:42.221Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-54bed",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:27:21.200Z",
+    "updatedAt": "2025-11-27T09:27:21.200Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:27:21.200Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-34fp0i",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "SFTP",
+    "status": "Failed",
+    "attemptCount": 3,
+    "createdAt": "2025-11-27T09:35:07.731Z",
+    "updatedAt": "2025-11-27T09:35:07.731Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:35:07.731Z",
+        "channel": "SFTP",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237799248-4dqs6",
+    "messageType": "COPARN",
+    "partner": "CMA-CGM",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:05:51.508Z",
+    "updatedAt": "2025-11-27T09:05:51.508Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from CMA-CGM via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:05:51.508Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-iycn5",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:32:51.276Z",
+    "updatedAt": "2025-11-27T09:32:51.276Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MAERSK via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:32:51.276Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-3057ar",
+    "messageType": "COARRI",
+    "partner": "HAPAG",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:06:52.323Z",
+    "updatedAt": "2025-11-27T09:06:52.323Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from HAPAG via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:06:52.323Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-k49rvq",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:06:53.028Z",
+    "updatedAt": "2025-11-27T09:06:53.028Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from HAPAG via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:06:53.028Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-sycguep",
+    "messageType": "CODECO",
+    "partner": "HAPAG",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:54:27.764Z",
+    "updatedAt": "2025-11-27T09:54:27.764Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from HAPAG via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:54:27.764Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-6xzii6",
+    "messageType": "COARRI",
+    "partner": "HAPAG",
+    "channel": "SFTP",
+    "status": "Failed",
+    "attemptCount": 2,
+    "createdAt": "2025-11-27T09:56:03.258Z",
+    "updatedAt": "2025-11-27T09:56:03.258Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from HAPAG via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:56:03.258Z",
+        "channel": "SFTP",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237799248-r9t61",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:51:06.052Z",
+    "updatedAt": "2025-11-27T09:51:06.052Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MAERSK via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:51:06.052Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-i3xf44",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:17:01.219Z",
+    "updatedAt": "2025-11-27T09:17:01.219Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:17:01.219Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-gumk3",
+    "messageType": "COARRI",
+    "partner": "MAERSK",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:51:28.971Z",
+    "updatedAt": "2025-11-27T09:51:28.971Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MAERSK via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:51:28.971Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-bniqyq",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:46:43.769Z",
+    "updatedAt": "2025-11-27T09:46:43.769Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:46:43.769Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237799248-422ki5",
+    "messageType": "COARRI",
+    "partner": "HAPAG",
+    "channel": "FTP",
+    "status": "Failed",
+    "attemptCount": 2,
+    "createdAt": "2025-11-27T09:21:21.210Z",
+    "updatedAt": "2025-11-27T09:21:21.210Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from HAPAG via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:21:21.210Z",
+        "channel": "FTP",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237813078-zwtb9k",
+    "messageType": "COPARN",
+    "partner": "MSC",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:13:04.305Z",
+    "updatedAt": "2025-11-27T09:13:04.305Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MSC via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:13:04.305Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-43gfwi",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "SFTP",
+    "status": "Retrying",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:21:18.198Z",
+    "updatedAt": "2025-11-27T09:21:18.198Z",
+    "nextRetryTime": "2025-11-27T10:08:33.078Z",
+    "content": "EDI COARRI message from MSC via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:21:18.198Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": "2025-11-27T10:08:33.078Z"
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-gbw7j",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:21:02.354Z",
+    "updatedAt": "2025-11-27T09:21:02.354Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:21:02.354Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-pt3ixb",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:50:43.957Z",
+    "updatedAt": "2025-11-27T09:50:43.957Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MAERSK via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:50:43.957Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-y2dlb",
+    "messageType": "COPARN",
+    "partner": "CMA-CGM",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:35:35.246Z",
+    "updatedAt": "2025-11-27T09:35:35.246Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from CMA-CGM via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:35:35.246Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-mpa5ul",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:39:54.044Z",
+    "updatedAt": "2025-11-27T09:39:54.044Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from HAPAG via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:39:54.044Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-5xhtth",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:58:08.861Z",
+    "updatedAt": "2025-11-27T09:58:08.861Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MAERSK via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:58:08.861Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-gxquc4",
+    "messageType": "CODECO",
+    "partner": "CMA-CGM",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:16:27.619Z",
+    "updatedAt": "2025-11-27T09:16:27.619Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from CMA-CGM via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:16:27.619Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-mns33r",
+    "messageType": "COPARN",
+    "partner": "MAERSK",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T10:03:06.398Z",
+    "updatedAt": "2025-11-27T10:03:06.398Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MAERSK via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T10:03:06.398Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-tef02c",
+    "messageType": "COPARN",
+    "partner": "MSC",
+    "channel": "SFTP",
+    "status": "Retrying",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:41:48.796Z",
+    "updatedAt": "2025-11-27T09:41:48.796Z",
+    "nextRetryTime": "2025-11-27T10:08:33.078Z",
+    "content": "EDI COPARN message from MSC via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:41:48.796Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": "2025-11-27T10:08:33.078Z"
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-ovuu4o",
+    "messageType": "COPARN",
+    "partner": "MAERSK",
+    "channel": "SFTP",
+    "status": "Retrying",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:35:35.597Z",
+    "updatedAt": "2025-11-27T09:35:35.597Z",
+    "nextRetryTime": "2025-11-27T10:08:33.078Z",
+    "content": "EDI COPARN message from MAERSK via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:35:35.597Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": "2025-11-27T10:08:33.078Z"
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-246jhl",
+    "messageType": "COPARN",
+    "partner": "MSC",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:50:42.359Z",
+    "updatedAt": "2025-11-27T09:50:42.359Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MSC via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:50:42.359Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-vn8qgx",
+    "messageType": "CODECO",
+    "partner": "HAPAG",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:45:59.683Z",
+    "updatedAt": "2025-11-27T09:45:59.683Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from HAPAG via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:45:59.683Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-kb8ssq",
+    "messageType": "COPARN",
+    "partner": "CMA-CGM",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:08:56.155Z",
+    "updatedAt": "2025-11-27T09:08:56.155Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from CMA-CGM via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:08:56.155Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-e4dej8i",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "SFTP",
+    "status": "Retrying",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:35:49.300Z",
+    "updatedAt": "2025-11-27T09:35:49.300Z",
+    "nextRetryTime": "2025-11-27T10:08:33.078Z",
+    "content": "EDI CODECO message from MAERSK via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:35:49.300Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": "2025-11-27T10:08:33.078Z"
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-a2yc",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:28:40.125Z",
+    "updatedAt": "2025-11-27T09:28:40.125Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MAERSK via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:28:40.125Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-7g1xxb",
+    "messageType": "COARRI",
+    "partner": "MAERSK",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:30:25.787Z",
+    "updatedAt": "2025-11-27T09:30:25.787Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MAERSK via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:30:25.787Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-bwuotq",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:33:25.426Z",
+    "updatedAt": "2025-11-27T09:33:25.426Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:33:25.426Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-4mqa8",
+    "messageType": "COPARN",
+    "partner": "CMA-CGM",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:48:15.259Z",
+    "updatedAt": "2025-11-27T09:48:15.259Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from CMA-CGM via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:48:15.259Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237813078-za71ol",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:46:01.376Z",
+    "updatedAt": "2025-11-27T09:46:01.376Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:46:01.376Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-kkphyd",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:42:06.846Z",
+    "updatedAt": "2025-11-27T09:42:06.846Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from HAPAG via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:42:06.846Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-qeuoe",
+    "messageType": "COARRI",
+    "partner": "CMA-CGM",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T10:01:06.237Z",
+    "updatedAt": "2025-11-27T10:01:06.237Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from CMA-CGM via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T10:01:06.237Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-q53b5o",
+    "messageType": "CODECO",
+    "partner": "HAPAG",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:17:37.098Z",
+    "updatedAt": "2025-11-27T09:17:37.098Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from HAPAG via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:17:37.098Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-3n9s6p",
+    "messageType": "COARRI",
+    "partner": "CMA-CGM",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:29:17.556Z",
+    "updatedAt": "2025-11-27T09:29:17.556Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from CMA-CGM via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:29:17.556Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-xtftb",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:32:09.676Z",
+    "updatedAt": "2025-11-27T09:32:09.676Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MAERSK via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:32:09.676Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-gsnpqj",
+    "messageType": "COPARN",
+    "partner": "MSC",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:47:57.885Z",
+    "updatedAt": "2025-11-27T09:47:57.885Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MSC via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:47:57.885Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-jysudk",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "FTPS",
+    "status": "Retrying",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T10:01:32.168Z",
+    "updatedAt": "2025-11-27T10:01:32.168Z",
+    "nextRetryTime": "2025-11-27T10:08:58.176Z",
+    "content": "EDI CODECO message from MSC via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T10:01:32.168Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": "2025-11-27T10:08:58.176Z"
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-8abwkj",
+    "messageType": "COPARN",
+    "partner": "CMA-CGM",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:09:41.212Z",
+    "updatedAt": "2025-11-27T09:09:41.212Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from CMA-CGM via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:09:41.212Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-x5zs2",
+    "messageType": "COARRI",
+    "partner": "CMA-CGM",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:50:15.452Z",
+    "updatedAt": "2025-11-27T09:50:15.452Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from CMA-CGM via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:50:15.452Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-2u3hq4",
+    "messageType": "CODECO",
+    "partner": "HAPAG",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:51:14.839Z",
+    "updatedAt": "2025-11-27T09:51:14.839Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from HAPAG via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:51:14.839Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-0w4bas",
+    "messageType": "COARRI",
+    "partner": "MAERSK",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:06:29.380Z",
+    "updatedAt": "2025-11-27T09:06:29.380Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MAERSK via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:06:29.380Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-6i3lil",
+    "messageType": "COARRI",
+    "partner": "HAPAG",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:22:07.045Z",
+    "updatedAt": "2025-11-27T09:22:07.045Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from HAPAG via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:22:07.045Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-e9cbwg",
+    "messageType": "CODECO",
+    "partner": "CMA-CGM",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:54:03.597Z",
+    "updatedAt": "2025-11-27T09:54:03.597Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from CMA-CGM via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:54:03.597Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-piedhc",
+    "messageType": "CODECO",
+    "partner": "HAPAG",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:44:57.878Z",
+    "updatedAt": "2025-11-27T09:44:57.878Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from HAPAG via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:44:57.878Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-zj02zq",
+    "messageType": "CODECO",
+    "partner": "CMA-CGM",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:59:41.511Z",
+    "updatedAt": "2025-11-27T09:59:41.511Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from CMA-CGM via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:59:41.511Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-gnq93",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:17:47.792Z",
+    "updatedAt": "2025-11-27T09:17:47.792Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:17:47.792Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-5rxhq4",
+    "messageType": "CODECO",
+    "partner": "CMA-CGM",
+    "channel": "REST API",
+    "status": "Retrying",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:05:47.993Z",
+    "updatedAt": "2025-11-27T09:05:47.993Z",
+    "nextRetryTime": "2025-11-27T10:08:58.176Z",
+    "content": "EDI CODECO message from CMA-CGM via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:05:47.993Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": "2025-11-27T10:08:58.176Z"
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-pkq699",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:46:53.071Z",
+    "updatedAt": "2025-11-27T09:46:53.071Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MAERSK via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:46:53.071Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-fl7g2f",
+    "messageType": "CODECO",
+    "partner": "HAPAG",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T10:03:24.463Z",
+    "updatedAt": "2025-11-27T10:03:24.463Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from HAPAG via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T10:03:24.463Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237838176-9yyb28",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:09:06.132Z",
+    "updatedAt": "2025-11-27T09:09:06.132Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:09:06.132Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-i2iv0d",
+    "messageType": "CODECO",
+    "partner": "CMA-CGM",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:35:46.349Z",
+    "updatedAt": "2025-11-27T09:35:46.349Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from CMA-CGM via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:35:46.349Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-52b8cr",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:38:49.921Z",
+    "updatedAt": "2025-11-27T09:38:49.921Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from HAPAG via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:38:49.921Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-sb2xoa",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:22:01.208Z",
+    "updatedAt": "2025-11-27T09:22:01.208Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:22:01.208Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-bxjzl",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:42:47.166Z",
+    "updatedAt": "2025-11-27T09:42:47.166Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:42:47.166Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-wdtnw",
+    "messageType": "COPARN",
+    "partner": "MAERSK",
+    "channel": "FTP",
+    "status": "Failed",
+    "attemptCount": 3,
+    "createdAt": "2025-11-27T09:12:45.389Z",
+    "updatedAt": "2025-11-27T09:12:45.389Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MAERSK via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:12:45.389Z",
+        "channel": "FTP",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237871814-b8t7x",
+    "messageType": "COPARN",
+    "partner": "MSC",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:28:27.588Z",
+    "updatedAt": "2025-11-27T09:28:27.588Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MSC via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:28:27.588Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-ece30g",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "REST API",
+    "status": "Failed",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:31:29.334Z",
+    "updatedAt": "2025-11-27T09:31:29.334Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:31:29.334Z",
+        "channel": "REST API",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237871814-3gz35n",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "FTP",
+    "status": "Failed",
+    "attemptCount": 3,
+    "createdAt": "2025-11-27T09:48:24.032Z",
+    "updatedAt": "2025-11-27T09:48:24.032Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:48:24.032Z",
+        "channel": "FTP",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237871814-u0bnin",
+    "messageType": "COPARN",
+    "partner": "MAERSK",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:41:08.111Z",
+    "updatedAt": "2025-11-27T09:41:08.111Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MAERSK via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:41:08.111Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-kq15o",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "Database",
+    "status": "Failed",
+    "attemptCount": 3,
+    "createdAt": "2025-11-27T09:06:04.138Z",
+    "updatedAt": "2025-11-27T09:06:04.138Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:06:04.138Z",
+        "channel": "Database",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237871814-q2max",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:21:08.552Z",
+    "updatedAt": "2025-11-27T09:21:08.552Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:21:08.552Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-mmii8ir",
+    "messageType": "COPARN",
+    "partner": "MAERSK",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:26:55.781Z",
+    "updatedAt": "2025-11-27T09:26:55.781Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MAERSK via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:26:55.781Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-oj2q1h",
+    "messageType": "CODECO",
+    "partner": "MSC",
+    "channel": "Database",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:28:05.166Z",
+    "updatedAt": "2025-11-27T09:28:05.166Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MSC via Database",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:28:05.166Z",
+        "channel": "Database",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871814-g9jih",
+    "messageType": "COARRI",
+    "partner": "MSC",
+    "channel": "Email",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:27:26.859Z",
+    "updatedAt": "2025-11-27T09:27:26.859Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MSC via Email",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:27:26.859Z",
+        "channel": "Email",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871815-wljof",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "FTPS",
+    "status": "Failed",
+    "attemptCount": 2,
+    "createdAt": "2025-11-27T09:25:19.081Z",
+    "updatedAt": "2025-11-27T09:25:19.081Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from HAPAG via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Failed",
+        "timestamp": "2025-11-27T09:25:19.081Z",
+        "channel": "FTPS",
+        "errorCode": "E_SFTP_CONNECT",
+        "errorMessage": "SFTP connection timeout",
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": "Connection refused at 192.168.1.100:22"
+  },
+  {
+    "id": "MSG-1764237871815-js7qz",
+    "messageType": "CODECO",
+    "partner": "MAERSK",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:28:47.975Z",
+    "updatedAt": "2025-11-27T09:28:47.975Z",
+    "nextRetryTime": null,
+    "content": "EDI CODECO message from MAERSK via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:28:47.975Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871815-g4qw4k",
+    "messageType": "COPARN",
+    "partner": "HAPAG",
+    "channel": "FTPS",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:54:00.064Z",
+    "updatedAt": "2025-11-27T09:54:00.064Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from HAPAG via FTPS",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:54:00.064Z",
+        "channel": "FTPS",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871815-rbsnqi",
+    "messageType": "COARRI",
+    "partner": "CMA-CGM",
+    "channel": "SFTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:49:50.554Z",
+    "updatedAt": "2025-11-27T09:49:50.554Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from CMA-CGM via SFTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:49:50.554Z",
+        "channel": "SFTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871815-6xuevo",
+    "messageType": "COARRI",
+    "partner": "MAERSK",
+    "channel": "REST API",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:19:09.787Z",
+    "updatedAt": "2025-11-27T09:19:09.787Z",
+    "nextRetryTime": null,
+    "content": "EDI COARRI message from MAERSK via REST API",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:19:09.787Z",
+        "channel": "REST API",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764237871815-a4yn1a",
+    "messageType": "COPARN",
+    "partner": "MSC",
+    "channel": "FTP",
+    "status": "Success",
+    "attemptCount": 1,
+    "createdAt": "2025-11-27T09:20:39.162Z",
+    "updatedAt": "2025-11-27T09:20:39.162Z",
+    "nextRetryTime": null,
+    "content": "EDI COPARN message from MSC via FTP",
+    "logs": [
+      {
+        "attemptNumber": 1,
+        "status": "Success",
+        "timestamp": "2025-11-27T09:20:39.162Z",
+        "channel": "FTP",
+        "errorCode": null,
+        "errorMessage": null,
+        "nextRetry": null
+      }
+    ],
+    "auditTrail": [],
+    "errorTrace": null
+  },
+  {
+    "id": "MSG-1764307208030",
+    "partner": "MAERSK",
+    "messageType": "COPARN",
+    "channel": "REST API",
+    "fileName": "COPARN_20250201.txt",
+    "status": "failed",
+    "validationErrors": [
+      {
+        "ruleId": "container-info-required",
+        "ruleName": "Container Information Required",
+        "description": "Container details (number, type, weight) must be present",
+        "severity": "critical",
+        "failedFields": [
+          "containerNumber",
+          "containerType",
+          "grossWeight"
+        ],
+        "timestamp": "2025-11-28T05:20:08.033Z"
+      },
+      {
+        "ruleId": "date-format-iso8601",
+        "ruleName": "Date Format ISO 8601",
+        "description": "All dates must follow ISO 8601 format (YYYY-MM-DD)",
+        "severity": "high",
+        "failedFields": [
+          "creationDate",
+          "vesselArrivalDate"
+        ],
+        "timestamp": "2025-11-28T05:20:08.034Z"
+      },
+      {
+        "ruleId": "scn-exists",
+        "ruleName": "SCN Existence Check",
+        "description": "Service Contract Number must exist in Westport systems",
+        "severity": "medium",
+        "failedFields": [
+          "scn"
+        ],
+        "timestamp": "2025-11-28T05:20:08.034Z"
+      },
+      {
+        "ruleId": "container-type-valid",
+        "ruleName": "Container Type Validation",
+        "description": "Container type must be in approved list",
+        "severity": "high",
+        "failedFields": [
+          "containerType"
+        ],
+        "timestamp": "2025-11-28T05:20:08.034Z"
+      }
+    ],
+    "failedFields": [
+      "containerNumber",
+      "containerType",
+      "grossWeight",
+      "creationDate",
+      "vesselArrivalDate",
+      "scn",
+      "containerType"
+    ],
+    "criticalFieldsMissing": [
+      "containerNumber",
+      "containerType",
+      "grossWeight"
+    ],
+    "transformedData": {
+      "messageType": "COPARN",
+      "processingTimestamp": "2025-11-28T05:20:08.031Z",
+      "status": "pending",
+      "validationErrors": [],
+      "transformedData": {},
+      "containerInfo": {
+        "containerNumber": null,
+        "containerType": null,
+        "grossWeight": "30450",
+        "available": false
+      },
+      "vesselInfo": {
+        "vesselName": "VSL2025",
+        "vesselCode": "172",
+        "available": true
+      },
+      "partiesInfo": {
+        "count": 6,
+        "parties": [
+          "MS",
+          "CF",
+          "CY",
+          "CS",
+          "SH",
+          "CN"
+        ],
+        "available": true
+      },
+      "locationsInfo": {
+        "count": 5,
+        "locations": [
+          {
+            "qualifier": "9",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "11",
+            "code": "SGSIN"
+          },
+          {
+            "qualifier": "7",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "165",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "147",
+            "code": "MYPKG"
+          }
+        ],
+        "available": true
+      }
+    },
+    "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'UNH+000000001+COPARN:D:95B:UN:SMDG20'BGM+11+COPARN240201001+9'DTM+137:202502010830:203'TDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'NAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'NAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'NAD+CY+WSTCY1:160:86++WESTPORTS CY1+PORT KLANG+++MY'NAD+CS+MYSIN:160:86++MAERSK SINGAPORE+SINGAPORE+++SG'RFF+BN:BK20250201001'RFF+VON:VSL2025'LOC+9+MYPKG:139:6'LOC+11+SGSIN:139:6'LOC+7+MYPKG:139:6'DTM+133:202502030600:203'EQD+CN+MSKU1234567+45G1:102:5++2'MEA+AAE+VGM+KGM:30450'HAN+AAE+IMDG+3'FTX+HAN+++DANGEROUS GOODS  CLASS 3, UN1203 GASOLINE'TMP+2+0020:CEL'LOC+165+MYPKG:139:6'LOC+147+MYPKG:139:6'DOC+712+DRF-20250201-001'NAD+SH+MAEU:172:20++MAERSK LINE (SHIPPER)+SINGAPORE+++SG'NAD+CN+SML:172:20++SUN MARINE LOGISTICS+SHAH ALAM+++MY'CTA+IC+:ALAN TAN'COM+alan.tan@sunmarine.com:EM'CNT+16:1'UNT+23+000000001'UNZ+1+00000012345678'",
+    "timestamp": "2025-11-28T05:20:08.035Z",
+    "processingTime": 0,
+    "size": "0.92 KB"
+  },
+  {
+    "id": "MSG-1764307213971",
+    "partner": "MAERSK",
+    "messageType": "COPARN",
+    "channel": "REST API",
+    "fileName": "COPARN_20250201.txt",
+    "status": "failed",
+    "validationErrors": [
+      {
+        "ruleId": "container-info-required",
+        "ruleName": "Container Information Required",
+        "description": "Container details (number, type, weight) must be present",
+        "severity": "critical",
+        "failedFields": [
+          "containerNumber",
+          "containerType",
+          "grossWeight"
+        ],
+        "timestamp": "2025-11-28T05:20:13.972Z"
+      },
+      {
+        "ruleId": "date-format-iso8601",
+        "ruleName": "Date Format ISO 8601",
+        "description": "All dates must follow ISO 8601 format (YYYY-MM-DD)",
+        "severity": "high",
+        "failedFields": [
+          "creationDate",
+          "vesselArrivalDate"
+        ],
+        "timestamp": "2025-11-28T05:20:13.973Z"
+      },
+      {
+        "ruleId": "scn-exists",
+        "ruleName": "SCN Existence Check",
+        "description": "Service Contract Number must exist in Westport systems",
+        "severity": "medium",
+        "failedFields": [
+          "scn"
+        ],
+        "timestamp": "2025-11-28T05:20:13.973Z"
+      },
+      {
+        "ruleId": "container-type-valid",
+        "ruleName": "Container Type Validation",
+        "description": "Container type must be in approved list",
+        "severity": "high",
+        "failedFields": [
+          "containerType"
+        ],
+        "timestamp": "2025-11-28T05:20:13.973Z"
+      }
+    ],
+    "failedFields": [
+      "containerNumber",
+      "containerType",
+      "grossWeight",
+      "creationDate",
+      "vesselArrivalDate",
+      "scn",
+      "containerType"
+    ],
+    "criticalFieldsMissing": [
+      "containerNumber",
+      "containerType",
+      "grossWeight"
+    ],
+    "transformedData": {
+      "messageType": "COPARN",
+      "processingTimestamp": "2025-11-28T05:20:13.972Z",
+      "status": "pending",
+      "validationErrors": [],
+      "transformedData": {},
+      "containerInfo": {
+        "containerNumber": null,
+        "containerType": null,
+        "grossWeight": "30450",
+        "available": false
+      },
+      "vesselInfo": {
+        "vesselName": "VSL2025",
+        "vesselCode": "172",
+        "available": true
+      },
+      "partiesInfo": {
+        "count": 6,
+        "parties": [
+          "MS",
+          "CF",
+          "CY",
+          "CS",
+          "SH",
+          "CN"
+        ],
+        "available": true
+      },
+      "locationsInfo": {
+        "count": 5,
+        "locations": [
+          {
+            "qualifier": "9",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "11",
+            "code": "SGSIN"
+          },
+          {
+            "qualifier": "7",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "165",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "147",
+            "code": "MYPKG"
+          }
+        ],
+        "available": true
+      }
+    },
+    "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'UNH+000000001+COPARN:D:95B:UN:SMDG20'BGM+11+COPARN240201001+9'DTM+137:202502010830:203'TDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'NAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'NAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'NAD+CY+WSTCY1:160:86++WESTPORTS CY1+PORT KLANG+++MY'NAD+CS+MYSIN:160:86++MAERSK SINGAPORE+SINGAPORE+++SG'RFF+BN:BK20250201001'RFF+VON:VSL2025'LOC+9+MYPKG:139:6'LOC+11+SGSIN:139:6'LOC+7+MYPKG:139:6'DTM+133:202502030600:203'EQD+CN+MSKU1234567+45G1:102:5++2'MEA+AAE+VGM+KGM:30450'HAN+AAE+IMDG+3'FTX+HAN+++DANGEROUS GOODS  CLASS 3, UN1203 GASOLINE'TMP+2+0020:CEL'LOC+165+MYPKG:139:6'LOC+147+MYPKG:139:6'DOC+712+DRF-20250201-001'NAD+SH+MAEU:172:20++MAERSK LINE (SHIPPER)+SINGAPORE+++SG'NAD+CN+SML:172:20++SUN MARINE LOGISTICS+SHAH ALAM+++MY'CTA+IC+:ALAN TAN'COM+alan.tan@sunmarine.com:EM'CNT+16:1'UNT+23+000000001'UNZ+1+00000012345678'",
+    "timestamp": "2025-11-28T05:20:13.973Z",
+    "processingTime": 0,
+    "size": "0.92 KB"
+  },
+  {
+    "id": "MSG-1764307221146",
+    "partner": "MAERSK",
+    "messageType": "COPARN",
+    "channel": "REST API",
+    "fileName": "COPARN_20250201.txt",
+    "status": "failed",
+    "validationErrors": [
+      {
+        "ruleId": "container-info-required",
+        "ruleName": "Container Information Required",
+        "description": "Container details (number, type, weight) must be present",
+        "severity": "critical",
+        "failedFields": [
+          "containerNumber",
+          "containerType",
+          "grossWeight"
+        ],
+        "timestamp": "2025-11-28T05:20:21.146Z"
+      },
+      {
+        "ruleId": "date-format-iso8601",
+        "ruleName": "Date Format ISO 8601",
+        "description": "All dates must follow ISO 8601 format (YYYY-MM-DD)",
+        "severity": "high",
+        "failedFields": [
+          "creationDate",
+          "vesselArrivalDate"
+        ],
+        "timestamp": "2025-11-28T05:20:21.146Z"
+      },
+      {
+        "ruleId": "scn-exists",
+        "ruleName": "SCN Existence Check",
+        "description": "Service Contract Number must exist in Westport systems",
+        "severity": "medium",
+        "failedFields": [
+          "scn"
+        ],
+        "timestamp": "2025-11-28T05:20:21.146Z"
+      },
+      {
+        "ruleId": "container-type-valid",
+        "ruleName": "Container Type Validation",
+        "description": "Container type must be in approved list",
+        "severity": "high",
+        "failedFields": [
+          "containerType"
+        ],
+        "timestamp": "2025-11-28T05:20:21.146Z"
+      }
+    ],
+    "failedFields": [
+      "containerNumber",
+      "containerType",
+      "grossWeight",
+      "creationDate",
+      "vesselArrivalDate",
+      "scn",
+      "containerType"
+    ],
+    "criticalFieldsMissing": [
+      "containerNumber",
+      "containerType",
+      "grossWeight"
+    ],
+    "transformedData": {
+      "messageType": "COPARN",
+      "processingTimestamp": "2025-11-28T05:20:21.146Z",
+      "status": "pending",
+      "validationErrors": [],
+      "transformedData": {},
+      "containerInfo": {
+        "containerNumber": null,
+        "containerType": null,
+        "grossWeight": "30450",
+        "available": false
+      },
+      "vesselInfo": {
+        "vesselName": "VSL2025",
+        "vesselCode": "172",
+        "available": true
+      },
+      "partiesInfo": {
+        "count": 6,
+        "parties": [
+          "MS",
+          "CF",
+          "CY",
+          "CS",
+          "SH",
+          "CN"
+        ],
+        "available": true
+      },
+      "locationsInfo": {
+        "count": 5,
+        "locations": [
+          {
+            "qualifier": "9",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "11",
+            "code": "SGSIN"
+          },
+          {
+            "qualifier": "7",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "165",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "147",
+            "code": "MYPKG"
+          }
+        ],
+        "available": true
+      }
+    },
+    "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'UNH+000000001+COPARN:D:95B:UN:SMDG20'BGM+11+COPARN240201001+9'DTM+137:202502010830:203'TDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'NAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'NAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'NAD+CY+WSTCY1:160:86++WESTPORTS CY1+PORT KLANG+++MY'NAD+CS+MYSIN:160:86++MAERSK SINGAPORE+SINGAPORE+++SG'RFF+BN:BK20250201001'RFF+VON:VSL2025'LOC+9+MYPKG:139:6'LOC+11+SGSIN:139:6'LOC+7+MYPKG:139:6'DTM+133:202502030600:203'EQD+CN+MSKU1234567+45G1:102:5++2'MEA+AAE+VGM+KGM:30450'HAN+AAE+IMDG+3'FTX+HAN+++DANGEROUS GOODS  CLASS 3, UN1203 GASOLINE'TMP+2+0020:CEL'LOC+165+MYPKG:139:6'LOC+147+MYPKG:139:6'DOC+712+DRF-20250201-001'NAD+SH+MAEU:172:20++MAERSK LINE (SHIPPER)+SINGAPORE+++SG'NAD+CN+SML:172:20++SUN MARINE LOGISTICS+SHAH ALAM+++MY'CTA+IC+:ALAN TAN'COM+alan.tan@sunmarine.com:EM'CNT+16:1'UNT+23+000000001'UNZ+1+00000012345678'",
+    "timestamp": "2025-11-28T05:20:21.146Z",
+    "processingTime": 0,
+    "size": "0.92 KB"
+  },
+  {
+    "id": "MSG-1764307291058",
+    "partner": "MAERSK",
+    "messageType": "COPARN",
+    "channel": "REST API",
+    "fileName": "COPARN_20250201.txt",
+    "status": "failed",
+    "validationErrors": [
+      {
+        "ruleId": "container-info-required",
+        "ruleName": "Container Information Required",
+        "description": "Container details (number, type, weight) must be present",
+        "severity": "critical",
+        "failedFields": [
+          "containerNumber",
+          "containerType",
+          "grossWeight"
+        ],
+        "timestamp": "2025-11-28T05:21:31.067Z"
+      },
+      {
+        "ruleId": "date-format-iso8601",
+        "ruleName": "Date Format ISO 8601",
+        "description": "All dates must follow ISO 8601 format (YYYY-MM-DD)",
+        "severity": "high",
+        "failedFields": [
+          "creationDate",
+          "vesselArrivalDate"
+        ],
+        "timestamp": "2025-11-28T05:21:31.067Z"
+      },
+      {
+        "ruleId": "scn-exists",
+        "ruleName": "SCN Existence Check",
+        "description": "Service Contract Number must exist in Westport systems",
+        "severity": "medium",
+        "failedFields": [
+          "scn"
+        ],
+        "timestamp": "2025-11-28T05:21:31.067Z"
+      },
+      {
+        "ruleId": "container-type-valid",
+        "ruleName": "Container Type Validation",
+        "description": "Container type must be in approved list",
+        "severity": "high",
+        "failedFields": [
+          "containerType"
+        ],
+        "timestamp": "2025-11-28T05:21:31.067Z"
+      }
+    ],
+    "failedFields": [
+      "containerNumber",
+      "containerType",
+      "grossWeight",
+      "creationDate",
+      "vesselArrivalDate",
+      "scn",
+      "containerType"
+    ],
+    "criticalFieldsMissing": [
+      "containerNumber",
+      "containerType",
+      "grossWeight"
+    ],
+    "transformedData": {
+      "messageType": "COPARN",
+      "processingTimestamp": "2025-11-28T05:21:31.058Z",
+      "status": "pending",
+      "validationErrors": [],
+      "transformedData": {},
+      "containerInfo": {
+        "containerNumber": null,
+        "containerType": null,
+        "grossWeight": "30450",
+        "available": false
+      },
+      "vesselInfo": {
+        "vesselName": "VSL2025",
+        "vesselCode": "172",
+        "available": true
+      },
+      "partiesInfo": {
+        "count": 6,
+        "parties": [
+          "MS",
+          "CF",
+          "CY",
+          "CS",
+          "SH",
+          "CN"
+        ],
+        "available": true
+      },
+      "locationsInfo": {
+        "count": 5,
+        "locations": [
+          {
+            "qualifier": "9",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "11",
+            "code": "SGSIN"
+          },
+          {
+            "qualifier": "7",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "165",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "147",
+            "code": "MYPKG"
+          }
+        ],
+        "available": true
+      }
+    },
+    "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'UNH+000000001+COPARN:D:95B:UN:SMDG20'BGM+11+COPARN240201001+9'DTM+137:202502010830:203'TDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'NAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'NAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'NAD+CY+WSTCY1:160:86++WESTPORTS CY1+PORT KLANG+++MY'NAD+CS+MYSIN:160:86++MAERSK SINGAPORE+SINGAPORE+++SG'RFF+BN:BK20250201001'RFF+VON:VSL2025'LOC+9+MYPKG:139:6'LOC+11+SGSIN:139:6'LOC+7+MYPKG:139:6'DTM+133:202502030600:203'EQD+CN+MSKU1234567+45G1:102:5++2'MEA+AAE+VGM+KGM:30450'HAN+AAE+IMDG+3'FTX+HAN+++DANGEROUS GOODS  CLASS 3, UN1203 GASOLINE'TMP+2+0020:CEL'LOC+165+MYPKG:139:6'LOC+147+MYPKG:139:6'DOC+712+DRF-20250201-001'NAD+SH+MAEU:172:20++MAERSK LINE (SHIPPER)+SINGAPORE+++SG'NAD+CN+SML:172:20++SUN MARINE LOGISTICS+SHAH ALAM+++MY'CTA+IC+:ALAN TAN'COM+alan.tan@sunmarine.com:EM'CNT+16:1'UNT+23+000000001'UNZ+1+00000012345678'",
+    "timestamp": "2025-11-28T05:21:31.067Z",
+    "processingTime": 0,
+    "size": "0.92 KB"
+  },
+  {
+    "id": "MSG-1764307309872",
+    "partner": "MAERSK",
+    "messageType": "COPARN",
+    "channel": "REST API",
+    "fileName": "COPARN_20250201.txt",
+    "status": "failed",
+    "validationErrors": [
+      {
+        "ruleId": "container-info-required",
+        "ruleName": "Container Information Required",
+        "description": "Container details (number, type, weight) must be present",
+        "severity": "critical",
+        "failedFields": [
+          "containerNumber",
+          "containerType",
+          "grossWeight"
+        ],
+        "timestamp": "2025-11-28T05:21:49.872Z"
+      },
+      {
+        "ruleId": "date-format-iso8601",
+        "ruleName": "Date Format ISO 8601",
+        "description": "All dates must follow ISO 8601 format (YYYY-MM-DD)",
+        "severity": "high",
+        "failedFields": [
+          "creationDate",
+          "vesselArrivalDate"
+        ],
+        "timestamp": "2025-11-28T05:21:49.872Z"
+      },
+      {
+        "ruleId": "scn-exists",
+        "ruleName": "SCN Existence Check",
+        "description": "Service Contract Number must exist in Westport systems",
+        "severity": "medium",
+        "failedFields": [
+          "scn"
+        ],
+        "timestamp": "2025-11-28T05:21:49.872Z"
+      },
+      {
+        "ruleId": "container-type-valid",
+        "ruleName": "Container Type Validation",
+        "description": "Container type must be in approved list",
+        "severity": "high",
+        "failedFields": [
+          "containerType"
+        ],
+        "timestamp": "2025-11-28T05:21:49.872Z"
+      }
+    ],
+    "failedFields": [
+      "containerNumber",
+      "containerType",
+      "grossWeight",
+      "creationDate",
+      "vesselArrivalDate",
+      "scn",
+      "containerType"
+    ],
+    "criticalFieldsMissing": [
+      "containerNumber",
+      "containerType",
+      "grossWeight"
+    ],
+    "transformedData": {
+      "messageType": "COPARN",
+      "processingTimestamp": "2025-11-28T05:21:49.872Z",
+      "status": "pending",
+      "validationErrors": [],
+      "transformedData": {},
+      "containerInfo": {
+        "containerNumber": null,
+        "containerType": null,
+        "grossWeight": "30450",
+        "available": false
+      },
+      "vesselInfo": {
+        "vesselName": "VSL2025",
+        "vesselCode": "172",
+        "available": true
+      },
+      "partiesInfo": {
+        "count": 6,
+        "parties": [
+          "MS",
+          "CF",
+          "CY",
+          "CS",
+          "SH",
+          "CN"
+        ],
+        "available": true
+      },
+      "locationsInfo": {
+        "count": 5,
+        "locations": [
+          {
+            "qualifier": "9",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "11",
+            "code": "SGSIN"
+          },
+          {
+            "qualifier": "7",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "165",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "147",
+            "code": "MYPKG"
+          }
+        ],
+        "available": true
+      }
+    },
+    "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'UNH+000000001+COPARN:D:95B:UN:SMDG20'BGM+11+COPARN240201001+9'DTM+137:202502010830:203'TDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'NAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'NAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'NAD+CY+WSTCY1:160:86++WESTPORTS CY1+PORT KLANG+++MY'NAD+CS+MYSIN:160:86++MAERSK SINGAPORE+SINGAPORE+++SG'RFF+BN:BK20250201001'RFF+VON:VSL2025'LOC+9+MYPKG:139:6'LOC+11+SGSIN:139:6'LOC+7+MYPKG:139:6'DTM+133:202502030600:203'EQD+CN+MSKU1234567+45G1:102:5++2'MEA+AAE+VGM+KGM:30450'HAN+AAE+IMDG+3'FTX+HAN+++DANGEROUS GOODS  CLASS 3, UN1203 GASOLINE'TMP+2+0020:CEL'LOC+165+MYPKG:139:6'LOC+147+MYPKG:139:6'DOC+712+DRF-20250201-001'NAD+SH+MAEU:172:20++MAERSK LINE (SHIPPER)+SINGAPORE+++SG'NAD+CN+SML:172:20++SUN MARINE LOGISTICS+SHAH ALAM+++MY'CTA+IC+:ALAN TAN'COM+alan.tan@sunmarine.com:EM'CNT+16:1'UNT+23+000000001'UNZ+1+00000012345678'",
+    "timestamp": "2025-11-28T05:21:49.872Z",
+    "processingTime": 0,
+    "size": "0.92 KB"
+  },
+  {
+    "id": null,
+    "messageType": null,
+    "fileName": null,
+    "status": "rejected",
+    "validationErrors": [],
+    "failedFields": [],
+    "criticalFieldsMissing": [],
+    "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS",
+    "timestamp": "2025-11-28T05:21:54.447Z",
+    "size": "0.02 KB"
+  }
+]

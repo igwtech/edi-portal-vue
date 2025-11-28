@@ -1,0 +1,235 @@
+{
+  "interchange": {
+    "syntax_identifier": "UNOA:2",
+    "sender_id": "MAEU",
+    "receiver_id": "WSTPRTS",
+    "creation_date": "2025-02-01T08:30:00Z",
+    "interchange_id": "00000012345678",
+    "repetition_separator": "",
+    "component_separator": ":"
+  },
+  "message": {
+    "message_reference_number": "000000001",
+    "message_type": "COPARN",
+    "version": "D95B:UN:SMDG20",
+    "document_type": "11",
+    "document_identifier": "COPARN240201001",
+    "document_status": "9",
+    "document_date": "2025-02-01",
+    "preparation_datetime": "2025-02-01T08:30:00Z",
+    "version_release_identifier": "D",
+    "release_number": "95",
+    "subdivision_code": "B",
+    "controlling_agency": "UN",
+    "association_assigned_code": "SMDG20",
+    "sender": {
+      "code": "MAEU",
+      "identifier": "MAEU",
+      "qualifier": "172",
+      "name": "MAERSK LINE MALAYSIA SDN BHD",
+      "address": "KUALA LUMPUR",
+      "city": "KUALA LUMPUR",
+      "postal_code": "42000",
+      "country": "MY",
+      "contact_name": "MERCHANT OPERATIONS",
+      "contact_phone": "+603-3144-8888"
+    },
+    "receiver": {
+      "code": "WSTPRTS",
+      "identifier": "WSTPRTS",
+      "qualifier": "160",
+      "name": "WESTPORTS MALAYSIA SDN BHD",
+      "address": "PORT KLANG",
+      "city": "PORT KLANG",
+      "postal_code": "42009",
+      "country": "MY",
+      "contact_name": "PORT OPERATIONS",
+      "contact_phone": "+603-3143-3000"
+    },
+    "container_yard": {
+      "code": "WSTCY1",
+      "qualifier": "160",
+      "identifier": "WSTCY1",
+      "name": "WESTPORTS CY1",
+      "location": "PORT KLANG",
+      "country": "MY",
+      "location_qualifier": "147",
+      "un_locode": "MYPKG"
+    },
+    "vessel_details": {
+      "transport_stage_qualifier": "20",
+      "transport_means_code": "VSL2025",
+      "carrier_code": "MAEU",
+      "carrier_qualifier": "172",
+      "transport_identifier": "VSL2025",
+      "vessel_name": "MSC GULSUN",
+      "call_sign": "WNEU",
+      "voyage_number": "025W"
+    },
+    "port_details": {
+      "load_port": {
+        "qualifier": "9",
+        "identifier": "MYPKG",
+        "un_locode": "MYPKG",
+        "name": "PORT KLANG",
+        "country": "MY"
+      },
+      "discharge_port": {
+        "qualifier": "11",
+        "identifier": "SGSIN",
+        "un_locode": "SGSIN",
+        "name": "SINGAPORE",
+        "country": "SG"
+      },
+      "departure_date": "2025-02-03T06:00:00Z",
+      "estimated_arrival_date": "2025-02-04T18:00:00Z"
+    },
+    "references": {
+      "booking_number": "BK20250201001",
+      "booking_number_qualifier": "BN",
+      "voyage_number": "025W",
+      "voyage_qualifier": "VON",
+      "delivery_reference": "DRF-20250201-001",
+      "bill_of_lading": "MAEU00123456789",
+      "house_bill": "WSTPRT00000001"
+    },
+    "containers": [
+      {
+        "sequence": 1,
+        "equipment_type_code": "CN",
+        "container_number": "MSKU1234567",
+        "equipment_qualifier": "102",
+        "container_type": "45G1",
+        "size": "40FT HC",
+        "container_size_code": "45",
+        "container_height_code": "G1",
+        "freight_kind": "FCL",
+        "tare_weight_kg": 4250,
+        "gross_weight_kg": 30450,
+        "verified_gross_mass_indicator": true,
+        "imo_class": "3",
+        "un_number": "1203",
+        "commodity_description": "Gasoline / Dangerous Goods - Class 3 UN1203",
+        "commodity_code_hs": "270710",
+        "commodity_code_hs_qualifier": "CN23",
+        "temperature_control": {
+          "min_celsius": 0,
+          "max_celsius": 30,
+          "current_celsius": 20,
+          "temperature_qualifier": "2"
+        },
+        "packaging_type": "C",
+        "number_of_packages": 100,
+        "package_description": "DRUMS",
+        "origin_location": "MYPKG",
+        "destination_location": "SGSIN",
+        "empty_status": false,
+        "seal_numbers": [
+          {
+            "seal_issuer": "SH",
+            "seal_number": "SHP00123456"
+          }
+        ]
+      }
+    ],
+    "parties": [
+      {
+        "qualifier": "MS",
+        "code": "MAEU",
+        "identifier": "MAEU:172:20",
+        "name": "MAERSK LINE MALAYSIA SDN BHD",
+        "role": "Merchant",
+        "address": "KUALA LUMPUR",
+        "city": "KUALA LUMPUR",
+        "postal_code": "42000",
+        "country": "MY"
+      },
+      {
+        "qualifier": "CF",
+        "code": "WSTPRTS",
+        "identifier": "WSTPRTS:160:86",
+        "name": "WESTPORTS MALAYSIA SDN BHD",
+        "role": "Freight Forwarder",
+        "address": "PORT KLANG",
+        "city": "PORT KLANG",
+        "postal_code": "42009",
+        "country": "MY"
+      },
+      {
+        "qualifier": "CY",
+        "code": "WSTCY1",
+        "identifier": "WSTCY1:160:86",
+        "name": "WESTPORTS CY1",
+        "role": "Container Yard",
+        "address": "PORT KLANG",
+        "city": "PORT KLANG",
+        "postal_code": "42009",
+        "country": "MY"
+      },
+      {
+        "qualifier": "CS",
+        "code": "MYSIN",
+        "identifier": "MYSIN:172:20",
+        "name": "MAERSK SINGAPORE",
+        "role": "Consignee Shipping Agent",
+        "address": "SINGAPORE",
+        "city": "SINGAPORE",
+        "postal_code": "018941",
+        "country": "SG"
+      },
+      {
+        "qualifier": "SH",
+        "code": "MAEU",
+        "identifier": "MAEU:172:20",
+        "name": "MAERSK LINE (SHIPPER)",
+        "role": "Shipper",
+        "address": "SINGAPORE",
+        "city": "SINGAPORE",
+        "country": "SG"
+      },
+      {
+        "qualifier": "CN",
+        "code": "SML",
+        "identifier": "SML:172:20",
+        "name": "SUN MARINE LOGISTICS",
+        "role": "Consignee",
+        "address": "SHAH ALAM",
+        "city": "SHAH ALAM",
+        "postal_code": "40100",
+        "country": "MY",
+        "contact_name": "ALAN TAN",
+        "contact_phone": "+603-5519-6666",
+        "contact_email": "alan.tan@sunmarine.com"
+      }
+    ],
+    "message_counts": {
+      "container_count": 1,
+      "package_count": 100,
+      "control_value": "1",
+      "control_qualifier": "16"
+    },
+    "segments_info": {
+      "unb_count": 1,
+      "unh_count": 1,
+      "bgm_count": 1,
+      "dtm_count": 1,
+      "tdt_count": 1,
+      "nad_count": 6,
+      "loc_count": 2,
+      "cnt_count": 1,
+      "unt_count": 1,
+      "unz_count": 1,
+      "total_segments": 10,
+      "total_segment_count_in_message": 23
+    },
+    "document_integrity": {
+      "validation_status": "Validated",
+      "validation_datetime": "2025-02-01T08:31:00Z",
+      "received_timestamp": "2025-02-01T08:31:00Z",
+      "source_protocol": "SFTP",
+      "source_system": "Maersk Merchant Services",
+      "processing_status": "Accepted",
+      "error_indicators": null
+    }
+  }
+}

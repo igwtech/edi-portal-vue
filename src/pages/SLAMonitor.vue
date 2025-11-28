@@ -10,76 +10,92 @@
     <div class="columns is-multiline">
       <div class="column is-12">
         <h1 class="title">
-          <font-awesome-icon icon="tachometer-alt" class="mr-3" />
           SLA Monitoring & Proactive Operations Dashboard
         </h1>
-        <p class="subtitle">Real-time tracking, proactive alerts, and automated compliance enforcement</p>
+        <!-- Real-Time Updates Notification -->
+        <div v-if="realtimeUpdates.length > 0" class="notification is-info is-light mb-4">
+          <button class="delete" @click="realtimeUpdates = []"></button>
+          <strong>
+            <font-awesome-icon icon="circle-notch" class="fa-spin mr-2" />
+            {{ realtimeUpdates.length }} real-time update{{ realtimeUpdates.length !== 1 ? 's' : '' }} received
+          </strong>
+          <div class="mt-2 is-size-7">
+            <div v-for="(update, idx) in realtimeUpdates.slice(-3)" :key="idx" class="mb-1">
+              <span class="tag is-small mr-2" :class="{
+                'is-danger': update.severity === 'Critical',
+                'is-warning': update.severity === 'Warning',
+                'is-info': update.severity === 'Info'
+              }">{{ update.severity }}</span>
+              <strong>{{ update.component }}</strong> - {{ update.type }} at {{ update.timestamp }}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- Real-Time SLA Overview -->
     <section class="sla-overview mb-6">
       <div class="stats-grid">
-        <div class="stat-card has-background-primary">
+        <div class="stat-card" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);">
           <div class="stat-header has-text-white">
             <font-awesome-icon icon="chart-line" />
-            <span>SLA Compliance</span>
+            <span style="font-weight: bold;">SLA Compliance</span>
           </div>
-          <div class="stat-value has-text-white" :class="complianceRate >= 95 ? 'success' : complianceRate >= 90 ? 'warning' : 'danger'">
+          <div class="stat-value has-text-white" :class="complianceRate >= 95 ? 'success' : complianceRate >= 90 ? 'warning' : 'danger'" style="font-weight: bold;">
             {{ complianceRate }}%
           </div>
-          <div class="stat-change has-text-primary-light">
+          <div style="color: #e8f4f8; font-weight: bold;">
             <font-awesome-icon icon="arrow-up" />
             +2.3% from last week
           </div>
         </div>
 
-        <div class="stat-card has-background-info">
+        <div class="stat-card" style="background: linear-gradient(135deg, #0a3a52 0%, #082b3f 100%);">
           <div class="stat-header has-text-white">
             <font-awesome-icon icon="clock" />
-            <span>Avg Processing Time</span>
+            <span style="font-weight: bold;">Avg Processing Time</span>
           </div>
-          <div class="stat-value has-text-white">{{ averageProcessingTime }}ms</div>
-          <div class="stat-target has-text-info-light">Target: {{ slaTargets.processingTime }}ms</div>
+          <div class="stat-value has-text-white" style="font-weight: bold;">{{ averageProcessingTime }}ms</div>
+          <div style="color: #e8f4f8; font-weight: bold;">Target: {{ slaTargets.processingTime }}ms</div>
         </div>
 
-        <div class="stat-card" :class="activeAlerts.length > 5 ? 'has-background-danger' : activeAlerts.length > 2 ? 'has-background-warning' : 'has-background-success'">
-          <div class="stat-header has-text-white">
+        <div class="stat-card" :class="activeAlerts.length > 5 ? 'has-background-danger' : activeAlerts.length > 2 ? 'has-background-warning' : 'has-background-success'" style="background: linear-gradient(135deg, #ffdd57 0%, #ffd93d 100%); color: #0a1821;">
+          <div class="stat-header" style="color: #0a1821; font-weight: bold;">
             <font-awesome-icon icon="exclamation-triangle" />
             <span>Active Alerts</span>
           </div>
-          <div class="stat-value has-text-white">{{ activeAlerts.length }}</div>
-          <div class="stat-breakdown">
-            <span class="critical has-text-danger-light">{{ criticalAlerts }} Critical</span>
-            <span class="warning has-text-warning-light">{{ warningAlerts }} Warning</span>
+          <div class="stat-value" style="color: #0a1821; font-weight: bold;">{{ activeAlerts.length }}</div>
+          <div class="stat-breakdown" style="color: #0a1821; font-weight: bold;">
+            <span class="critical">{{ criticalAlerts }} Critical</span>
+            <span class="warning">{{ warningAlerts }} Warning</span>
           </div>
         </div>
 
-        <div class="stat-card has-background-success">
+        <div class="stat-card" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);">
           <div class="stat-header has-text-white">
             <font-awesome-icon icon="sync" />
-            <span>Auto-Reprocessed</span>
+            <span style="font-weight: bold;">Auto-Reprocessed</span>
           </div>
-          <div class="stat-value has-text-white">{{ autoReprocessedToday }}</div>
-          <div class="stat-label has-text-success-light">messages today</div>
+          <div class="stat-value has-text-white" style="font-weight: bold;">{{ autoReprocessedToday }}</div>
+          <div style="color: #e8f4f8; font-weight: bold;">messages today</div>
         </div>
 
-        <div class="stat-card has-background-link">
+        <div class="stat-card" style="background: linear-gradient(135deg, #0a3a52 0%, #082b3f 100%);">
           <div class="stat-header has-text-white">
             <font-awesome-icon icon="check-circle" />
-            <span>On-Time Delivery</span>
+            <span style="font-weight: bold;">On-Time Delivery</span>
           </div>
-          <div class="stat-value has-text-white">{{ onTimeDeliveryRate }}%</div>
-          <div class="stat-target has-text-link-light">Target: 98%</div>
+          <div class="stat-value has-text-white" style="font-weight: bold;">{{ onTimeDeliveryRate }}%</div>
+          <div style="color: #e8f4f8; font-weight: bold;">Target: 98%</div>
         </div>
 
-        <div class="stat-card" :class="pendingBreaches > 0 ? 'has-background-danger' : 'has-background-success'">
-          <div class="stat-header has-text-white">
+        <div class="stat-card" :class="pendingBreaches > 0 ? 'has-background-danger' : 'has-background-success'" :style="pendingBreaches > 0 ? {background: 'linear-gradient(135deg, #ffdd57 0%, #ffd93d 100%)', color: '#0a1821'} : {background: 'linear-gradient(135deg, #082b3f 0%, #0a3a52 100%)', color: 'white'}">
+          <div class="stat-header" :style="pendingBreaches > 0 ? {color: '#0a1821', fontWeight: 'bold'} : {color: 'white', fontWeight: 'bold'}">
             <font-awesome-icon icon="hourglass-half" />
             <span>Pending SLA Breach</span>
           </div>
-          <div class="stat-value has-text-white">{{ pendingBreaches }}</div>
-          <div class="stat-label" :class="pendingBreaches > 0 ? 'has-text-danger-light' : 'has-text-success-light'">transactions at risk</div>
+          <div class="stat-value" :style="pendingBreaches > 0 ? {color: '#0a1821', fontWeight: 'bold'} : {color: 'white', fontWeight: 'bold'}">{{ pendingBreaches }}</div>
+          <div :style="pendingBreaches > 0 ? {color: '#0a1821', fontWeight: 'bold'} : {color: '#e8f4f8', fontWeight: 'bold'}">transactions at risk</div>
         </div>
       </div>
     </section>
@@ -168,12 +184,25 @@
 
     <!-- Main Content Tabs -->
     <div class="tabs-container">
-      <div class="tabs is-boxed">
-        <ul>
+      <div class="tabs-wrapper">
+        <div class="tabs is-boxed">
+          <ul>
           <li :class="{ 'is-active': activeTab === 'monitoring' }">
             <a @click="activeTab = 'monitoring'">
               <font-awesome-icon icon="chart-line" />
               <span>Real-Time Monitoring</span>
+            </a>
+          </li>
+          <li :class="{ 'is-active': activeTab === 'messages' }">
+            <a @click="activeTab = 'messages'">
+              <font-awesome-icon icon="envelope" />
+              <span>Message SLA</span>
+            </a>
+          </li>
+          <li :class="{ 'is-active': activeTab === 'pollers' }">
+            <a @click="activeTab = 'pollers'">
+              <font-awesome-icon icon="heartbeat" />
+              <span>Pollers & Connectors</span>
             </a>
           </li>
           <li :class="{ 'is-active': activeTab === 'alerts' }">
@@ -182,19 +211,44 @@
               <span>Proactive Alerts</span>
             </a>
           </li>
-          <li :class="{ 'is-active': activeTab === 'operations' }">
-            <a @click="activeTab = 'operations'">
-              <font-awesome-icon icon="cogs" />
-              <span>Operations Dashboard</span>
+          <li :class="{ 'is-active': activeTab === 'timeline' }">
+            <a @click="activeTab = 'timeline'">
+              <font-awesome-icon icon="history" />
+              <span>Breach Timeline</span>
+            </a>
+          </li>
+          <li :class="{ 'is-active': activeTab === 'analytics' }">
+            <a @click="activeTab = 'analytics'">
+              <font-awesome-icon icon="chart-bar" />
+              <span>Analytics & Reports</span>
+            </a>
+          </li>
+          <li :class="{ 'is-active': activeTab === 'escalation' }">
+            <a @click="activeTab = 'escalation'">
+              <font-awesome-icon icon="arrow-circle-up" />
+              <span>Escalation Actions</span>
             </a>
           </li>
           <li :class="{ 'is-active': activeTab === 'configuration' }">
             <a @click="activeTab = 'configuration'">
               <font-awesome-icon icon="sliders-h" />
-              <span>SLA Configuration</span>
+              <span>Configuration</span>
             </a>
           </li>
         </ul>
+        </div>
+      </div>
+
+      <!-- Tab Action Buttons -->
+      <div class="tab-actions">
+        <button class="button is-small is-light" @click="showFilterModal = true" title="Open advanced filters">
+          <font-awesome-icon icon="filter" class="mr-2" />
+          <span>Advanced Filters</span>
+        </button>
+        <button class="button is-small is-light" @click="refreshData" title="Refresh dashboard data">
+          <font-awesome-icon icon="sync-alt" class="mr-2" :class="{ 'fa-spin': isRefreshing }" />
+          <span>Refresh</span>
+        </button>
       </div>
 
       <!-- Real-Time Monitoring Tab -->
@@ -202,8 +256,8 @@
         <div class="real-time-monitoring">
           <!-- Transaction Flow Visualization -->
           <div class="card mb-5 has-background-gradient">
-            <header class="card-header has-background-primary">
-              <p class="card-header-title has-text-white">
+            <header class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
+              <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
                 <font-awesome-icon icon="stream" class="mr-2" />
                 Real-Time Transaction Flow
               </p>
@@ -224,11 +278,11 @@
                   <div class="stage-metrics">
                     <div class="metric">
                       <span class="value has-text-weight-bold">{{ stage.count }}</span>
-                      <span class="label has-text-grey">Messages</span>
+                      <span class="label has-text-grey is-size-7">Messages</span>
                     </div>
                     <div class="metric">
                       <span class="value has-text-weight-bold">{{ stage.avgTime }}ms</span>
-                      <span class="label has-text-grey">Avg Time</span>
+                      <span class="label has-text-grey is-size-7">Avg Time</span>
                     </div>
                   </div>
                   <div class="stage-indicator" :class="'is-' + stage.status"></div>
@@ -275,7 +329,7 @@
                       <td>
                         <strong>{{ transaction.id }}</strong>
                         <br>
-                        <small class="has-text-grey">{{ formatDate(transaction.startTime) }}</small>
+                        <small class="has-text-grey is-size-7">{{ formatDate(transaction.startTime) }}</small>
                       </td>
                       <td>{{ transaction.partner }}</td>
                       <td>
@@ -339,8 +393,8 @@
               
               <!-- Pagination -->
               <nav class="pagination is-small" role="navigation">
-                <button @click="previousPage" :disabled="currentPage === 1" class="pagination-previous">Previous</button>
-                <button @click="nextPage" :disabled="currentPage === totalPages" class="pagination-next">Next</button>
+                <button @click="previousPage" :disabled="currentPage === 1" class="pagination-previous is-size-7">Previous</button>
+                <button @click="nextPage" :disabled="currentPage === totalPages" class="pagination-next is-size-7">Next</button>
                 <ul class="pagination-list">
                   <li v-for="page in visiblePages" :key="page">
                     <button @click="goToPage(page)" 
@@ -376,14 +430,14 @@
                     <div class="control">
                       <input v-model.number="alertConfig.warningThreshold" class="input" type="number" min="70" max="95">
                     </div>
-                    <p class="help">Alert when transaction reaches this % of SLA time</p>
+                    <p class="help is-size-7">Alert when transaction reaches this % of SLA time</p>
                   </div>
                   <div class="field">
                     <label class="label">Critical Threshold (%)</label>
                     <div class="control">
                       <input v-model.number="alertConfig.criticalThreshold" class="input" type="number" min="85" max="100">
                     </div>
-                    <p class="help">Critical alert when transaction reaches this % of SLA time</p>
+                    <p class="help is-size-7">Critical alert when transaction reaches this % of SLA time</p>
                   </div>
                 </div>
                 <div class="column is-6">
@@ -435,13 +489,13 @@
 
           <!-- Active Alerts -->
           <div class="card">
-            <header class="card-header has-background-danger">
-              <p class="card-header-title has-text-white">
+            <header class="card-header" style="background-color: #f14668; border-bottom: 2px solid #f14668;">
+              <p class="card-header-title" style="color: white; font-weight: bold;">
                 <font-awesome-icon icon="bell" class="mr-2" />
                 Active Proactive Alerts
               </p>
               <div class="card-header-icon">
-                <button @click="acknowledgeAllAlerts" class="button is-small is-light">
+                <button @click="acknowledgeAllAlerts" class="button is-small is-light is-size-7">
                   <font-awesome-icon icon="check" class="mr-1" />
                   Acknowledge All
                 </button>
@@ -465,7 +519,7 @@
                           </div>
                           <div class="media-content">
                             <h6 class="title is-6">{{ alert.title }}</h6>
-                            <p class="subtitle is-7">{{ alert.description }}</p>
+                            <p class="subtitle is-7 is-size-7">{{ alert.description }}</p>
                             <div class="tags">
                               <span class="tag is-light">{{ alert.transactionId }}</span>
                               <span class="tag is-light">{{ alert.partner }}</span>
@@ -480,15 +534,15 @@
                       </div>
                       <div class="column is-narrow">
                         <div class="buttons">
-                          <button @click="acknowledgeAlert(alert.id)" class="button is-small is-success">
+                          <button @click="acknowledgeAlert(alert.id)" class="button is-small is-success is-size-7">
                             <font-awesome-icon icon="check" class="mr-1" />
                             Acknowledge
                           </button>
-                          <button @click="escalateAlert(alert.id)" class="button is-small is-warning">
+                          <button @click="escalateAlert(alert.id)" class="button is-small is-warning is-size-7">
                             <font-awesome-icon icon="level-up-alt" class="mr-1" />
                             Escalate
                           </button>
-                          <button @click="viewAlertDetails(alert.id)" class="button is-small is-info">
+                          <button @click="viewAlertDetails(alert.id)" class="button is-small is-info is-size-7">
                             <font-awesome-icon icon="eye" class="mr-1" />
                             Details
                           </button>
@@ -504,7 +558,7 @@
                           <div class="delivery-channel" :class="channel.status">
                             <font-awesome-icon :icon="getChannelIcon(channel.name)" />
                             <span>{{ channel.name }}</span>
-                            <span class="status">{{ channel.status }}</span>
+                            <span class="status is-size-7">{{ channel.status }}</span>
                           </div>
                         </div>
                       </div>
@@ -538,7 +592,7 @@
                         Enable Auto-Reprocessing for Failed Transactions
                       </label>
                     </div>
-                    <p class="help">Automatically retry failed transactions based on configured rules</p>
+                    <p class="help is-size-7">Automatically retry failed transactions based on configured rules</p>
                   </div>
                   
                   <div v-if="autoReprocessingEnabled" class="auto-reprocess-config">
@@ -567,15 +621,15 @@
                     <h6 class="title is-6">Today's Auto-Reprocessing</h6>
                     <div class="stat-item">
                       <span class="value success">{{ reprocessStats.successful }}</span>
-                      <span class="label">Successful</span>
+                      <span class="label is-size-7">Successful</span>
                     </div>
                     <div class="stat-item">
                       <span class="value warning">{{ reprocessStats.pending }}</span>
-                      <span class="label">Pending</span>
+                      <span class="label is-size-7">Pending</span>
                     </div>
                     <div class="stat-item">
                       <span class="value danger">{{ reprocessStats.failed }}</span>
-                      <span class="label">Failed</span>
+                      <span class="label is-size-7">Failed</span>
                     </div>
                   </div>
                 </div>
@@ -591,7 +645,7 @@
                 Failed & Delayed Transactions
               </p>
               <div class="card-header-icon">
-                <button @click="reprocessAllFailed" class="button is-warning is-small">
+                <button @click="reprocessAllFailed" class="button is-warning is-small is-size-7">
                   <font-awesome-icon icon="sync" class="mr-1" />
                   Reprocess All Failed
                 </button>
@@ -616,14 +670,14 @@
                       <td>
                         <strong>{{ transaction.id }}</strong>
                         <br>
-                        <small class="has-text-grey">{{ formatDate(transaction.failedAt) }}</small>
+                        <small class="has-text-grey is-size-7">{{ formatDate(transaction.failedAt) }}</small>
                       </td>
                       <td>{{ transaction.partner }}</td>
                       <td>
                         <span class="tag is-light">{{ transaction.messageType }}</span>
                       </td>
                       <td>
-                        <span class="has-text-danger">{{ transaction.failureReason }}</span>
+                        <span class="has-text-danger is-size-7">{{ transaction.failureReason }}</span>
                       </td>
                       <td>
                         <span class="tag" :class="getRetryAttemptsClass(transaction.retryAttempts, transaction.maxRetries)">
@@ -631,22 +685,22 @@
                         </span>
                       </td>
                       <td>
-                        <span v-if="transaction.nextRetryAt" class="has-text-info">
+                        <span v-if="transaction.nextRetryAt" class="has-text-info is-size-7">
                           {{ formatDate(transaction.nextRetryAt) }}
                         </span>
-                        <span v-else class="has-text-grey">No retry scheduled</span>
+                        <span v-else class="has-text-grey is-size-7">No retry scheduled</span>
                       </td>
                       <td>
                         <div class="buttons are-small">
                           <button @click="reprocessTransaction(transaction.id)" 
-                                  class="button is-warning is-small" 
+                                  class="button is-warning is-small is-size-7" 
                                   :disabled="transaction.retryAttempts >= transaction.maxRetries">
                             <font-awesome-icon icon="sync" />
                           </button>
-                          <button @click="escalateTransaction(transaction.id)" class="button is-danger is-small">
+                          <button @click="escalateTransaction(transaction.id)" class="button is-danger is-small is-size-7">
                             <font-awesome-icon icon="level-up-alt" />
                           </button>
-                          <button @click="viewTransactionDetails(transaction.id)" class="button is-info is-small">
+                          <button @click="viewTransactionDetails(transaction.id)" class="button is-info is-small is-size-7">
                             <font-awesome-icon icon="eye" />
                           </button>
                         </div>
@@ -810,8 +864,715 @@
           </div>
         </div>
       </div>
+
+      <!-- Message SLA Tab -->
+      <div v-show="activeTab === 'messages'" class="tab-content">
+        <div class="message-sla-view">
+          <!-- Message SLA Table -->
+          <div class="card">
+            <header class="card-header has-background-info">
+              <p class="card-header-title has-text-white">
+                <font-awesome-icon icon="envelope" class="mr-2" />
+                Message Type SLA Performance
+              </p>
+            </header>
+            <div class="card-content">
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable">
+                  <thead>
+                    <tr class="is-selected">
+                      <th>Message Type</th>
+                      <th>Last Processed</th>
+                      <th>Office Hours SLA</th>
+                      <th>OOH SLA</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="msg in messageSLAData" :key="msg.id" @click="selectedMessage = msg" :class="{ 'is-selected': selectedMessage?.id === msg.id }">
+                      <td><strong>{{ msg.type }}</strong></td>
+                      <td>{{ msg.lastProcessed }}</td>
+                      <td><span class="tag is-light">{{ msg.officeHoursSLA }}</span></td>
+                      <td><span class="tag is-light">{{ msg.oohSLA }}</span></td>
+                      <td>
+                        <span class="badge" :class="getBadgeClass(msg.status)">
+                          <font-awesome-icon :icon="getStatusIcon(msg.status)" class="mr-1" />
+                          {{ msg.status }}
+                        </span>
+                      </td>
+                      <td>
+                        <button @click.stop="openMessageDrawer(msg)" class="button is-small is-info">
+                          <font-awesome-icon icon="log" class="mr-1" />
+                          View Logs
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pollers & Connectors Tab -->
+      <div v-show="activeTab === 'pollers'" class="tab-content">
+        <div class="pollers-view">
+          <div class="message is-info mb-4">
+            <div class="message-header">
+              <p>Poller & Connector Health Status</p>
+            </div>
+            <div class="message-body is-size-7">
+              Each poller monitors incoming messages. All must stay healthy to maintain SLA compliance. Click any poller to simulate failure for testing.
+            </div>
+          </div>
+
+          <div class="columns is-multiline">
+            <div class="column is-12">
+              <div class="columns is-multiline">
+                <div v-for="poller in pollersData" :key="poller.id" class="column is-6">
+                  <div class="card" :class="{ 'has-background-danger-light': poller.status === 'Critical', 'has-background-warning-light': poller.status === 'Warning' }">
+                    <header class="card-header">
+                      <p class="card-header-title">
+                        <font-awesome-icon :icon="poller.icon" class="mr-2" />
+                        {{ poller.name }}
+                      </p>
+                      <div class="card-header-icon">
+                        <span class="badge" :class="getBadgeClass(poller.status)">
+                          <font-awesome-icon :icon="getStatusIcon(poller.status)" class="mr-1" />
+                          {{ poller.status }}
+                        </span>
+                      </div>
+                    </header>
+                    <div class="card-content">
+                      <div class="content is-size-7">
+                        <p><strong>Protocol:</strong> {{ poller.protocol }}</p>
+                        <p><strong>Path/Host:</strong> <code>{{ poller.path }}</code></p>
+                        <p><strong>Last Ping:</strong> {{ poller.lastPing }}</p>
+                        <p><strong>SLA Threshold:</strong> <span class="tag">{{ poller.slaThreshold }}</span></p>
+                        <p><strong>Next Check:</strong> {{ poller.nextCheck }}</p>
+                        <p class="has-text-grey is-size-8 mt-2">{{ poller.notes }}</p>
+                      </div>
+                      <div class="level mt-3 mb-0">
+                        <div class="level-left">
+                          <div class="level-item">
+                            <button @click="simulatePollerFailure(poller.id)" class="button is-small is-warning">
+                              <font-awesome-icon icon="exclamation" class="mr-1" />
+                              Simulate Failure
+                            </button>
+                          </div>
+                        </div>
+                        <div class="level-right">
+                          <div class="level-item">
+                            <span class="tag" :class="poller.status === 'Healthy' ? 'is-success' : 'is-danger'">
+                              {{ poller.uptime }}% Uptime
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLA Breach Timeline Tab -->
+      <div v-show="activeTab === 'timeline'" class="tab-content">
+        <div class="timeline-view">
+          <div class="card">
+            <header class="card-header has-background-warning">
+              <p class="card-header-title has-text-white">
+                <font-awesome-icon icon="history" class="mr-2" />
+                SLA Breach & Recovery Timeline
+              </p>
+            </header>
+            <div class="card-content">
+              <div class="timeline">
+                <div v-for="event in breachTimeline" :key="event.id" class="timeline-item" :class="event.severity">
+                  <div class="timeline-marker" :class="'is-' + (event.severity === 'Critical' ? 'danger' : 'warning')">
+                    <font-awesome-icon :icon="event.severity === 'Critical' ? 'exclamation-circle' : 'clock'" />
+                  </div>
+                  <div class="timeline-content">
+                    <p class="heading">{{ event.time }}</p>
+                    <p>
+                      <strong>{{ event.component }}</strong> - 
+                      <span class="tag" :class="'is-' + (event.severity === 'Critical' ? 'danger' : 'warning')">
+                        {{ event.severity }}
+                      </span>
+                    </p>
+                    <p class="is-size-7">{{ event.description }}</p>
+                    <p class="is-size-7 has-text-grey mt-2">Assigned to: <strong>{{ event.assignedTo }}</strong></p>
+                    <div class="level mt-2 mb-0">
+                      <div class="level-left">
+                        <div class="level-item">
+                          <span class="tag is-light" :class="'is-' + (event.status === 'Resolved' ? 'success' : 'info')">
+                            {{ event.status }}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics & Reports Tab -->
+      <div v-show="activeTab === 'analytics'" class="tab-content">
+        <div class="analytics-view">
+          <div class="columns is-multiline mb-4">
+            <div class="column is-12">
+              <div class="level">
+                <div class="level-left">
+                  <div class="level-item">
+                    <h3 class="title is-5">Weekly SLA Analytics</h3>
+                  </div>
+                </div>
+                <div class="level-right">
+                  <div class="level-item">
+                    <div class="buttons">
+                      <button @click="exportReportPDF" class="button is-primary is-small is-size-7">
+                        <font-awesome-icon icon="file-pdf" class="mr-2" />
+                        Export PDF
+                      </button>
+                      <button @click="exportReportExcel" class="button is-info is-small is-size-7">
+                        <font-awesome-icon icon="file-excel" class="mr-2" />
+                        Export Excel
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Summary Cards -->
+          <div class="columns is-multiline mb-4">
+            <div class="column is-4">
+              <div class="card">
+                <div class="card-content">
+                  <p class="heading is-size-7">Avg SLA Compliance</p>
+                  <p class="title is-3 has-text-success">96.4%</p>
+                  <p class="is-size-7 has-text-grey">↗ +2.1% from last week</p>
+                </div>
+              </div>
+            </div>
+            <div class="column is-4">
+              <div class="card">
+                <div class="card-content">
+                  <p class="heading is-size-7">Total Breaches</p>
+                  <p class="title is-3 has-text-warning">8</p>
+                  <p class="is-size-7 has-text-grey">↘ -3 from last week</p>
+                </div>
+              </div>
+            </div>
+            <div class="column is-4">
+              <div class="card">
+                <div class="card-content">
+                  <p class="heading is-size-7">Avg Resolution Time</p>
+                  <p class="title is-3 has-text-info">12 min</p>
+                  <p class="is-size-7 has-text-grey">↘ -2 min from last week</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Table -->
+          <div class="card">
+            <header class="card-header has-background-info">
+              <p class="card-header-title has-text-white">
+                <font-awesome-icon icon="chart-bar" class="mr-2" />
+                Component Performance Summary
+              </p>
+            </header>
+            <div class="card-content">
+              <div class="table-container">
+                <table class="table is-fullwidth is-striped">
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Avg Compliance</th>
+                      <th>Breach Count</th>
+                      <th>Avg Resolution</th>
+                      <th>Trend</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="comp in analyticsData" :key="comp.id">
+                      <td><strong>{{ comp.name }}</strong></td>
+                      <td>
+                        <span class="tag" :class="comp.compliance >= 95 ? 'is-success' : 'is-warning'">
+                          {{ comp.compliance }}%
+                        </span>
+                      </td>
+                      <td>{{ comp.breachCount }}</td>
+                      <td>{{ comp.avgResolution }}</td>
+                      <td>
+                        <span class="icon has-text-success">
+                          <font-awesome-icon :icon="comp.trend === 'up' ? 'arrow-up' : 'arrow-down'" />
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escalation Actions Tab -->
+      <div v-show="activeTab === 'escalation'" class="tab-content">
+        <div class="escalation-view">
+          <div class="message is-success mb-4">
+            <div class="message-header">
+              <p>Escalation Rules & Automated Actions</p>
+            </div>
+            <div class="message-body is-size-7">
+              These rules automatically trigger when SLA thresholds are breached. Actions include notifications, auto-retry, and escalation to operations teams.
+            </div>
+          </div>
+
+          <div class="columns is-multiline">
+            <div v-for="rule in escalationRules" :key="rule.id" class="column is-12">
+              <div class="card" :class="{ 'has-border-danger': rule.severity === 'Critical' }">
+                <header class="card-header" :class="{ 'has-background-danger': rule.severity === 'Critical', 'has-background-warning': rule.severity === 'Warning' }">
+                  <p class="card-header-title has-text-white">
+                    <font-awesome-icon :icon="rule.icon" class="mr-2" />
+                    {{ rule.component }} - {{ rule.severity }}
+                  </p>
+                </header>
+                <div class="card-content">
+                  <div class="content is-size-7">
+                    <p><strong>Trigger Condition:</strong> {{ rule.trigger }}</p>
+                    <p><strong>Actions:</strong></p>
+                    <ul>
+                      <li v-for="(action, idx) in rule.actions" :key="idx" class="ml-3">
+                        <font-awesome-icon icon="arrow-right" class="mr-2" />
+                        {{ action }}
+                      </li>
+                    </ul>
+                    <p><strong>Escalation Timeline:</strong></p>
+                    <div class="level is-size-7">
+                      <div class="level-left">
+                        <div class="level-item">
+                          <span class="badge is-info">Immediate: {{ rule.escalationLevels[0] }}</span>
+                        </div>
+                        <div class="level-item">
+                          <span class="badge is-warning">+30 min: {{ rule.escalationLevels[1] }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div class="ingestion-channels">
+          <!-- Channel Status Overview -->
+          <div class="card">
+            <header class="card-header">
+              <p class="card-header-title">
+                <font-awesome-icon icon="network-wired" class="mr-2" />
+                Ingestion Channels Status
+              </p>
+              <div class="card-header-icon">
+                <button class="button is-small is-light" @click="refreshChannelStatus">
+                  <font-awesome-icon icon="sync" :class="{ 'fa-spin': isRefreshingChannels }" />
+                </button>
+              </div>
+            </header>
+            <div class="card-content">
+              <div class="table-container channel-status-table">
+                <table class="table is-fullwidth is-hoverable">
+                  <thead>
+                    <tr>
+                      <th>Channel</th>
+                      <th>Protocol</th>
+                      <th>Description</th>
+                      <th>Security</th>
+                      <th>Status</th>
+                      <th>Last Activity</th>
+                      <th>Messages Today</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="channel in ingestionChannels" :key="channel.id">
+                      <td>
+                        <div class="media">
+                          <div class="media-left">
+                            <font-awesome-icon :icon="channel.icon" size="lg" class="has-text-primary" />
+                          </div>
+                          <div class="media-content">
+                            <strong>{{ channel.name }}</strong>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <span class="tag is-light">{{ channel.protocol }}</span>
+                      </td>
+                      <td>{{ channel.description }}</td>
+                      <td>
+                        <span class="tag" :class="channel.secure ? 'is-success' : 'is-warning'">
+                          <font-awesome-icon :icon="channel.secure ? 'lock' : 'unlock'" class="mr-1" />
+                          {{ channel.secure ? 'Encrypted' : 'Plain' }}
+                        </span>
+                      </td>
+                      <td>
+                        <span class="badge" :class="getStatusClass(channel.status)">
+                          <font-awesome-icon :icon="getStatusIcon(channel.status)" class="mr-1" />
+                          {{ channel.status }}
+                        </span>
+                      </td>
+                      <td>{{ channel.lastActivity }}</td>
+                      <td>
+                        <span class="has-text-weight-bold">{{ channel.messagesToday }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+
+    <!-- Right Sidebar Drawer for Message Logs -->
+    <div class="sidebar-drawer" :class="{ 'is-active': selectedMessage }">
+      <div class="drawer-overlay" @click="selectedMessage = null"></div>
+      <div class="drawer-content">
+        <div v-if="selectedMessage" class="drawer-panel">
+          <!-- Drawer Header -->
+          <div class="drawer-header">
+            <h3 class="title is-5">
+              <font-awesome-icon icon="log" class="mr-2" />
+              Message Activity Logs
+            </h3>
+            <button class="delete" @click="selectedMessage = null"></button>
+          </div>
+
+          <!-- Message Details -->
+          <div class="drawer-body">
+            <div class="message-header-info">
+              <div class="level mb-3">
+                <div class="level-left">
+                  <div class="level-item">
+                    <p class="heading">Message Type</p>
+                    <p class="title is-6">{{ selectedMessage.type }}</p>
+                  </div>
+                </div>
+                <div class="level-right">
+                  <div class="level-item">
+                    <span class="badge" :class="getBadgeClass(selectedMessage.status)">
+                      <font-awesome-icon :icon="getStatusIcon(selectedMessage.status)" class="mr-1" />
+                      {{ selectedMessage.status }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="box is-light">
+                <div class="columns is-multiline is-size-7">
+                  <div class="column is-6">
+                    <p class="heading">Last Processed</p>
+                    <p>{{ selectedMessage.lastProcessed }}</p>
+                  </div>
+                  <div class="column is-6">
+                    <p class="heading">Office Hours SLA</p>
+                    <p><span class="tag is-light">{{ selectedMessage.officeHoursSLA }}</span></p>
+                  </div>
+                  <div class="column is-6">
+                    <p class="heading">OOH SLA</p>
+                    <p><span class="tag is-light">{{ selectedMessage.oohSLA }}</span></p>
+                  </div>
+                  <div class="column is-6">
+                    <p class="heading">Current Status</p>
+                    <p>
+                      <span class="badge" :class="getBadgeClass(selectedMessage.status)">
+                        {{ selectedMessage.status }}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Timeline -->
+            <div class="activity-timeline mt-4">
+              <p class="heading mb-3">Activity History</p>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-marker is-success">
+                    <font-awesome-icon icon="download" />
+                  </div>
+                  <div class="timeline-content">
+                    <p class="heading is-size-7">14:02:15</p>
+                    <p class="is-size-7">Message ingested from partner system</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker is-success">
+                    <font-awesome-icon icon="check-circle" />
+                  </div>
+                  <div class="timeline-content">
+                    <p class="heading is-size-7">14:02:45</p>
+                    <p class="is-size-7">Schema validation passed</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker is-success">
+                    <font-awesome-icon icon="cogs" />
+                  </div>
+                  <div class="timeline-content">
+                    <p class="heading is-size-7">14:03:20</p>
+                    <p class="is-size-7">Business rules validation completed</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker is-info">
+                    <font-awesome-icon icon="paper-plane" />
+                  </div>
+                  <div class="timeline-content">
+                    <p class="heading is-size-7">14:03:55</p>
+                    <p class="is-size-7">Message queued for delivery</p>
+                    <p class="is-size-8 has-text-grey">Queue ID: Q-20241005-7829</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-marker is-warning">
+                    <font-awesome-icon icon="hourglass-half" />
+                  </div>
+                  <div class="timeline-content">
+                    <p class="heading is-size-7">Waiting for delivery confirmation</p>
+                    <p class="is-size-8 has-text-grey">Target: 30 min SLA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Error Logs (if any) -->
+            <div class="error-section mt-4" v-if="selectedMessage.status === 'Red'">
+              <p class="heading mb-3 has-text-danger">Error Details</p>
+              <div class="box has-background-danger-light">
+                <p class="is-size-7 has-text-danger">
+                  <strong>Error Code:</strong> DELIVERY_TIMEOUT<br>
+                  <strong>Details:</strong> No acknowledgment received from endpoint within SLA window<br>
+                  <strong>Endpoint:</strong> partner.api.westports.io<br>
+                  <strong>Last Attempt:</strong> 14:32:00
+                </p>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="drawer-actions mt-5">
+              <button class="button is-fullwidth is-info mb-2">
+                <font-awesome-icon icon="sync" class="mr-2" />
+                Retry Delivery
+              </button>
+              <button class="button is-fullwidth is-light mb-2">
+                <font-awesome-icon icon="download" class="mr-2" />
+                Download Logs
+              </button>
+              <button class="button is-fullwidth is-warning">
+                <font-awesome-icon icon="user-check" class="mr-2" />
+                Assign to Team
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Advanced Filter Modal -->
+    <div class="modal" :class="{ 'is-active': showFilterModal }">
+      <div class="modal-background" @click="showFilterModal = false"></div>
+      <div class="modal-card">
+        <header class="modal-card-head has-background-info">
+          <p class="modal-card-title has-text-white">
+            <font-awesome-icon icon="filter" class="mr-2" />
+            Advanced Filters
+          </p>
+          <button class="delete" @click="showFilterModal = false"></button>
+        </header>
+        <section class="modal-card-body">
+          <div class="block">
+            <!-- Date Range Filter -->
+            <div class="field">
+              <label class="label">
+                <font-awesome-icon icon="calendar" class="mr-2" />
+                Date Range
+              </label>
+              <div class="control">
+                <div class="columns">
+                  <div class="column is-6">
+                    <input 
+                      v-model="advancedFilters.dateRange.start" 
+                      type="date" 
+                      class="input"
+                      placeholder="Start Date"
+                    />
+                  </div>
+                  <div class="column is-6">
+                    <input 
+                      v-model="advancedFilters.dateRange.end" 
+                      type="date" 
+                      class="input"
+                      placeholder="End Date"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Severity Filter -->
+            <div class="field">
+              <label class="label">
+                <font-awesome-icon icon="exclamation-circle" class="mr-2" />
+                Severity Levels
+              </label>
+              <div class="control">
+                <label class="checkbox mr-4">
+                  <input v-model="advancedFilters.severities" type="checkbox" value="Critical" />
+                  <span class="ml-2">Critical</span>
+                </label>
+                <label class="checkbox mr-4">
+                  <input v-model="advancedFilters.severities" type="checkbox" value="Warning" />
+                  <span class="ml-2">Warning</span>
+                </label>
+                <label class="checkbox">
+                  <input v-model="advancedFilters.severities" type="checkbox" value="Info" />
+                  <span class="ml-2">Info</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Component Filter -->
+            <div class="field">
+              <label class="label">
+                <font-awesome-icon icon="cubes" class="mr-2" />
+                Components
+              </label>
+              <div class="control">
+                <div class="select is-fullwidth">
+                  <select v-model="advancedFilters.component" multiple>
+                    <option value="">-- Select Components --</option>
+                    <option value="COPARN">COPARN</option>
+                    <option value="COARRI">COARRI</option>
+                    <option value="CODECO">CODECO</option>
+                    <option value="Email Poller">Email Poller</option>
+                    <option value="FTP Poller">FTP Poller</option>
+                    <option value="GCS Poller">GCS Poller</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status Filter -->
+            <div class="field">
+              <label class="label">
+                <font-awesome-icon icon="check-circle" class="mr-2" />
+                Status
+              </label>
+              <div class="control">
+                <label class="checkbox mr-4">
+                  <input v-model="advancedFilters.statuses" type="checkbox" value="Healthy" />
+                  <span class="ml-2">Healthy</span>
+                </label>
+                <label class="checkbox mr-4">
+                  <input v-model="advancedFilters.statuses" type="checkbox" value="Warning" />
+                  <span class="ml-2">Warning</span>
+                </label>
+                <label class="checkbox">
+                  <input v-model="advancedFilters.statuses" type="checkbox" value="Critical" />
+                  <span class="ml-2">Critical</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- SLA Compliance Filter -->
+            <div class="field">
+              <label class="label">
+                <font-awesome-icon icon="percentage" class="mr-2" />
+                SLA Compliance Range (%)
+              </label>
+              <div class="control">
+                <div class="columns">
+                  <div class="column is-6">
+                    <input 
+                      v-model.number="advancedFilters.complianceRange.min" 
+                      type="number" 
+                      class="input"
+                      placeholder="Min %"
+                      min="0"
+                      max="100"
+                    />
+                  </div>
+                  <div class="column is-6">
+                    <input 
+                      v-model.number="advancedFilters.complianceRange.max" 
+                      type="number" 
+                      class="input"
+                      placeholder="Max %"
+                      min="0"
+                      max="100"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search Text -->
+            <div class="field">
+              <label class="label">
+                <font-awesome-icon icon="search" class="mr-2" />
+                Search Keywords
+              </label>
+              <div class="control has-icons-left">
+                <input 
+                  v-model="advancedFilters.searchText" 
+                  type="text" 
+                  class="input"
+                  placeholder="Search by message type, partner, or error..."
+                />
+                <span class="icon is-left">
+                  <font-awesome-icon icon="search" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <footer class="modal-card-foot">
+          <button class="button" @click="clearAdvancedFilters">
+            <font-awesome-icon icon="times" class="mr-2" />
+            Clear Filters
+          </button>
+          <button class="button is-success" @click="applyAdvancedFilters">
+            <font-awesome-icon icon="check" class="mr-2" />
+            Apply Filters
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- WebSocket Connection Status Indicator -->
+    <div v-if="isMounted" class="websocket-status" :class="{ 'is-connected': isWebSocketConnected, 'is-disconnected': !isWebSocketConnected }">
+      <font-awesome-icon :icon="isWebSocketConnected ? 'circle' : 'circle-notch'" :class="{ 'fa-spin': !isWebSocketConnected }" />
+      <span class="ml-2">{{ isWebSocketConnected ? 'Real-time monitoring active' : 'Connecting...' }}</span>
+    </div>
 </template>
 
 <script>
@@ -830,6 +1591,7 @@ export default {
       enableAutoReprocessing: false,
       currentPage: 1,
       itemsPerPage: 20,
+      isRefreshingChannels: false,
 
       // Filters
       filters: {
@@ -1110,7 +1872,338 @@ export default {
           description: 'COPARN processing time updated',
           details: 'Changed from 250s to 300s'
         }
-      ]
+      ],
+
+      // Ingestion Channels
+      ingestionChannels: [
+        { 
+          id: 'ftp', 
+          name: 'FTP', 
+          icon: 'server', 
+          protocol: 'FTP',
+          status: 'Green', 
+          description: 'File Transfer Protocol',
+          secure: false,
+          lastActivity: '2 minutes ago',
+          messagesToday: 247
+        },
+        { 
+          id: 'sftp', 
+          name: 'SFTP', 
+          icon: 'shield-alt', 
+          protocol: 'SSH/SFTP',
+          status: 'Green', 
+          description: 'Secure File Transfer Protocol',
+          secure: true,
+          lastActivity: '5 minutes ago',
+          messagesToday: 189
+        },
+        { 
+          id: 'ftps', 
+          name: 'FTPS', 
+          icon: 'lock', 
+          protocol: 'FTP/TLS',
+          status: 'Green', 
+          description: 'FTP over SSL/TLS',
+          secure: true,
+          lastActivity: '1 minute ago',
+          messagesToday: 156
+        },
+        { 
+          id: 'api', 
+          name: 'REST API', 
+          icon: 'code', 
+          protocol: 'HTTPS',
+          status: 'Green', 
+          description: 'RESTful Web Services',
+          secure: true,
+          lastActivity: '30 seconds ago',
+          messagesToday: 892
+        },
+        { 
+          id: 'https', 
+          name: 'HTTPS Upload', 
+          icon: 'globe', 
+          protocol: 'HTTPS',
+          status: 'Green', 
+          description: 'Secure Web Transfer',
+          secure: true,
+          lastActivity: '3 minutes ago',
+          messagesToday: 67
+        },
+        { 
+          id: 'email', 
+          name: 'Email Gateway', 
+          icon: 'envelope', 
+          protocol: 'SMTP/POP3',
+          status: 'Amber', 
+          description: 'Email-based Message Exchange',
+          secure: true,
+          lastActivity: '15 minutes ago',
+          messagesToday: 23
+        },
+        { 
+          id: 'db', 
+          name: 'Database Connect', 
+          icon: 'database', 
+          protocol: 'SQL/ODBC',
+          status: 'Green', 
+          description: 'Direct Database Connection',
+          secure: true,
+          lastActivity: '1 minute ago',
+          messagesToday: 134
+        },
+        { 
+          id: 'kafka', 
+          name: 'Kafka Stream', 
+          icon: 'stream', 
+          protocol: 'Kafka',
+          status: 'Green', 
+          description: 'Apache Kafka Event Streaming',
+          secure: true,
+          lastActivity: 'Real-time',
+          messagesToday: 1456
+        },
+        { 
+          id: 'amqp', 
+          name: 'Message Queue', 
+          icon: 'exchange-alt', 
+          protocol: 'AMQP',
+          status: 'Green', 
+          description: 'Advanced Message Queuing Protocol',
+          secure: true,
+          lastActivity: 'Real-time',
+          messagesToday: 678
+        }
+      ],
+
+      // Message SLA Data
+      messageSLAData: [
+        { id: 1, type: 'COPARN', lastProcessed: '14:02', officeHoursSLA: '30 min', oohSLA: '60 min', status: 'Green' },
+        { id: 2, type: 'COARRI', lastProcessed: '12:45', officeHoursSLA: '60 min', oohSLA: '120 min', status: 'Red' },
+        { id: 3, type: 'CODECO', lastProcessed: '13:58', officeHoursSLA: '60 min', oohSLA: '120 min', status: 'Green' },
+        { id: 4, type: 'IFTMBC', lastProcessed: '14:10', officeHoursSLA: '30 min', oohSLA: '60 min', status: 'Green' },
+        { id: 5, type: 'VERMAS', lastProcessed: '13:20', officeHoursSLA: '30 min', oohSLA: '60 min', status: 'Amber' }
+      ],
+
+      selectedMessage: null,
+
+      // Pollers & Connectors Data
+      pollersData: [
+        {
+          id: 1,
+          name: 'Email Poller',
+          icon: 'envelope',
+          protocol: 'IMAP',
+          path: 'outlook.office.com',
+          lastPing: '13:25',
+          slaThreshold: '30 min',
+          nextCheck: '13:55',
+          notes: 'Restart JAR if >30m',
+          status: 'Warning',
+          uptime: 98
+        },
+        {
+          id: 2,
+          name: 'FTP Poller',
+          icon: 'server',
+          protocol: 'FTP',
+          path: '172.21.30.56:/COPARN',
+          lastPing: '13:40',
+          slaThreshold: '30 min',
+          nextCheck: '14:10',
+          notes: 'Monitoring COPARN messages',
+          status: 'Healthy',
+          uptime: 99
+        },
+        {
+          id: 3,
+          name: 'GCS Poller',
+          icon: 'cloud',
+          protocol: 'SFTP',
+          path: '10.31.5.14:/gcstoopr',
+          lastPing: '13:35',
+          slaThreshold: '30 min',
+          nextCheck: '14:05',
+          notes: 'Ping 10.31.5.14',
+          status: 'Warning',
+          uptime: 97
+        },
+        {
+          id: 4,
+          name: 'HTTPS Poller',
+          icon: 'globe',
+          protocol: 'HTTPS',
+          path: 'etrade.dagangnet.com.my',
+          lastPing: '13:50',
+          slaThreshold: '60 min',
+          nextCheck: '14:50',
+          notes: 'DagangNet API',
+          status: 'Healthy',
+          uptime: 99
+        },
+        {
+          id: 5,
+          name: 'EDI Network Adapter',
+          icon: 'network-wired',
+          protocol: 'EDI/VAN',
+          path: 'edi.partner.net',
+          lastPing: '13:55',
+          slaThreshold: '30 min',
+          nextCheck: '14:25',
+          notes: 'VERMAS feed',
+          status: 'Healthy',
+          uptime: 100
+        },
+        {
+          id: 6,
+          name: 'Database Connector',
+          icon: 'database',
+          protocol: 'SQL',
+          path: 'db-prod.internal',
+          lastPing: '13:30',
+          slaThreshold: '15 min',
+          nextCheck: '13:45',
+          notes: 'Primary transaction log',
+          status: 'Healthy',
+          uptime: 100
+        }
+      ],
+
+      // Breach Timeline Data
+      breachTimeline: [
+        {
+          id: 1,
+          time: '13:55',
+          component: 'COARRI',
+          severity: 'Critical',
+          description: 'Delay >120 mins - SLA Breach Alert',
+          assignedTo: 'App Team',
+          status: 'Resolved'
+        },
+        {
+          id: 2,
+          time: '14:05',
+          component: 'GCS Poller',
+          severity: 'Warning',
+          description: 'Delay >30 mins - Latency Alert',
+          assignedTo: 'Server Ops',
+          status: 'Investigating'
+        },
+        {
+          id: 3,
+          time: '14:22',
+          component: 'COARRI',
+          severity: 'Critical',
+          description: 'Auto retry initiated - Message recovered',
+          assignedTo: 'System',
+          status: 'Resolved'
+        },
+        {
+          id: 4,
+          time: '14:25',
+          component: 'VERMAS',
+          severity: 'Warning',
+          description: 'Processing time approaching SLA threshold',
+          assignedTo: 'Monitoring',
+          status: 'Monitoring'
+        }
+      ],
+
+      // Analytics Data
+      analyticsData: [
+        { id: 1, name: 'COPARN', compliance: 99.2, breachCount: 0, avgResolution: '3 min', trend: 'up' },
+        { id: 2, name: 'COARRI', compliance: 93.5, breachCount: 3, avgResolution: '17 min', trend: 'down' },
+        { id: 3, name: 'GCS Poller', compliance: 95.8, breachCount: 2, avgResolution: '12 min', trend: 'stable' },
+        { id: 4, name: 'Email Poller', compliance: 94.3, breachCount: 4, avgResolution: '8 min', trend: 'down' },
+        { id: 5, name: 'HTTPS Poller', compliance: 98.9, breachCount: 1, avgResolution: '5 min', trend: 'up' }
+      ],
+
+      // Escalation Rules Data
+      escalationRules: [
+        {
+          id: 1,
+          component: 'COARRI',
+          severity: 'Critical',
+          icon: 'envelope',
+          trigger: 'If Delay > 60 mins (Office) or 120 mins (OOH)',
+          actions: [
+            'Notify AppSupport@westports.com.my',
+            'Send Telegram alert to Ops group',
+            'Create incident in Incident Register',
+            'Auto-retry with exponential backoff'
+          ],
+          escalationLevels: ['App Team', 'IT Infrastructure (+30 mins if unresolved)']
+        },
+        {
+          id: 2,
+          component: 'Email Poller',
+          severity: 'Critical',
+          icon: 'envelope',
+          trigger: 'If Health Check fails or Delay > 30 mins',
+          actions: [
+            'Restart mail poller JAR',
+            'Verify mailbox message count',
+            'Email alert to Ops',
+            'Log to audit trail'
+          ],
+          escalationLevels: ['Server Ops', 'Infrastructure Team (+15 mins)']
+        },
+        {
+          id: 3,
+          component: 'FTP Poller',
+          severity: 'Warning',
+          icon: 'server',
+          trigger: 'If Delay > 30 mins or Connection timeout',
+          actions: [
+            'Restart poller JAR',
+            'Check FTP credentials',
+            'Verify network connectivity',
+            'Log connectivity issue'
+          ],
+          escalationLevels: ['Server Ops', 'Network Team (+20 mins)']
+        },
+        {
+          id: 4,
+          component: 'GCS Poller',
+          severity: 'Warning',
+          icon: 'cloud',
+          trigger: 'If Ping fails or Delay > 30 mins',
+          actions: [
+            'Ping IP 10.31.5.14',
+            'Restart GCS service',
+            'Check network routes',
+            'Verify SFTP access'
+          ],
+          escalationLevels: ['Network Team', 'Infrastructure (+25 mins)']
+        }
+      ],
+
+      // Advanced Filter Modal State
+      showFilterModal: false,
+      advancedFilters: {
+        dateRange: {
+          start: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+          end: new Date().toISOString().split('T')[0]
+        },
+        severities: ['Critical', 'Warning'],
+        component: [],
+        statuses: ['Healthy', 'Warning', 'Critical'],
+        complianceRange: {
+          min: 0,
+          max: 100
+        },
+        searchText: ''
+      },
+
+      // WebSocket & Real-time Update State
+      isWebSocketConnected: false,
+      isMounted: false,
+      wsReconnectAttempts: 0,
+      maxReconnectAttempts: 5,
+      wsReconnectDelay: 3000,
+      lastUpdateTime: null,
+      realtimeUpdates: []
     }
   },
   computed: {
@@ -1443,14 +2536,220 @@ export default {
       } else {
         return `${secs}s`
       }
+    },
+
+    // Channel Status Methods
+    getStatusClass(status) {
+      switch (status) {
+        case 'Green': return 'is-success'
+        case 'Amber': return 'is-warning'
+        case 'Red': return 'is-danger'
+        default: return 'is-info'
+      }
+    },
+
+    getStatusIcon(status) {
+      switch (status) {
+        case 'Green': return 'check-circle'
+        case 'Amber': return 'exclamation-triangle'
+        case 'Red': return 'times-circle'
+        default: return 'question-circle'
+      }
+    },
+
+    async refreshChannelStatus() {
+      this.isRefreshingChannels = true
+      try {
+        // Simulate API call to refresh channel status
+        await new Promise(resolve => setTimeout(resolve, 1500))
+        
+        // Update some channel data to show refresh effect
+        this.ingestionChannels.forEach(channel => {
+          if (Math.random() > 0.8) { // 20% chance to update
+            channel.lastActivity = 'Just now'
+            channel.messagesToday += Math.floor(Math.random() * 10)
+          }
+        })
+        
+        this.$store.dispatch('addNotification', {
+          type: 'success',
+          message: 'Channel status refreshed successfully'
+        })
+      } finally {
+        this.isRefreshingChannels = false
+      }
+    },
+
+    // Message SLA Methods
+    openMessageDrawer(msg) {
+      this.selectedMessage = msg
+      // In a real app, this would open a drawer with detailed logs
+      console.log('Opening logs for', msg.type)
+    },
+
+    // Poller Methods
+    simulatePollerFailure(pollerId) {
+      const poller = this.pollersData.find(p => p.id === pollerId)
+      if (poller) {
+        poller.status = 'Critical'
+        this.$store.dispatch('addNotification', {
+          type: 'warning',
+          message: `Simulated failure for ${poller.name}`
+        })
+        // Auto-recover after 5 seconds
+        setTimeout(() => {
+          poller.status = 'Healthy'
+        }, 5000)
+      }
+    },
+
+    // Utilities
+    getBadgeClass(status) {
+      switch (status) {
+        case 'Green':
+        case 'Healthy':
+          return 'is-success'
+        case 'Amber':
+        case 'Warning':
+          return 'is-warning'
+        case 'Red':
+        case 'Critical':
+          return 'is-danger'
+        default:
+          return 'is-info'
+      }
+    },
+
+    // Export Methods
+    exportReportPDF() {
+      alert('📄 PDF Report generated and downloaded')
+      // In a real app, this would generate and download a PDF
+      console.log('Exporting PDF report...')
+    },
+
+    exportReportExcel() {
+      alert('📊 Excel Report generated and downloaded')
+      // In a real app, this would generate and download an Excel file
+      console.log('Exporting Excel report...')
+    },
+
+    // Advanced Filter Methods
+    applyAdvancedFilters() {
+      console.log('Applying advanced filters:', this.advancedFilters)
+      this.showFilterModal = false
+      // In a real app, this would trigger an API call with the filters
+      // Example: this.fetchFilteredData(this.advancedFilters)
+      this.$emit('filters-applied', this.advancedFilters)
+    },
+
+    clearAdvancedFilters() {
+      this.advancedFilters = {
+        dateRange: {
+          start: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+          end: new Date().toISOString().split('T')[0]
+        },
+        severities: ['Critical', 'Warning'],
+        component: [],
+        statuses: ['Healthy', 'Warning', 'Critical'],
+        complianceRange: {
+          min: 0,
+          max: 100
+        },
+        searchText: ''
+      }
+    },
+
+    // WebSocket Methods for Real-time Updates
+    initWebSocket() {
+      // Simulate WebSocket connection
+      // In a real app, this would connect to an actual WebSocket server
+      console.log('Initializing WebSocket connection...')
+      
+      // Simulate connection success after 500ms
+      setTimeout(() => {
+        this.isWebSocketConnected = true
+        this.wsReconnectAttempts = 0
+        console.log('✅ WebSocket connected')
+        this.subscribeToRealTimeUpdates()
+      }, 500)
+    },
+
+    subscribeToRealTimeUpdates() {
+      // Subscribe to real-time update channels
+      const channels = [
+        'sla-breaches',
+        'poller-status',
+        'message-processing',
+        'alerts',
+        'compliance-metrics'
+      ]
+      
+      console.log('📡 Subscribed to real-time channels:', channels)
+      
+      // Simulate receiving updates
+      this.setupMockRealtimeUpdates()
+    },
+
+    setupMockRealtimeUpdates() {
+      // Simulate receiving real-time updates every 5 seconds
+      setInterval(() => {
+        if (this.isWebSocketConnected) {
+          const mockUpdate = {
+            type: ['sla-breach', 'poller-status', 'message-processed', 'alert'][Math.floor(Math.random() * 4)],
+            timestamp: new Date().toLocaleTimeString(),
+            severity: ['Critical', 'Warning', 'Info'][Math.floor(Math.random() * 3)],
+            component: ['COPARN', 'COARRI', 'Email Poller', 'GCS Poller', 'FTP Poller'][Math.floor(Math.random() * 5)]
+          }
+          
+          this.realtimeUpdates.push(mockUpdate)
+          this.lastUpdateTime = new Date()
+          
+          // Keep only last 50 updates
+          if (this.realtimeUpdates.length > 50) {
+            this.realtimeUpdates.shift()
+          }
+          
+          console.log('📨 Received update:', mockUpdate)
+        }
+      }, 5000)
+    },
+
+    handleWebSocketError() {
+      this.isWebSocketConnected = false
+      
+      if (this.wsReconnectAttempts < this.maxReconnectAttempts) {
+        this.wsReconnectAttempts++
+        console.warn(`⚠️ WebSocket disconnected. Reconnecting (attempt ${this.wsReconnectAttempts}/${this.maxReconnectAttempts})...`)
+        
+        setTimeout(() => {
+          this.initWebSocket()
+        }, this.wsReconnectDelay * this.wsReconnectAttempts)
+      } else {
+        console.error('❌ WebSocket connection failed after maximum attempts')
+      }
+    },
+
+    getStatusIcon(status) {
+      const icons = {
+        'Green': 'check-circle',
+        'Amber': 'exclamation-circle',
+        'Red': 'times-circle'
+      }
+      return icons[status] || 'circle'
     }
   },
 
   mounted() {
+    // Mark component as mounted
+    this.isMounted = true
+    
     // Start auto-refresh if enabled
     if (this.autoRefresh) {
       this.startAutoRefresh()
     }
+    
+    // Initialize WebSocket connection for real-time updates
+    this.initWebSocket()
   },
 
   beforeUnmount() {
@@ -1461,6 +2760,36 @@ export default {
 </script>
 
 <style scoped>
+.button.is-success {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-success:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-success .icon {
+  color: white !important;
+}
+
+.message.is-info {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-header {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-body {
+  background-color: #0a3a52 !important;
+  color: white !important;
+}
+
 .sla-monitor {
   padding: 1.5rem;
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
@@ -1480,42 +2809,49 @@ export default {
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   text-align: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  background: linear-gradient(135deg, var(--bg-color-1) 0%, var(--bg-color-2) 100%);
+  background: #082b3f;
+  color: white;
 }
 
 .stat-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #0d3a52, #082b3f);
+}
+
+.stat-card.danger {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: white;
 }
 
 .stat-card.has-background-primary {
-  --bg-color-1: #3273dc;
-  --bg-color-2: #485fc7;
+  background: #082b3f;
+  color: white;
 }
 
 .stat-card.has-background-info {
-  --bg-color-1: #3298dc;
-  --bg-color-2: #209cee;
+  background: #082b3f;
+  color: white;
 }
 
 .stat-card.has-background-success {
-  --bg-color-1: #48c774;
-  --bg-color-2: #23d160;
+  background: #082b3f;
+  color: white;
 }
 
 .stat-card.has-background-warning {
-  --bg-color-1: #ffdd57;
-  --bg-color-2: #ffe08a;
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: white;
 }
 
 .stat-card.has-background-danger {
-  --bg-color-1: #ff3860;
-  --bg-color-2: #ff5470;
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: white;
 }
 
 .stat-card.has-background-link {
-  --bg-color-1: #485fc7;
-  --bg-color-2: #3273dc;
+  background: #082b3f;
+  color: white;
 }
 
 .stat-header {
@@ -1524,11 +2860,13 @@ export default {
   justify-content: center;
   margin-bottom: 1rem;
   font-weight: 600;
+  color: white;
 }
 
 .stat-header svg {
   margin-right: 0.5rem;
   font-size: 1.2rem;
+  color: white;
 }
 
 .stat-value {
@@ -1536,6 +2874,7 @@ export default {
   font-weight: bold;
   margin-bottom: 0.5rem;
   text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  color: white;
 }
 
 .transaction-flow {
@@ -1560,7 +2899,7 @@ export default {
   top: 50%;
   right: -15px;
   font-size: 1.5rem;
-  color: #3273dc;
+  color: #082b3f;
   z-index: 1;
   transform: translateY(-50%);
 }
@@ -1588,7 +2927,7 @@ export default {
 }
 
 .stage-indicator.is-success {
-  background: linear-gradient(135deg, #48c774, #23d160);
+  background: linear-gradient(135deg, #082b3f, #0a3a52);
 }
 
 .stage-indicator.is-warning {
@@ -1600,7 +2939,7 @@ export default {
 }
 
 .stage-indicator.is-green {
-  background: linear-gradient(135deg, #48c774, #23d160);
+  background: linear-gradient(135deg, #082b3f, #0a3a52);
 }
 
 .stage-indicator.is-amber {
@@ -1623,8 +2962,8 @@ export default {
 }
 
 .timer-display.has-text-success {
-  background: rgba(72, 199, 116, 0.1);
-  color: #23d160;
+  background: rgba(8, 43, 63, 0.1);
+  color: #082b3f;
 }
 
 .timer-display.has-text-warning {
@@ -1658,21 +2997,21 @@ export default {
 }
 
 .step.is-completed {
-  background: linear-gradient(135deg, #48c774, #23d160);
+  background: linear-gradient(135deg, #082b3f, #0a3a52);
   color: white;
   transform: scale(1.1);
 }
 
 .step.is-active {
-  background: linear-gradient(135deg, #3273dc, #485fc7);
+  background: linear-gradient(135deg, #082b3f, #0a3a52);
   color: white;
   animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(50, 115, 220, 0.7); }
-  70% { box-shadow: 0 0 0 10px rgba(50, 115, 220, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(50, 115, 220, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(8, 43, 63, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(8, 43, 63, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(8, 43, 63, 0); }
 }
 
 .sla-at-risk {
@@ -1703,15 +3042,15 @@ export default {
 }
 
 .delivery-channel.delivered {
-  background: linear-gradient(135deg, #d4edda, #c3e6cb);
-  color: #155724;
-  border-left: 3px solid #28a745;
+  background: linear-gradient(135deg, #e8f4f8, #d4e8f0);
+  color: #082b3f;
+  border-left: 3px solid #082b3f;
 }
 
 .delivery-channel.pending {
   background: linear-gradient(135deg, #fff3cd, #ffeaa7);
-  color: #856404;
-  border-left: 3px solid #ffc107;
+  color: #947600;
+  border-left: 3px solid #ffdd57;
 }
 
 .delivery-channel.disabled {
@@ -1732,7 +3071,13 @@ export default {
 }
 
 .card-header {
+  background-color: #082b3f !important;
+  color: white !important;
   border-radius: 12px 12px 0 0;
+}
+
+.card-header-title {
+  color: white;
 }
 
 .has-background-gradient {
@@ -1751,6 +3096,10 @@ export default {
   transition: all 0.3s ease;
 }
 
+.button.is-size-7 {
+  font-size: 0.75rem;
+}
+
 .button:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0,0,0,0.15);
@@ -1765,14 +3114,53 @@ export default {
   margin-bottom: 2rem;
 }
 
+.tabs-wrapper {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.tabs-wrapper .tabs {
+  margin-bottom: 0;
+}
+
 .tabs ul {
-  border-bottom: 2px solid #3273dc;
+  border-bottom: 2px solid #082b3f;
+}
+
+.tabs li a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tabs li a svg {
+  margin-right: 0.5rem;
 }
 
 .tabs li.is-active a {
-  background: linear-gradient(135deg, #3273dc, #485fc7);
+  background: linear-gradient(135deg, #082b3f, #0a3a52);
   color: white !important;
   border-radius: 8px 8px 0 0;
+  font-weight: bold;
+}
+
+.tab-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.tab-actions .button {
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tab-actions .button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
 .tab-content {
@@ -1786,14 +3174,20 @@ export default {
   cursor: not-allowed;
 }
 
+.pagination-previous.is-size-7,
+.pagination-next.is-size-7,
+.pagination-link.is-size-7 {
+  font-size: 0.75rem;
+}
+
 /* Colorful label styling */
 .label.has-text-primary {
-  color: #3273dc !important;
+  color: #082b3f !important;
   font-weight: 600;
 }
 
 .label.has-text-info {
-  color: #3298dc !important;
+  color: #082b3f !important;
   font-weight: 600;
 }
 
@@ -1803,17 +3197,17 @@ export default {
 }
 
 .label.has-text-link {
-  color: #485fc7 !important;
+  color: #082b3f !important;
   font-weight: 600;
 }
 
 /* Select dropdown styling */
 .select.is-primary select {
-  border-color: #3273dc;
+  border-color: #082b3f;
 }
 
 .select.is-info select {
-  border-color: #3298dc;
+  border-color: #082b3f;
 }
 
 .select.is-warning select {
@@ -1821,7 +3215,7 @@ export default {
 }
 
 .select.is-link select {
-  border-color: #485fc7;
+  border-color: #082b3f;
 }
 
 /* Enhanced metric styling */
@@ -1837,5 +3231,401 @@ export default {
   color: #757575;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+/* Right Sidebar Drawer Styles */
+.sidebar-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar-drawer.is-active {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar-drawer:not(.is-active) {
+  pointer-events: none !important;
+}
+
+.sidebar-drawer.is-active .drawer-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  width: 100%;
+  max-width: 450px;
+  height: 90vh;
+  background: white;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  animation: slideInRight 0.3s ease;
+  margin-left: auto;
+  border-radius: 8px 8px 0 0;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #dbdbdb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.drawer-header .title {
+  margin: 0;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.drawer-actions {
+  padding: 1.5rem;
+  border-top: 1px solid #dbdbdb;
+  background: #fafafa;
+}
+
+.activity-timeline {
+  position: relative;
+}
+
+.activity-timeline .timeline {
+  position: relative;
+  padding: 0;
+}
+
+.timeline-item {
+  display: flex;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 40px;
+  width: 2px;
+  height: 30px;
+  background: #dbdbdb;
+}
+
+.timeline-marker {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-right: 1rem;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+}
+
+.timeline-marker.is-success {
+  background: #082b3f;
+}
+
+.timeline-marker.is-warning {
+  background: #ffdd57;
+  color: #363636;
+}
+
+.timeline-marker.is-info {
+  background: #3298dc;
+}
+
+.timeline-content {
+  flex: 1;
+  padding-top: 0.25rem;
+}
+
+.error-section {
+  border-left: 4px solid #ff3860;
+}
+
+.message-header-info .level {
+  margin-bottom: 1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge.is-success {
+  background: #082b3f;
+  color: white;
+}
+
+.badge.is-warning {
+  background: #ffdd57;
+  color: #363636;
+}
+
+.badge.is-danger {
+  background: #ff3860;
+  color: white;
+}
+
+.badge.is-info {
+  background: #3298dc;
+  color: white;
+}
+
+/* Advanced Filter Modal Styles */
+.modal.is-active {
+  display: flex;
+}
+
+.modal-card {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-card-head {
+  border-bottom: 2px solid #e8e8e8;
+  padding: 1.5rem;
+}
+
+.modal-card-head .modal-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.modal-card-body {
+  padding: 2rem;
+}
+
+.modal-card-body .field {
+  margin-bottom: 2rem;
+}
+
+.modal-card-body .label {
+  font-weight: 600;
+  color: #363636;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.modal-card-body .control {
+  margin-top: 0.5rem;
+}
+
+.modal-card-body .select select {
+  padding-right: 2.5em;
+}
+
+.modal-card-body .checkbox {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 1rem;
+}
+
+.modal-card-body .input[type="date"],
+.modal-card-body .input[type="number"],
+.modal-card-body .input[type="text"] {
+  border-radius: 4px;
+  border: 1px solid #dbdbdb;
+  padding: 0.75rem;
+}
+
+.modal-card-foot {
+  background: #f5f5f5;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  border-top: 1px solid #dbdbdb;
+}
+
+.modal-card-foot .button {
+  min-width: 150px;
+}
+
+/* WebSocket Status Indicator */
+.websocket-status {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: 24px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideUpIn 0.3s ease;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+.websocket-status.is-connected {
+  background: #48c774;
+  color: white;
+}
+
+.websocket-status.is-disconnected {
+  background: #ff3860;
+  color: white;
+}
+
+.websocket-status .svg-inline--fa {
+  margin-right: 0.5rem;
+  font-size: 1rem;
+}
+
+.websocket-status .fa-spin {
+  animation: fa-spin 2s infinite linear;
+}
+
+@keyframes slideUpIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .drawer-panel {
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+  }
+  
+  .websocket-status {
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 0.8rem;
+    padding: 0.65rem 1rem;
+  }
+  
+  .modal-card {
+    max-width: 95vw;
+  }
+  
+  .modal-card-body {
+    padding: 1.5rem;
+  }
+}
+
+/* Field and field group highlight styling */
+.field-highlight {
+  background-color: #e8f4f8;
+  border-left: 4px solid #082b3f;
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.field-highlight.active {
+  background-color: #d4e8f0;
+  border-left-color: #0a3a52;
+}
+
+.has-highlight {
+  background-color: #e8f4f8 !important;
+  border-left: 3px solid #082b3f !important;
+}
+
+/* Message box styling for success states */
+.message.is-success {
+  background-color: #e8f4f8 !important;
+  border-left: 4px solid #082b3f !important;
+  color: #082b3f !important;
+}
+
+.message.is-success .message-header {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-success .message-body {
+  background-color: #e8f4f8 !important;
+  color: #082b3f !important;
+}
+
+/* Tag success styling */
+.tag.is-success {
+  background-color: #e8f4f8;
+  color: #082b3f;
+  font-weight: 600;
+  border-radius: 20px;
+}
+
+/* Button styling overrides */
+.button.is-primary,
+.button.is-info {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.button.is-primary:hover,
+.button.is-info:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-primary .icon,
+.button.is-info .icon {
+  color: white !important;
 }
 </style>

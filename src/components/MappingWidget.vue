@@ -1,5 +1,13 @@
 <template>
   <div class="mapping-widget">
+    <!-- Loading Overlay -->
+    <div v-if="isLoading" class="loading-overlay">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading mapping fields...</p>
+      </div>
+    </div>
+
     <p class="heading mb-3">Step 3: Draw Mapping Lines</p>
     <p class="mb-4">Click a field on the left, then click a required field on the right to draw a connecting line. Click a line to edit rules or remove the mapping.</p>
 
@@ -413,6 +421,8 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
+
 export default {
   name: 'MappingWidget',
   props: {
@@ -430,7 +440,8 @@ export default {
     },
     uploadedFormatData: {
       type: Object,
-      required: true
+      required: false,
+      default: () => ({})
     },
     fieldMappings: {
       type: Object,
@@ -453,12 +464,15 @@ export default {
       customRules: {},
       ruleConfig: {},
       ruleValidation: {},
-      ruleDefaults: {}
+      ruleDefaults: {},
+      isLoading: true
     }
   },
   mounted() {
     this.updateContainerSize()
     window.addEventListener('resize', this.updateContainerSize)
+    // Use a watcher to initialize lines when DOM is ready
+    this.waitForTargetFieldsAndInitialize()
   },
   beforeUnmount() {
     window.removeEventListener('resize', this.updateContainerSize)
@@ -487,7 +501,77 @@ export default {
         }
       })
     },
+    waitForTargetFieldsAndInitialize() {
+      // Poll for target field elements in the DOM
+      const maxAttempts = 50 // Try for up to 5 seconds (50 * 100ms)
+      let attempts = 0
+      
+      const checkInterval = setInterval(() => {
+        attempts++
+        const requiredFields = this.getRequiredTargetFields()
+        
+        if (requiredFields.length === 0) {
+          clearInterval(checkInterval)
+          this.isLoading = false
+          return
+        }
+        
+        // Check if all target field elements exist in DOM
+        let allFieldsPresent = true
+        for (const field of requiredFields) {
+          const element = this.$refs[`target-${field}`]?.[0]
+          if (!element || !element.offsetParent) { // offsetParent check ensures element is visible
+            allFieldsPresent = false
+            break
+          }
+        }
+        
+        if (allFieldsPresent) {
+          console.log(`✓ All ${requiredFields.length} target fields are ready in DOM`)
+          clearInterval(checkInterval)
+          this.$nextTick(() => {
+            setTimeout(() => {
+              this.initializeMappingLinesFromProps()
+              this.isLoading = false
+              console.log(`✓ Mapping lines initialized (${this.mappingLines.length} lines)`)
+            }, 100)
+          })
+        } else if (attempts >= maxAttempts) {
+          console.warn(`Failed to load all target fields after ${maxAttempts} attempts`)
+          clearInterval(checkInterval)
+          this.isLoading = false
+          this.initializeMappingLinesFromProps() // Try anyway
+        }
+      }, 100) // Check every 100ms
+    },
+    initializeMappingLinesFromProps() {
+      // Convert pre-configured fieldMappings into visible mappingLines
+      if (this.fieldMappings && Object.keys(this.fieldMappings).length > 0) {
+        Object.entries(this.fieldMappings).forEach(([sourceField, targetField]) => {
+          if (sourceField && targetField) {
+            this.drawMappingLine(sourceField, targetField)
+          }
+        })
+        console.log(`Initialized ${this.mappingLines.length} mapping lines from props`)
+      }
+    },
     getRequiredTargetFields() {
+      // Try to get structure from store first
+      const messageStructure = this.$store.getters['documents/getMessageStructure'](this.selectedTargetMessageType)
+      if (messageStructure) {
+        const fields = []
+        messageStructure.structure.segments.forEach(segment => {
+          segment.fields.forEach(field => {
+            // Consider fields in mandatory segments as required
+            if (segment.mandatory) {
+              fields.push(`${segment.tag}.${field.name}`)
+            }
+          })
+        })
+        return fields.sort()
+      }
+
+      // Fallback to messageTypes prop if no store structure
       const targetMessage = this.messageTypes.find(m => m.code === this.selectedTargetMessageType)
       if (!targetMessage) return []
 
@@ -595,6 +679,12 @@ export default {
               targetEl: !!targetEl,
               canvas: !!this.$refs.mappingCanvas
             })
+            // Retry after a delay if elements not found
+            if (!targetEl && !sourceEl) {
+              setTimeout(() => {
+                this.drawMappingLine(sourceField, targetField)
+              }, 200)
+            }
           }
         } catch (error) {
           console.error('Error drawing line:', error)
@@ -678,6 +768,45 @@ export default {
 </script>
 
 <style scoped>
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-spinner {
+  text-align: center;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-spinner p {
+  color: #667eea;
+  font-weight: 600;
+  margin: 0;
+}
+
 /* Line Drawing Widget Styles */
 .mapping-widget-container {
   display: grid;

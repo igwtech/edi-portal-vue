@@ -27,6 +27,36 @@ export default {
         code: 'CUSDEC',
         name: 'Customs Declaration',
         description: 'Customs clearance and declaration messages'
+      },
+      {
+        code: 'IFTMBC',
+        name: 'International Transport Multi-modal Booking Confirmation',
+        description: 'Booking confirmations and transport arrangements'
+      },
+      {
+        code: 'IFTMIN',
+        name: 'International Transport Multi-modal Instruction',
+        description: 'Transport instructions and routing information'
+      },
+      {
+        code: 'BAPLIE',
+        name: 'Container or Bulk Booking List',
+        description: 'Vessel booking position and stowage plans'
+      },
+      {
+        code: 'RECADV',
+        name: 'Receiving Advice',
+        description: 'Receiving and acceptance advice for goods'
+      },
+      {
+        code: 'ORDERS',
+        name: 'Purchase Order',
+        description: 'Purchase order and order line items'
+      },
+      {
+        code: 'DESADV',
+        name: 'Despatch Advice',
+        description: 'Despatch notice and goods shipment details'
       }
     ]
   },

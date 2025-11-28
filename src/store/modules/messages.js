@@ -5,187 +5,101 @@ const API_BASE = 'http://localhost:3001/api'
 export default {
   namespaced: true,
   state: {
-    messages: [
-      { 
-        id: "MSG001", 
-        partner: "Maersk", 
-        type: "COPARN", 
-        status: "Validated", 
-        sla: "Green",
-        timestamp: "2024-10-05T10:30:00Z",
-        channel: "FTP",
-        size: "2.5KB",
-        processingTime: "1.2s"
-      },
-      { 
-        id: "MSG002", 
-        partner: "CMA CGM", 
-        type: "CODECO", 
-        status: "Failed", 
-        sla: "Red",
-        timestamp: "2024-10-05T11:15:00Z",
-        channel: "API",
-        size: "3.1KB",
-        processingTime: "0.8s",
-        errors: [
-          { field: "containerNumber", message: "Invalid format" },
-          { field: "vesselCode", message: "Missing required field" }
-        ]
-      },
-      { 
-        id: "MSG003", 
-        partner: "MSC", 
-        type: "COARRI", 
-        status: "Processing", 
-        sla: "Amber",
-        timestamp: "2024-10-05T11:45:00Z",
-        channel: "Email",
-        size: "1.8KB",
-        processingTime: "2.1s"
-      },
-      { 
-        id: "MSG004", 
-        partner: "Hapag-Lloyd", 
-        type: "COPARN", 
-        status: "Validated", 
-        sla: "Green",
-        timestamp: "2024-10-05T12:00:00Z",
-        channel: "FTP",
-        size: "3.2KB",
-        processingTime: "0.9s"
-      },
-      { 
-        id: "MSG005", 
-        partner: "COSCO", 
-        type: "IFTMBC", 
-        status: "Validated", 
-        sla: "Green",
-        timestamp: "2024-10-05T12:15:00Z",
-        channel: "API",
-        size: "2.8KB",
-        processingTime: "1.5s"
-      },
-      { 
-        id: "MSG006", 
-        partner: "Yang Ming", 
-        type: "COARRI", 
-        status: "Failed", 
-        sla: "Red",
-        timestamp: "2024-10-05T12:30:00Z",
-        channel: "DB",
-        size: "4.1KB",
-        processingTime: "3.2s",
-        errors: [
-          { field: "vesselArrivalDate", message: "Date format invalid" }
-        ]
-      },
-      { 
-        id: "MSG007", 
-        partner: "ZIM", 
-        type: "CODECO", 
-        status: "Processing", 
-        sla: "Amber",
-        timestamp: "2024-10-05T12:45:00Z",
-        channel: "FTP",
-        size: "2.1KB",
-        processingTime: "1.8s"
-      },
-      { 
-        id: "MSG008", 
-        partner: "Maersk", 
-        type: "IFTMIN", 
-        status: "Validated", 
-        sla: "Green",
-        timestamp: "2024-10-05T13:00:00Z",
-        channel: "API",
-        size: "1.9KB",
-        processingTime: "0.7s"
-      },
-      { 
-        id: "MSG009", 
-        partner: "Evergreen", 
-        type: "CODECO", 
-        status: "Failed", 
-        sla: "Red",
-        timestamp: "2024-10-05T13:15:00Z",
-        channel: "Email",
-        size: "3.5KB",
-        processingTime: "4.1s",
-        errors: [
-          { field: "containerType", message: "Invalid container type code" },
-          { field: "terminalCode", message: "Unknown terminal identifier" }
-        ]
-      },
-      { 
-        id: "MSG010", 
-        partner: "MSC", 
-        type: "COPARN", 
-        status: "Processing", 
-        sla: "Amber",
-        timestamp: "2024-10-05T13:30:00Z",
-        channel: "FTP",
-        size: "2.7KB",
-        processingTime: "2.3s"
-      },
-      { 
-        id: "MSG011", 
-        partner: "COSCO", 
-        type: "COARRI", 
-        status: "Validated", 
-        sla: "Green",
-        timestamp: "2024-10-05T13:45:00Z",
-        channel: "API",
-        size: "3.0KB",
-        processingTime: "1.1s"
-      },
-      { 
-        id: "MSG012", 
-        partner: "Hapag-Lloyd", 
-        type: "IFTMBC", 
-        status: "Failed", 
-        sla: "Red",
-        timestamp: "2024-10-05T14:00:00Z",
-        channel: "DB",
-        size: "4.8KB",
-        processingTime: "5.2s",
-        errors: [
-          { field: "bookingReference", message: "Booking reference not found" }
-        ]
-      },
-      { 
-        id: "MSG013", 
-        partner: "Yang Ming", 
-        type: "COPARN", 
-        status: "Validated", 
-        sla: "Green",
-        timestamp: "2024-10-05T14:15:00Z",
-        channel: "FTP",
-        size: "2.4KB",
-        processingTime: "1.0s"
-      },
-      { 
-        id: "MSG014", 
-        partner: "ZIM", 
-        type: "COARRI", 
-        status: "Processing", 
-        sla: "Amber",
-        timestamp: "2024-10-05T14:30:00Z",
-        channel: "Email",
-        size: "3.3KB",
-        processingTime: "2.8s"
-      },
-      { 
-        id: "MSG015", 
-        partner: "Maersk", 
-        type: "CODECO", 
-        status: "Validated", 
-        sla: "Green",
-        timestamp: "2024-10-05T14:45:00Z",
-        channel: "API",
-        size: "1.7KB",
-        processingTime: "0.6s"
+    messages: (() => {
+      // Helper functions for mock data generation
+      const partners = [
+        // Major Container Lines (10)
+        'Maersk', 'MSC', 'CMA CGM', 'COSCO', 'Evergreen', 'Hapag-Lloyd', 'ONE', 'ZIM', 'Yang Ming', 'Seatrade',
+        // Secondary Carriers (8)
+        'AEX Shipping', 'Gulf Bridge', 'Horizon Lines', 'IRISL Group', 'K Line', 'KMTC', 'OOCL', 'Matson Navigation',
+        // Regional/Niche Carriers (7)
+        'Arkas Line', 'Sjem', 'Star Shipping', 'Sasco Shipping', 'Torm', 'Transpetro', 'United Arab Shipping',
+        // Port Operators (3)
+        'DP World', 'Hutchison Ports', 'PSA Singapore',
+        // Freight Forwarders (2)
+        'DHL Supply Chain', 'Kuehne+Nagel'
+      ]
+      
+      const messageTypes = ['COPARN', 'CODECO', 'COARRI', 'CUSDEC', 'IFTMBC', 'IFTMIN']
+      const channels = ['FTP', 'API', 'Email', 'DB']
+      const failures = [
+        { field: 'containerNumber', message: 'Invalid format' },
+        { field: 'vesselCode', message: 'Missing required field' },
+        { field: 'vesselArrivalDate', message: 'Date format invalid' },
+        { field: 'containerType', message: 'Invalid container type code' },
+        { field: 'terminalCode', message: 'Unknown terminal identifier' },
+        { field: 'bookingReference', message: 'Booking reference not found' },
+        { field: 'customsDeclaration', message: 'Customs document missing' },
+        { field: 'manifestNumber', message: 'Invalid manifest reference' },
+        { field: 'portOfOrigin', message: 'Port code not recognized' },
+        { field: 'portOfDestination', message: 'Invalid destination port' }
+      ]
+      
+      const messages = []
+      const baseDate = new Date('2025-11-21T00:00:00Z')
+      
+      // Generate 500+ messages across 7 days
+      for (let i = 0; i < 510; i++) {
+        const dayOffset = Math.floor(i / 73) // ~73 messages per day
+        const hourOffset = Math.floor((i % 73) * 24 / 73)
+        const minuteOffset = (i % 60) * 24
+        
+        const messageDate = new Date(baseDate)
+        messageDate.setDate(messageDate.getDate() + dayOffset)
+        messageDate.setHours(hourOffset, minuteOffset % 60, Math.floor(Math.random() * 60), 0)
+        
+        // Status distribution: 95% Validated, 3% Failed, 2% Processing
+        const statusRoll = Math.random()
+        const status = statusRoll < 0.95 ? 'Validated' : statusRoll < 0.98 ? 'Failed' : 'Processing'
+        const sla = status === 'Failed' ? 'Red' : status === 'Processing' ? 'Amber' : 'Green'
+        
+        // Message type distribution: COPARN (40%), COARRI (25%), CODECO (20%), IFTMBC (10%), others (5%)
+        const typeRoll = Math.random()
+        let messageType
+        if (typeRoll < 0.40) messageType = 'COPARN'
+        else if (typeRoll < 0.65) messageType = 'COARRI'
+        else if (typeRoll < 0.85) messageType = 'CODECO'
+        else if (typeRoll < 0.95) messageType = 'IFTMBC'
+        else messageType = messageTypes[Math.floor(Math.random() * messageTypes.length)]
+        
+        // Channel distribution: API (40%), FTP (35%), Email (15%), DB (10%)
+        const channelRoll = Math.random()
+        const channel = channelRoll < 0.40 ? 'API' : 
+                       channelRoll < 0.75 ? 'FTP' :
+                       channelRoll < 0.90 ? 'Email' : 'DB'
+        
+        // Processing time: 0.5-5.0 seconds with realistic distribution
+        const processingSeconds = 0.5 + Math.random() * 4.5
+        
+        // Size: 1.5-5.0 KB
+        const sizeKB = (1.5 + Math.random() * 3.5).toFixed(1)
+        
+        const message = {
+          id: `MSG${String(i + 1).padStart(4, '0')}`,
+          partner: partners[i % partners.length],
+          type: messageType,
+          status: status,
+          sla: sla,
+          timestamp: messageDate.toISOString(),
+          channel: channel,
+          size: `${sizeKB}KB`,
+          processingTime: `${processingSeconds.toFixed(1)}s`
+        }
+        
+        // Add errors for failed messages
+        if (status === 'Failed') {
+          const errorCount = 1 + Math.floor(Math.random() * 2)
+          message.errors = []
+          for (let j = 0; j < errorCount; j++) {
+            message.errors.push(failures[Math.floor(Math.random() * failures.length)])
+          }
+        }
+        
+        messages.push(message)
       }
-    ],
+      
+      return messages
+    })(),
     channels: [
       { id: 'FTP', name: 'FTP Upload', icon: 'server', color: 'is-info' },
       { id: 'API', name: 'REST API', icon: 'code', color: 'is-success' },
@@ -240,35 +154,95 @@ export default {
   },
   actions: {
     async fetchMessages({ commit, state }) {
-      // Mock API call - replace with real API
-      commit('SET_MESSAGES', state.messages)
-    },
-    async uploadMessage({ commit }, messageData) {
-      // Mock API call - replace with real API
-      commit('ADD_MESSAGE', messageData)
-      return { success: true, id: 'MSG' + Date.now() }
-    },
-    async reprocessMessage({ commit, state }, messageId) {
-      const message = state.messages.find(m => m.id === messageId)
-      if (message) {
-        const updatedMessage = { 
-          ...message, 
-          status: 'Processing',
-          timestamp: new Date().toISOString()
-        }
-        commit('UPDATE_MESSAGE', updatedMessage)
-        
-        // Simulate processing delay
-        setTimeout(() => {
-          commit('UPDATE_MESSAGE', { 
-            ...updatedMessage, 
-            status: Math.random() > 0.5 ? 'Validated' : 'Failed'
-          })
-        }, 2000)
-        
-        return { success: true }
+      try {
+        const response = await axios.get(`${API_BASE}/messages`)
+        // Transform the API response to match the UI expectations
+        const messages = response.data.map(msg => ({
+          id: msg.id,
+          partner: msg.partner || 'Unknown',
+          messageType: msg.messageType || msg.type || 'Unknown',
+          type: msg.messageType || msg.type || 'Unknown',
+          status: msg.status === 'validated' ? 'Validated' : 
+                  msg.status === 'failed' ? 'Failed' :
+                  msg.status === 'processing' ? 'Processing' : msg.status,
+          sla: msg.status === 'failed' ? 'Red' : 
+               msg.status === 'processing' ? 'Amber' : 'Green',
+          timestamp: msg.timestamp,
+          channel: msg.channel || 'API',
+          size: msg.size || '0 KB',
+          processingTime: msg.processingTime ? `${msg.processingTime}ms` : '0ms',
+          fileName: msg.fileName,
+          attemptCount: msg.attemptCount || 0,
+          createdAt: msg.createdAt || msg.timestamp,
+          updatedAt: msg.updatedAt || msg.timestamp,
+          nextRetryTime: msg.nextRetryTime,
+          logs: msg.logs || [],
+          auditTrail: msg.auditTrail || [],
+          errorTrace: msg.errorTrace,
+          errors: msg.validationErrors && msg.validationErrors.length > 0 ? 
+                  msg.validationErrors.map(e => ({
+                    field: e.failedFields ? e.failedFields.join(', ') : 'unknown',
+                    message: `${e.ruleName} (${e.severity}): ${e.description}`
+                  })) : [],
+          rawData: msg.rawContent,
+          transformedData: msg.transformedData
+        }))
+        commit('SET_MESSAGES', messages)
+        return { success: true, count: messages.length }
+      } catch (error) {
+        console.error('Error fetching messages:', error)
+        // Fallback to empty array if API fails
+        commit('SET_MESSAGES', [])
+        return { success: false, error: error.message }
       }
-      return { success: false }
+    },
+    async uploadMessage({ commit, dispatch }, messageData) {
+      try {
+        const response = await axios.post(`${API_BASE}/ingest`, {
+          content: messageData.content,
+          partner: messageData.partner,
+          channel: messageData.channel || 'API',
+          fileName: messageData.fileName
+        })
+        
+        // Fetch updated messages list
+        await dispatch('fetchMessages')
+        
+        return { 
+          success: response.data.success, 
+          id: response.data.messageId,
+          status: response.data.status,
+          errors: response.data.validationErrors
+        }
+      } catch (error) {
+        console.error('Error uploading message:', error)
+        return { success: false, error: error.message }
+      }
+    },
+    async reprocessMessage({ commit, dispatch, state }, messageId) {
+      try {
+        const message = state.messages.find(m => m.id === messageId)
+        if (!message) {
+          return { success: false, error: 'Message not found' }
+        }
+
+        // Update status to Processing
+        const updateResponse = await axios.patch(`${API_BASE}/messages/${messageId}`, {
+          status: 'Processing'
+        })
+
+        if (!updateResponse.data.success) {
+          throw new Error('Failed to update message status')
+        }
+
+        // Refresh messages list
+        await dispatch('fetchMessages')
+
+        return { success: true, message: updateResponse.data.message }
+      } catch (error) {
+        console.error('Error reprocessing message:', error)
+        return { success: false, error: error.message }
+      }
     },
     async validateMapping({ commit }, mappingData) {
       // Mock validation - replace with real API
@@ -337,6 +311,17 @@ export default {
         return { success: true }
       } catch (error) {
         console.error('Error downloading template:', error)
+        return { success: false, error: error.message }
+      }
+    },
+    async setFailureSimulation({ }, enabled) {
+      try {
+        const response = await axios.post(`${API_BASE}/failure-simulation`, {
+          enabled
+        })
+        return { success: true, enabled: response.data.failureSimulationEnabled }
+      } catch (error) {
+        console.error('Error setting failure simulation:', error)
         return { success: false, error: error.message }
       }
     }

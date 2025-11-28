@@ -10,7 +10,6 @@
     <div class="columns is-multiline">
       <div class="column is-12">
         <h1 class="title">System Integration & Message Delivery</h1>
-        <p class="subtitle">Configure how your mapped messages are delivered to OPUS, SCSS, ETP 3.0, or custom systems</p>
       </div>
     </div>
 
@@ -61,7 +60,7 @@
       </div>
 
       <div class="column is-6-tablet is-3-desktop">
-        <router-link to="/system-config-opus" class="card has-background-success-light">
+        <router-link to="/system-config-opus" class="card has-background-info-light">
           <div class="card-content has-text-centered">
             <p class="heading"><font-awesome-icon icon="cube" class="mr-2" />OPUS Configuration</p>
             <p class="is-size-7">Port operations, berths, vessels</p>
@@ -70,7 +69,7 @@
       </div>
 
       <div class="column is-6-tablet is-3-desktop">
-        <router-link to="/system-config-scss" class="card has-background-warning-light">
+        <router-link to="/system-config-scss" class="card has-background-info-light">
           <div class="card-content has-text-centered">
             <p class="heading"><font-awesome-icon icon="ship" class="mr-2" />SCSS Configuration</p>
             <p class="is-size-7">Container tracking, customs</p>
@@ -96,7 +95,7 @@
 
       <!-- OPUS -->
       <div class="column is-6">
-        <div class="card" :class="{ 'has-background-success-light': systemTargets.opus.enabled }">
+        <div class="card" :class="{ 'has-background-info-light': systemTargets.opus.enabled }">
           <div class="card-header">
             <p class="card-header-title">
               <font-awesome-icon icon="cube" class="mr-2" />
@@ -152,7 +151,7 @@
 
       <!-- SCSS -->
       <div class="column is-6">
-        <div class="card" :class="{ 'has-background-warning-light': systemTargets.scss.enabled }">
+        <div class="card" :class="{ 'has-background-info-light': systemTargets.scss.enabled }">
           <div class="card-header">
             <p class="card-header-title">
               <font-awesome-icon icon="ship" class="mr-2" />
@@ -208,7 +207,7 @@
 
       <!-- ETP 3.0 -->
       <div class="column is-6">
-        <div class="card" :class="{ 'has-background-danger-light': systemTargets.etp.enabled }">
+        <div class="card" :class="{ 'has-background-info-light': systemTargets.etp.enabled }">
           <div class="card-header">
             <p class="card-header-title">
               <font-awesome-icon icon="network-wired" class="mr-2" />
@@ -264,7 +263,7 @@
 
       <!-- Custom System -->
       <div class="column is-6">
-        <div class="card" :class="{ 'has-background-primary-light': systemTargets.custom.enabled }">
+        <div class="card" :class="{ 'has-background-info-light': systemTargets.custom.enabled }">
           <div class="card-header">
             <p class="card-header-title">
               <font-awesome-icon icon="puzzle-piece" class="mr-2" />
@@ -450,13 +449,13 @@
         </p>
       </header>
       <div class="card-content">
-        <div v-for="(result, system) in testResults" :key="system" class="box mb-3" :class="result.success ? 'has-background-success-light' : 'has-background-danger-light'">
+        <div v-for="(result, system) in testResults" :key="system" class="box mb-3" :class="result.success ? 'has-background-warning-light' : 'has-background-danger-light'">
           <div class="level">
             <div class="level-left">
               <div class="level-item">
                 <p>
                   <strong>{{ system.toUpperCase() }}</strong>
-                  <span v-if="result.success" class="tag is-success ml-2">✓ Connected</span>
+                  <span v-if="result.success" class="tag is-warning ml-2">✓ Connected</span>
                   <span v-else class="tag is-danger ml-2">✗ Failed</span>
                 </p>
               </div>
@@ -613,6 +612,69 @@ export default {
 </script>
 
 <style scoped>
+.button.is-success {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-success:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-success .icon {
+  color: white !important;
+}
+
+.button.is-info {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-info:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-info .icon {
+  color: white !important;
+}
+
+.tag.is-info {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-warning {
+  background-color: #ffdd57 !important;
+  border-color: #ffdd57 !important;
+  color: #363636 !important;
+}
+
+.button.is-warning:hover {
+  background-color: #ffd93d !important;
+  border-color: #ffd93d !important;
+}
+
+.button.is-warning .icon {
+  color: #363636 !important;
+}
+
+.tag.is-warning {
+  background-color: #ffdd57 !important;
+  color: #363636 !important;
+}
+
+.has-background-warning-light {
+  background-color: #fffbeb !important;
+}
+
+.has-background-info-light {
+  background-color: #e8f4f8 !important;
+}
+
 .system-integration {
   padding: 1.5rem;
 }

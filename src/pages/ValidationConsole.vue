@@ -17,38 +17,74 @@
     <!-- Real-time Validation Dashboard -->
     <div class="columns is-multiline mb-5">
       <div class="column is-3">
-        <div class="card kpi-card has-background-success-light">
-          <div class="card-content has-text-centered">
-            <p class="title is-3 has-text-success">{{ validationStats.passed }}</p>
-            <p class="subtitle is-6">Passed Validation</p>
-            <p class="is-size-7 has-text-grey">{{ validationStats.passRate }}% success rate</p>
+        <div class="card kpi-card gradient-blue-primary">
+          <div class="card-content">
+            <div class="media">
+              <div class="media-left">
+                <span class="icon is-large has-text-white">
+                  <font-awesome-icon icon="check-circle" size="2x" />
+                </span>
+              </div>
+              <div class="media-content">
+                <p class="title is-3 has-text-white mb-0">{{ validationStats.passed }}</p>
+                <p class="subtitle is-6 has-text-white-bis">Passed Validation</p>
+              </div>
+            </div>
+            <small class="has-text-white-bis">{{ validationStats.passRate }}% success rate</small>
           </div>
         </div>
       </div>
       <div class="column is-3">
-        <div class="card kpi-card has-background-danger-light">
-          <div class="card-content has-text-centered">
-            <p class="title is-3 has-text-danger">{{ validationStats.failed }}</p>
-            <p class="subtitle is-6">Validation Failures</p>
-            <p class="is-size-7 has-text-grey">{{ validationStats.errorQueue }} in error queue</p>
+        <div class="card kpi-card gradient-blue-secondary">
+          <div class="card-content">
+            <div class="media">
+              <div class="media-left">
+                <span class="icon is-large has-text-white">
+                  <font-awesome-icon icon="times-circle" size="2x" />
+                </span>
+              </div>
+              <div class="media-content">
+                <p class="title is-3 has-text-white mb-0">{{ validationStats.failed }}</p>
+                <p class="subtitle is-6 has-text-white-bis">Validation Failures</p>
+              </div>
+            </div>
+            <small class="has-text-white-bis">{{ validationStats.errorQueue }} in error queue</small>
           </div>
         </div>
       </div>
       <div class="column is-3">
-        <div class="card kpi-card has-background-warning-light">
-          <div class="card-content has-text-centered">
-            <p class="title is-3 has-text-warning">{{ validationStats.pending }}</p>
-            <p class="subtitle is-6">Pending Approval</p>
-            <p class="is-size-7 has-text-grey">Governance workflow</p>
+        <div class="card kpi-card gradient-yellow">
+          <div class="card-content">
+            <div class="media">
+              <div class="media-left">
+                <span class="icon is-large has-text-dark-blue">
+                  <font-awesome-icon icon="clock" size="2x" />
+                </span>
+              </div>
+              <div class="media-content">
+                <p class="title is-3 has-text-dark-blue mb-0">{{ validationStats.pending }}</p>
+                <p class="subtitle is-6 has-text-dark-blue-bis">Pending Approval</p>
+              </div>
+            </div>
+            <small class="has-text-dark-blue-bis">Governance workflow</small>
           </div>
         </div>
       </div>
       <div class="column is-3">
-        <div class="card kpi-card has-background-info-light">
-          <div class="card-content has-text-centered">
-            <p class="title is-3 has-text-info">{{ validationStats.avgProcessingTime }}ms</p>
-            <p class="subtitle is-6">Avg Processing</p>
-            <p class="is-size-7 has-text-grey">SLA: < 500ms</p>
+        <div class="card kpi-card gradient-blue-tertiary">
+          <div class="card-content">
+            <div class="media">
+              <div class="media-left">
+                <span class="icon is-large has-text-white">
+                  <font-awesome-icon icon="tachometer-alt" size="2x" />
+                </span>
+              </div>
+              <div class="media-content">
+                <p class="title is-3 has-text-white mb-0">{{ validationStats.avgProcessingTime }}ms</p>
+                <p class="subtitle is-6 has-text-white-bis">Avg Processing</p>
+              </div>
+            </div>
+            <small class="has-text-white-bis">SLA: < 500ms</small>
           </div>
         </div>
       </div>
@@ -56,8 +92,8 @@
 
     <!-- Validation Engines Status -->
     <div class="card mb-5">
-      <header class="card-header">
-        <p class="card-header-title">
+      <header class="card-header" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
+        <p class="card-header-title" style="color: #082b3f;">
           <font-awesome-icon icon="cogs" class="mr-2" />
           Validation Engines Status
         </p>
@@ -112,12 +148,48 @@
       </div>
     </div>
 
+    <!-- Main Content Section with Tabs -->
     <section class="section pt-0">
       <div class="container">
-        <!-- Real-time Validation Processing -->
+        <!-- Tab Navigation -->
         <div class="card mb-5">
-          <header class="card-header">
-            <p class="card-header-title">
+          <div class="card-content">
+            <div class="tabs is-boxed">
+              <ul>
+                <li :class="{ 'is-active': activeMainTab === 'overview' }">
+                  <a @click="activeMainTab = 'overview'">
+                    <span class="icon is-small"><font-awesome-icon icon="chart-line" /></span>
+                    <span>Overview</span>
+                  </a>
+                </li>
+                <li :class="{ 'is-active': activeMainTab === 'rules' }">
+                  <a @click="activeMainTab = 'rules'">
+                    <span class="icon is-small"><font-awesome-icon icon="shield-alt" /></span>
+                    <span>Validation Rules</span>
+                  </a>
+                </li>
+                <li :class="{ 'is-active': activeMainTab === 'governance' }">
+                  <a @click="activeMainTab = 'governance'">
+                    <span class="icon is-small"><font-awesome-icon icon="clipboard-list" /></span>
+                    <span>Governance</span>
+                  </a>
+                </li>
+                <li :class="{ 'is-active': activeMainTab === 'errors' }">
+                  <a @click="activeMainTab = 'errors'">
+                    <span class="icon is-small"><font-awesome-icon icon="exclamation-triangle" /></span>
+                    <span>Errors & Alerts</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overview Tab Content -->
+        <div v-show="activeMainTab === 'overview'">
+        <div class="card mb-5">
+          <header class="card-header" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
+            <p class="card-header-title" style="color: #082b3f;">
               <font-awesome-icon icon="check-double" class="mr-2" />
               Real-time Validation Processing
             </p>
@@ -181,212 +253,20 @@
             </div>
           </div>
         </div>
-
-        <!-- Validation Rules Management -->
-        <div class="card mb-5">
-          <header class="card-header">
-            <p class="card-header-title">
-              <font-awesome-icon icon="shield-alt" class="mr-2" />
-              Validation Rules & Business Logic
-            </p>
-            <div class="card-header-icon">
-              <button class="button is-small is-primary" @click="openRuleEditor">
-                <font-awesome-icon icon="plus" class="mr-1" />
-                Add Rule
-              </button>
-            </div>
-          </header>
-          <div class="card-content">
-            <div class="tabs">
-              <ul>
-                <li :class="{ 'is-active': activeRuleTab === 'schema' }">
-                  <a @click="activeRuleTab = 'schema'">Schema Validation</a>
-                </li>
-                <li :class="{ 'is-active': activeRuleTab === 'business' }">
-                  <a @click="activeRuleTab = 'business'">Business Rules</a>
-                </li>
-                <li :class="{ 'is-active': activeRuleTab === 'compliance' }">
-                  <a @click="activeRuleTab = 'compliance'">Compliance Checks</a>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Schema Validation Rules -->
-            <div v-show="activeRuleTab === 'schema'" class="tab-content">
-              <div class="table-container">
-                <table class="table is-fullwidth is-hoverable">
-                  <thead>
-                    <tr>
-                      <th>Standard</th>
-                      <th>Version</th>
-                      <th>MIG/Schema</th>
-                      <th>Status</th>
-                      <th>Messages Validated</th>
-                      <th>Error Rate</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="rule in schemaRules" :key="rule.id">
-                      <td><strong>{{ rule.standard }}</strong></td>
-                      <td>{{ rule.version }}</td>
-                      <td>{{ rule.schema }}</td>
-                      <td>
-                        <span class="badge" :class="getStatusClass(rule.status)">
-                          {{ rule.status }}
-                        </span>
-                      </td>
-                      <td>{{ rule.messagesValidated }}</td>
-                      <td>
-                        <span :class="rule.errorRate > 5 ? 'has-text-danger' : 'has-text-success'">
-                          {{ rule.errorRate }}%
-                        </span>
-                      </td>
-                      <td>
-                        <div class="buttons are-small">
-                          <button class="button is-light is-small" @click="editRule(rule.id)">
-                            <font-awesome-icon icon="edit" />
-                          </button>
-                          <button class="button is-light is-small" @click="testRule(rule.id)">
-                            <font-awesome-icon icon="vial" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Business Rules -->
-            <div v-show="activeRuleTab === 'business'" class="tab-content">
-              <div class="business-rules">
-                <div v-for="category in businessRuleCategories" :key="category.name" class="rule-category">
-                  <h5 class="title is-5">
-                    <font-awesome-icon :icon="category.icon" class="mr-2" />
-                    {{ category.name }}
-                  </h5>
-                  <div class="rule-items">
-                    <div v-for="rule in category.rules" :key="rule.id" class="rule-item">
-                      <div class="level">
-                        <div class="level-left">
-                          <div class="level-item">
-                            <div>
-                              <strong>{{ rule.name }}</strong>
-                              <br>
-                              <small class="has-text-grey">{{ rule.description }}</small>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="level-right">
-                          <div class="level-item">
-                            <span class="badge is-small" :class="rule.active ? 'is-success' : 'is-warning'">
-                              {{ rule.active ? 'Active' : 'Inactive' }}
-                            </span>
-                          </div>
-                          <div class="level-item">
-                            <div class="buttons are-small">
-                              <button class="button is-light is-small" @click="editBusinessRule(rule.id)">
-                                <font-awesome-icon icon="edit" />
-                              </button>
-                              <button class="button is-light is-small" @click="toggleRule(rule.id)">
-                                <font-awesome-icon :icon="rule.active ? 'toggle-on' : 'toggle-off'" />
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Compliance Checks -->
-            <div v-show="activeRuleTab === 'compliance'" class="tab-content">
-              <div class="compliance-dashboard">
-                <div class="columns">
-                  <div class="column is-8">
-                    <div class="table-container">
-                      <table class="table is-fullwidth is-hoverable">
-                        <thead>
-                          <tr>
-                            <th>Compliance Standard</th>
-                            <th>Requirement</th>
-                            <th>Implementation</th>
-                            <th>Status</th>
-                            <th>Last Audit</th>
-                            <th>Actions</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr v-for="compliance in complianceChecks" :key="compliance.id">
-                            <td><strong>{{ compliance.standard }}</strong></td>
-                            <td>{{ compliance.requirement }}</td>
-                            <td>{{ compliance.implementation }}</td>
-                            <td>
-                              <span class="badge" :class="getComplianceStatusClass(compliance.status)">
-                                {{ compliance.status }}
-                              </span>
-                            </td>
-                            <td>{{ formatDate(compliance.lastAudit) }}</td>
-                            <td>
-                              <div class="buttons are-small">
-                                <button class="button is-light is-small" @click="auditCompliance(compliance.id)">
-                                  <font-awesome-icon icon="clipboard-check" />
-                                </button>
-                                <button class="button is-light is-small" @click="viewComplianceDetails(compliance.id)">
-                                  <font-awesome-icon icon="eye" />
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                  <div class="column is-4">
-                    <div class="compliance-summary">
-                      <div class="card">
-                        <header class="card-header">
-                          <p class="card-header-title is-small">Compliance Overview</p>
-                        </header>
-                        <div class="card-content">
-                          <div class="compliance-metrics">
-                            <div v-for="metric in complianceMetrics" :key="metric.name" class="metric-item">
-                              <div class="level">
-                                <div class="level-left">
-                                  <div class="level-item">
-                                    <span class="is-size-7">{{ metric.name }}</span>
-                                  </div>
-                                </div>
-                                <div class="level-right">
-                                  <div class="level-item">
-                                    <span class="has-text-weight-bold" :class="getMetricClass(metric.value, metric.target)">
-                                      {{ metric.value }}{{ metric.unit }}
-                                    </span>
-                                  </div>
-                                </div>
-                              </div>
-                              <progress class="progress is-small" :class="getProgressClass(metric.value, metric.target)" 
-                                        :value="metric.value" :max="metric.target">
-                              </progress>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
+
+        <!-- Validation Rules Tab Content -->
+        <div v-show="activeMainTab === 'rules'">
+          <validation-rules-editor />
+        </div>
+
+        <!-- Governance Tab Content -->
+        <div v-show="activeMainTab === 'governance'">
 
         <!-- Governance Workflow -->
         <div class="card mb-5">
-          <header class="card-header">
-            <p class="card-header-title">
+          <header class="card-header" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
+            <p class="card-header-title" style="color: #082b3f;">
               <font-awesome-icon icon="clipboard-list" class="mr-2" />
               Governance Workflow & Approvals
             </p>
@@ -422,7 +302,7 @@
                             </small>
                             <br>
                             <div class="buttons are-small mt-2">
-                              <button class="button is-success is-small" @click="approveChange(approval.id)">
+                              <button class="button is-small" style="background: #082b3f; color: white; border-color: #082b3f;" @click="approveChange(approval.id)">
                                 <font-awesome-icon icon="check" class="mr-1" />
                                 Approve
                               </button>
@@ -455,18 +335,22 @@
             </div>
           </div>
         </div>
+        </div>
+
+        <!-- Errors & Alerts Tab Content -->
+        <div v-show="activeMainTab === 'errors'">
 
         <!-- Error Handling & Notification Queue -->
         <div class="card mb-5">
-          <header class="card-header">
-            <p class="card-header-title">
+          <header class="card-header" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
+            <p class="card-header-title" style="color: #082b3f;">
               <font-awesome-icon icon="exclamation-triangle" class="mr-2" />
               Error Handling & Notification Queue
             </p>
             <div class="card-header-icon">
               <div class="field has-addons">
                 <div class="control">
-                  <button class="button is-small is-warning" @click="retryAllErrors">
+                  <button class="button is-small" style="background: #082b3f; color: white; border-color: #082b3f;" @click="retryAllErrors">
                     <font-awesome-icon icon="redo" class="mr-1" />
                     Retry All
                   </button>
@@ -586,8 +470,8 @@
                 <div class="columns">
                   <div class="column is-6">
                     <div class="card">
-                      <header class="card-header">
-                        <p class="card-header-title is-small">SLA Performance</p>
+                      <header class="card-header" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
+                        <p class="card-header-title is-small" style="color: #082b3f;">SLA Performance</p>
                       </header>
                       <div class="card-content">
                         <div class="sla-metrics">
@@ -617,8 +501,8 @@
                   </div>
                   <div class="column is-6">
                     <div class="card">
-                      <header class="card-header">
-                        <p class="card-header-title is-small">SLA Alerts</p>
+                      <header class="card-header" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
+                        <p class="card-header-title is-small" style="color: #082b3f;">SLA Alerts</p>
                       </header>
                       <div class="card-content">
                         <div class="sla-alerts">
@@ -653,10 +537,10 @@
           </div>
         </div>
 
-        <!-- Messages Table -->
+        <!-- Messages Table - continues in Overview tab -->
         <div class="card">
-          <header class="card-header">
-            <p class="card-header-title">
+          <header class="card-header" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
+            <p class="card-header-title" style="color: #082b3f;">
               <font-awesome-icon icon="check-circle" class="mr-2" />
               Validation Results ({{ filteredMessages.length }} messages)
             </p>
@@ -736,6 +620,7 @@
             </nav>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -799,9 +684,13 @@
 
 <script>
 import { mapState } from 'vuex'
+import ValidationRulesEditor from '../components/ValidationRulesEditor.vue'
 
 export default {
   name: 'ValidationConsole',
+  components: {
+    ValidationRulesEditor
+  },
   data() {
     return {
       // Filter and display state
@@ -814,6 +703,7 @@ export default {
       currentPage: 1,
       itemsPerPage: 10,
       activeRuleTab: 'schema',
+      activeMainTab: 'overview',
       errorTab: 'current',
       realTimeFilter: 'all',
       autoRefresh: true,
@@ -1532,11 +1422,11 @@ export default {
     getStatusClass(status) {
       switch (status) {
         case 'Validated': 
-        case 'Green': return 'has-background-success has-text-white'
+        case 'Green': return 'has-text-white' 
         case 'Failed': 
         case 'Red': return 'has-background-danger has-text-white'
         case 'Processing': 
-        case 'Amber': return 'has-background-warning has-text-dark'
+        case 'Amber': return 'has-text-white'
         default: return 'has-background-light has-text-dark'
       }
     },
@@ -1559,6 +1449,239 @@ export default {
     
     goToPage(page) {
       this.currentPage = page
+    },
+
+    // Missing helper methods for validation stages
+    getStageStatus(message, stageId) {
+      if (message.currentStage > stageId) {
+        return 'is-success'
+      } else if (message.currentStage === stageId) {
+        return 'is-warning'
+      } else {
+        return 'is-light'
+      }
+    },
+
+    // Refresh engine status
+    refreshEngineStatus() {
+      this.isRefreshingEngines = true
+      setTimeout(() => {
+        this.isRefreshingEngines = false
+      }, 1500)
+    },
+
+    // Rule management methods
+    openRuleEditor() {
+      this.$store.dispatch('addNotification', {
+        type: 'info',
+        message: 'Opening rule editor...'
+      })
+    },
+
+    editRule(ruleId) {
+      const rule = this.schemaRules.find(r => r.id === ruleId)
+      if (rule) {
+        this.$store.dispatch('addNotification', {
+          type: 'info',
+          message: `Opening schema editor for ${rule.schema}`
+        })
+      }
+    },
+
+    testRule(ruleId) {
+      const rule = this.schemaRules.find(r => r.id === ruleId)
+      if (rule) {
+        this.$store.dispatch('addNotification', {
+          type: 'info',
+          message: `Testing rule: ${rule.schema}`
+        })
+      }
+    },
+
+    editBusinessRule(ruleId) {
+      this.$store.dispatch('addNotification', {
+        type: 'info',
+        message: 'Opening business rule editor...'
+      })
+    },
+
+    toggleRule(ruleId) {
+      for (let category of this.businessRuleCategories) {
+        const rule = category.rules.find(r => r.id === ruleId)
+        if (rule) {
+          rule.active = !rule.active
+          this.$store.dispatch('addNotification', {
+            type: 'info',
+            message: `Rule ${rule.active ? 'enabled' : 'disabled'}`
+          })
+          return
+        }
+      }
+    },
+
+    // Compliance methods
+    auditCompliance(complianceId) {
+      const compliance = this.complianceChecks.find(c => c.id === complianceId)
+      if (compliance) {
+        this.$store.dispatch('addNotification', {
+          type: 'info',
+          message: `Auditing ${compliance.standard}...`
+        })
+      }
+    },
+
+    viewComplianceDetails(complianceId) {
+      const compliance = this.complianceChecks.find(c => c.id === complianceId)
+      if (compliance) {
+        this.$store.dispatch('addNotification', {
+          type: 'info',
+          message: `Viewing details for ${compliance.standard}`
+        })
+      }
+    },
+
+    getComplianceStatusClass(status) {
+      switch (status) {
+        case 'Compliant': return 'is-success'
+        case 'Review Required': return 'is-danger'
+        case 'Pending': return 'is-warning'
+        default: return 'is-light'
+      }
+    },
+
+    getMetricClass(value, target) {
+      if (value >= target) return 'has-text-success'
+      if (value >= target * 0.9) return 'has-text-warning'
+      return 'has-text-danger'
+    },
+
+    getProgressClass(value, target) {
+      if (value >= target) return 'is-success'
+      if (value >= target * 0.9) return 'is-warning'
+      return 'is-danger'
+    },
+
+    // Approval methods
+    approveChange(approvalId) {
+      const approval = this.pendingApprovals.find(p => p.id === approvalId)
+      if (approval) {
+        this.pendingApprovals = this.pendingApprovals.filter(p => p.id !== approvalId)
+        this.$store.dispatch('addNotification', {
+          type: 'success',
+          message: `Approved: ${approval.title}`
+        })
+      }
+    },
+
+    rejectChange(approvalId) {
+      const approval = this.pendingApprovals.find(p => p.id === approvalId)
+      if (approval) {
+        this.pendingApprovals = this.pendingApprovals.filter(p => p.id !== approvalId)
+        this.$store.dispatch('addNotification', {
+          type: 'warning',
+          message: `Rejected: ${approval.title}`
+        })
+      }
+    },
+
+    viewApprovalDetails(approvalId) {
+      const approval = this.pendingApprovals.find(p => p.id === approvalId)
+      if (approval) {
+        this.$store.dispatch('addNotification', {
+          type: 'info',
+          message: `Viewing details for: ${approval.title}`
+        })
+      }
+    },
+
+    // Error handling methods
+    retryAllErrors() {
+      this.$store.dispatch('addNotification', {
+        type: 'info',
+        message: `Retrying ${this.currentErrors.length} errors...`
+      })
+    },
+
+    clearResolvedErrors() {
+      const initialCount = this.currentErrors.length
+      this.currentErrors = []
+      this.$store.dispatch('addNotification', {
+        type: 'success',
+        message: `Cleared ${initialCount} resolved errors`
+      })
+    },
+
+    viewErrorDetails(errorId) {
+      const error = this.currentErrors.find(e => e.id === errorId)
+      if (error) {
+        this.$store.dispatch('addNotification', {
+          type: 'info',
+          message: `Viewing details for error: ${error.messageId}`
+        })
+      }
+    },
+
+    notifyPartner(partner, messageId) {
+      this.$store.dispatch('addNotification', {
+        type: 'info',
+        message: `Sending notification to ${partner} about ${messageId}`
+      })
+    },
+
+    getErrorTypeClass(errorType) {
+      switch (errorType) {
+        case 'Schema Validation': return 'is-info'
+        case 'Business Rule': return 'is-warning'
+        case 'Field Length': return 'is-danger'
+        case 'Compliance': return 'is-dark'
+        default: return 'is-light'
+      }
+    },
+
+    getSLAStatusClass(status) {
+      switch (status) {
+        case 'Within SLA': return 'has-text-white' 
+        case 'At Risk': return 'has-text-white'
+        case 'Breached': return 'has-text-danger'
+        default: return 'has-text-grey'
+      }
+    },
+
+    // Notification methods
+    getNotificationStatusClass(status) {
+      switch (status) {
+        case 'Delivered': return 'is-success'
+        case 'Pending': return 'is-warning'
+        case 'Failed': return 'is-danger'
+        default: return 'is-light'
+      }
+    },
+
+    // SLA metrics and alerts
+    getSLAMetricClass(current, target) {
+      if (current >= target) return 'has-text-success'
+      if (current >= target * 0.8) return 'has-text-warning'
+      return 'has-text-danger'
+    },
+
+    getSLAProgressClass(current, target) {
+      if (current >= target) return 'is-success'
+      if (current >= target * 0.8) return 'is-warning'
+      return 'is-danger'
+    },
+
+    getAlertClass(severity) {
+      switch (severity) {
+        case 'critical': return 'is-danger'
+        case 'warning': return 'is-warning'
+        case 'info': return 'is-info'
+        default: return 'is-light'
+      }
+    },
+
+    // Format timestamp
+    formatTimestamp(timestamp) {
+      return new Date(timestamp).toLocaleString()
     }
   },
   
@@ -1572,6 +1695,59 @@ export default {
 </script>
 
 <style scoped>
+.button.is-success {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-success:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-success .icon {
+  color: white !important;
+}
+
+/* Gradient KPI Card Classes */
+.gradient-blue-primary {
+  background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);
+  color: white;
+}
+
+.gradient-blue-secondary {
+  background: linear-gradient(135deg, #0a3a52 0%, #082b3f 100%);
+  color: white;
+}
+
+.gradient-blue-tertiary {
+  background: linear-gradient(135deg, #0a3a52 0%, #0a1821 100%);
+  color: white;
+}
+
+.gradient-yellow {
+  background: linear-gradient(135deg, #ffdd57 0%, #ffd93d 100%);
+  color: #0a1821;
+}
+
+/* Text color utilities */
+.has-text-white-bis {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.has-text-dark-blue {
+  color: #0a1821;
+}
+
+.has-text-dark-blue-bis {
+  color: rgba(10, 24, 33, 0.7);
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
 .validation-console {
   padding: 1.5rem;
 }
@@ -1618,7 +1794,7 @@ export default {
 }
 
 .engine-card.status-green {
-  border-left-color: #23d160;
+  border-left-color: #082b3f;
 }
 
 .engine-card.status-amber {
@@ -1698,12 +1874,12 @@ export default {
 }
 
 .stage.active .stage-circle {
-  background: #3273dc;
+  background: #082b3f;
   color: white;
 }
 
 .stage.completed .stage-circle {
-  background: #23d160;
+  background: #082b3f;
   color: white;
 }
 
@@ -1929,7 +2105,7 @@ export default {
 }
 
 .progress-fill.success {
-  background: #23d160;
+  background: #082b3f;
 }
 
 .progress-fill.warning {
@@ -1999,7 +2175,7 @@ export default {
 }
 
 .compliance-status.compliant {
-  color: #23d160;
+  color: #082b3f;
 }
 
 .compliance-status.review-required {
@@ -2011,5 +2187,31 @@ export default {
 .pagination-next:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Badge styling for status indicators */
+.badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.badge.has-text-white {
+  background: #082b3f;
+  color: white;
+}
+
+/* Tab styling */
+.tabs.is-boxed li.is-active a {
+  background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);
+  color: white;
+  border-color: #082b3f;
+}
+
+.tabs.is-boxed li a:hover {
+  background: #f5f5f5;
+  color: #082b3f;
 }
 </style>

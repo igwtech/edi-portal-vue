@@ -10,7 +10,6 @@
     <div class="columns is-multiline">
       <div class="column is-12">
         <h1 class="title">Message Templates & Downloads</h1>
-        <p class="subtitle">Download standardized message templates to integrate with Westport's UN/EDIFACT message formats</p>
       </div>
     </div>
 
@@ -392,6 +391,93 @@ export default {
 <style scoped>
 .message-templates {
   padding: 2rem 1rem;
+}
+
+.message.is-info {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-header {
+  background-color: #082b3f !important;
+  color: white !important;
+}
+
+.message.is-info .message-body {
+  background-color: #0a3a52 !important;
+  color: white !important;
+}
+
+.message-template-card .icon.has-text-info {
+  color: #082b3f !important;
+}
+
+.button.is-info {
+  background-color: #0a1821 !important;
+  border-color: #0a1821 !important;
+  color: white !important;
+}
+
+.button.is-info:hover {
+  background-color: #0d2332 !important;
+  border-color: #0d2332 !important;
+}
+
+.button.is-info.is-light {
+  background-color: #0a1821 !important;
+  border-color: #0a1821 !important;
+  color: white !important;
+}
+
+.button.is-info.is-light:hover {
+  background-color: #0d2332 !important;
+}
+
+.button.is-warning {
+  background-color: #0a1821 !important;
+  border-color: #0a1821 !important;
+  color: white !important;
+}
+
+.button.is-warning.is-light {
+  background-color: #0a1821 !important;
+  border-color: #0a1821 !important;
+  color: white !important;
+}
+
+.button.is-warning.is-light:hover {
+  background-color: #0d2332 !important;
+}
+
+.button.is-danger {
+  background-color: #0a1821 !important;
+  border-color: #0a1821 !important;
+  color: white !important;
+}
+
+.button.is-danger.is-light {
+  background-color: #0a1821 !important;
+  border-color: #0a1821 !important;
+  color: white !important;
+}
+
+.button.is-danger.is-light:hover {
+  background-color: #0d2332 !important;
+}
+
+.button.is-primary {
+  background-color: #082b3f !important;
+  border-color: #082b3f !important;
+  color: white !important;
+}
+
+.button.is-primary:hover {
+  background-color: #0a3a52 !important;
+  border-color: #0a3a52 !important;
+}
+
+.button.is-primary .icon {
+  color: white !important;
 }
 
 .message-template-card {
