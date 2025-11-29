@@ -50,6 +50,386 @@ if (!fs.existsSync(logsDir)) {
 }
 
 // Email notification function
+const getNewRegistrationTemplate = (data) => {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; background: #ffffff; }
+        .header { background: linear-gradient(135deg, #0a1821 0%, #0a3954 100%); padding: 40px 20px; text-align: center; }
+        .header-logo { font-size: 24px; color: #ffffff; font-weight: bold; margin-bottom: 10px; }
+        .header-title { color: #ffffff; margin: 0; font-size: 28px; }
+        .content { padding: 40px; }
+        .section { margin-bottom: 30px; }
+        .section-title { color: #0a3954; font-size: 18px; font-weight: 600; margin-bottom: 15px; border-bottom: 2px solid #485fc7; padding-bottom: 10px; }
+        .info-box { background: #f8f9fa; padding: 15px; border-left: 4px solid #485fc7; margin: 10px 0; border-radius: 4px; }
+        .info-row { margin: 8px 0; }
+        .info-label { color: #0a3954; font-weight: 600; display: inline-block; width: 120px; }
+        .info-value { color: #555; }
+        .action-box { background: #e8f4f8; padding: 20px; border-radius: 6px; text-align: center; margin: 20px 0; }
+        .btn { background: #082b3f; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 4px; display: inline-block; font-weight: 600; }
+        .btn:hover { background: #0a3a52; }
+        .footer { background: #f5f5f5; padding: 20px; text-align: center; font-size: 12px; color: #666; border-top: 1px solid #ddd; }
+        .footer-text { margin: 5px 0; }
+        .message-tag { display: inline-block; background: #485fc7; color: white; padding: 4px 12px; border-radius: 20px; margin-right: 8px; margin-bottom: 8px; font-size: 12px; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <div class="header-logo">DespaQ</div>
+          <h1 class="header-title">Westport EDI Portal</h1>
+        </div>
+
+        <div class="content">
+          <div class="section">
+            <h2 style="color: #0a3954; margin-top: 0;">New Partner Registration Submitted</h2>
+            <p>A new trading partner has submitted a registration request that requires your review and approval.</p>
+          </div>
+
+          <div class="section">
+            <div class="section-title">📋 Company Information</div>
+            <div class="info-box">
+              <div class="info-row">
+                <span class="info-label">Company:</span>
+                <span class="info-value">${data.companyName}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value">${data.companyEmail || 'N/A'}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Phone:</span>
+                <span class="info-value">${data.companyPhone || 'N/A'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">👤 Contact Information</div>
+            <div class="info-box">
+              <div class="info-row">
+                <span class="info-label">Name:</span>
+                <span class="info-value">${data.contactName}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value">${data.contactEmail}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Phone:</span>
+                <span class="info-value">${data.contactPhone || 'N/A'}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Title:</span>
+                <span class="info-value">${data.jobTitle || 'N/A'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">📦 Requested Message Types</div>
+            <div class="info-box">
+              ${(data.selectedMessageTypes || []).map(type => `<span class="message-tag">${type}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="action-box">
+            <p style="margin-top: 0; color: #0a3954; font-weight: 600;">⚡ Action Required</p>
+            <p>Please review this registration in the admin panel and approve or reject the request.</p>
+            <a href="https://westport-dev.despaq.com/admin-approvals" class="btn">Review Registration</a>
+          </div>
+
+          <div class="section">
+            <p style="color: #666; font-size: 14px; margin: 0;">
+              <strong>Submission Time:</strong> ${new Date(data.submittedAt || Date.now()).toLocaleString()}<br>
+              <strong>Status:</strong> <span style="color: #ff6b3d; font-weight: 600;">Pending Approval</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="footer-text"><strong>Westport EDI Portal</strong></div>
+          <div class="footer-text">For support, contact <a href="mailto:aaron@despq.com" style="color: #485fc7; text-decoration: none;">aaron@despq.com</a></div>
+          <div class="footer-text">© 2024 DespaQ. All rights reserved.</div>
+        </div>
+      </div>
+    </body>
+    </html>
+  `
+}
+
+const getApprovalConfirmedTemplate = (data) => {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; background: #ffffff; }
+        .header { background: linear-gradient(135deg, #0a1821 0%, #0a3954 100%); padding: 40px 20px; text-align: center; }
+        .header-logo { font-size: 24px; color: #ffffff; font-weight: bold; margin-bottom: 10px; }
+        .header-title { color: #ffffff; margin: 0; font-size: 28px; }
+        .success-badge { background: #48c774; color: white; padding: 15px 20px; border-radius: 6px; text-align: center; margin: 20px 0; font-weight: 600; font-size: 16px; }
+        .content { padding: 40px; }
+        .section { margin-bottom: 30px; }
+        .section-title { color: #0a3954; font-size: 18px; font-weight: 600; margin-bottom: 15px; border-bottom: 2px solid #48c774; padding-bottom: 10px; }
+        .info-box { background: #f0fdf4; padding: 15px; border-left: 4px solid #48c774; margin: 10px 0; border-radius: 4px; }
+        .info-row { margin: 8px 0; }
+        .info-label { color: #0a3954; font-weight: 600; display: inline-block; width: 140px; }
+        .info-value { color: #555; }
+        .action-box { background: #e8f4f8; padding: 25px; border-radius: 6px; text-align: center; margin: 25px 0; }
+        .btn { background: #082b3f; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 4px; display: inline-block; font-weight: 600; margin: 10px 5px; }
+        .btn:hover { background: #0a3a52; }
+        .next-steps { background: #f8f9fa; padding: 20px; border-radius: 6px; }
+        .step { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #ddd; }
+        .step:last-child { border-bottom: none; }
+        .step-number { display: inline-block; background: #485fc7; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-weight: bold; margin-right: 10px; }
+        .step-text { display: inline-block; vertical-align: middle; }
+        .footer { background: #f5f5f5; padding: 20px; text-align: center; font-size: 12px; color: #666; border-top: 1px solid #ddd; }
+        .footer-text { margin: 5px 0; }
+        .message-tag { display: inline-block; background: #48c774; color: white; padding: 4px 12px; border-radius: 20px; margin-right: 8px; margin-bottom: 8px; font-size: 12px; }
+        .feature-list { list-style: none; padding: 0; margin: 15px 0; }
+        .feature-list li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .feature-list li:before { content: "✓"; position: absolute; left: 0; color: #48c774; font-weight: bold; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <div class="header-logo">DespaQ</div>
+          <h1 class="header-title">Westport EDI Portal</h1>
+        </div>
+
+        <div class="success-badge">
+          ✓ Your Registration Has Been Approved!
+        </div>
+
+        <div class="content">
+          <div class="section">
+            <h2 style="color: #0a3954; margin-top: 0;">Welcome to the Westport EDI Portal</h2>
+            <p>Your account has been successfully activated. You can now access the portal and begin your UAT journey.</p>
+          </div>
+
+          <div class="section">
+            <div class="section-title">👋 Account Details</div>
+            <div class="info-box">
+              <div class="info-row">
+                <span class="info-label">Company:</span>
+                <span class="info-value">${data.companyName}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Contact Email:</span>
+                <span class="info-value">${data.contactEmail}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Account Status:</span>
+                <span class="info-value" style="color: #48c774; font-weight: 600;">✓ Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">📦 Approved Message Types</div>
+            <div class="info-box">
+              ${(data.approvedMessageTypes || []).map(type => `<span class="message-tag">${type}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="action-box">
+            <p style="margin-top: 0; color: #0a3954; font-weight: 600; font-size: 16px;">Get Started</p>
+            <p>Access your dashboard to review documentation and start testing your integrations.</p>
+            <a href="https://westport-dev.despaq.com/login" class="btn">Login to Portal</a>
+            <a href="https://westport-dev.despaq.com/documentation" class="btn" style="background: #485fc7;">View Documentation</a>
+          </div>
+
+          <div class="section">
+            <div class="section-title">📚 Next Steps</div>
+            <div class="next-steps">
+              <div class="step">
+                <span class="step-number">1</span>
+                <span class="step-text"><strong>Review Documentation</strong> - Access guides and integration specifications</span>
+              </div>
+              <div class="step">
+                <span class="step-number">2</span>
+                <span class="step-text"><strong>Run UAT Tests</strong> - Test your message types in our sandbox environment</span>
+              </div>
+              <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-text"><strong>Complete Verification</strong> - Verify all message types are working correctly</span>
+              </div>
+              <div class="step">
+                <span class="step-number">4</span>
+                <span class="step-text"><strong>Request Go-Live</strong> - Submit your request to move to production</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 style="color: #0a3954; margin-top: 0;">Your Account Includes:</h3>
+            <ul class="feature-list">
+              <li>Access to UAT environment with full sandbox capabilities</li>
+              <li>Integration templates for all approved message types</li>
+              <li>Detailed technical documentation and mapping guides</li>
+              <li>Access to support team for integration assistance</li>
+              <li>Real-time validation and error reporting tools</li>
+            </ul>
+          </div>
+
+          <div class="section" style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
+            <h3 style="color: #0a3954; margin-top: 0;">📞 Need Help?</h3>
+            <p>Our integration team is here to assist you throughout your UAT journey.</p>
+            <ul class="feature-list">
+              <li><strong>Email:</strong> <a href="mailto:aaron@despq.com" style="color: #485fc7; text-decoration: none;">aaron@despq.com</a></li>
+              <li><strong>Technical Support:</strong> Available Monday-Friday, 9 AM - 5 PM EST</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <p style="color: #666; font-size: 14px; margin: 0;">
+              <strong>Approval Date:</strong> ${new Date().toLocaleString()}<br>
+              <strong>Account Status:</strong> <span style="color: #48c774; font-weight: 600;">✓ Ready for Testing</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="footer-text"><strong>Westport EDI Portal</strong></div>
+          <div class="footer-text">For support, contact <a href="mailto:aaron@despq.com" style="color: #485fc7; text-decoration: none;">aaron@despq.com</a></div>
+          <div class="footer-text">© 2024 DespaQ. All rights reserved.</div>
+        </div>
+      </div>
+    </body>
+    </html>
+  `
+}
+
+const getRejectionNoticeTemplate = (data) => {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; background: #ffffff; }
+        .header { background: linear-gradient(135deg, #0a1821 0%, #0a3954 100%); padding: 40px 20px; text-align: center; }
+        .header-logo { font-size: 24px; color: #ffffff; font-weight: bold; margin-bottom: 10px; }
+        .header-title { color: #ffffff; margin: 0; font-size: 28px; }
+        .alert-badge { background: #ffb700; color: #333; padding: 15px 20px; border-radius: 6px; text-align: center; margin: 20px 0; font-weight: 600; font-size: 16px; }
+        .content { padding: 40px; }
+        .section { margin-bottom: 30px; }
+        .section-title { color: #0a3954; font-size: 18px; font-weight: 600; margin-bottom: 15px; border-bottom: 2px solid #ffb700; padding-bottom: 10px; }
+        .info-box { background: #fffbf0; padding: 15px; border-left: 4px solid #ffb700; margin: 10px 0; border-radius: 4px; }
+        .info-row { margin: 8px 0; }
+        .info-label { color: #0a3954; font-weight: 600; display: inline-block; width: 140px; }
+        .info-value { color: #555; }
+        .reason-box { background: #fff3cd; padding: 20px; border-radius: 6px; border-left: 4px solid #ff6b3d; margin: 20px 0; }
+        .action-box { background: #e8f4f8; padding: 25px; border-radius: 6px; text-align: center; margin: 25px 0; }
+        .btn { background: #082b3f; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 4px; display: inline-block; font-weight: 600; margin: 10px 5px; }
+        .btn:hover { background: #0a3a52; }
+        .footer { background: #f5f5f5; padding: 20px; text-align: center; font-size: 12px; color: #666; border-top: 1px solid #ddd; }
+        .footer-text { margin: 5px 0; }
+        .feature-list { list-style: none; padding: 0; margin: 15px 0; }
+        .feature-list li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .feature-list li:before { content: "•"; position: absolute; left: 0; color: #485fc7; font-weight: bold; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <div class="header-logo">DespaQ</div>
+          <h1 class="header-title">Westport EDI Portal</h1>
+        </div>
+
+        <div class="alert-badge">
+          📋 Registration Review Update
+        </div>
+
+        <div class="content">
+          <div class="section">
+            <h2 style="color: #0a3954; margin-top: 0;">Registration Status Update</h2>
+            <p>Thank you for your interest in the Westport EDI Portal. After careful review of your registration application, we are unable to approve it at this time.</p>
+          </div>
+
+          <div class="section">
+            <div class="section-title">📌 Application Details</div>
+            <div class="info-box">
+              <div class="info-row">
+                <span class="info-label">Company:</span>
+                <span class="info-value">${data.companyName}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Contact Email:</span>
+                <span class="info-value">${data.contactEmail}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Status:</span>
+                <span class="info-value" style="color: #ff6b3d; font-weight: 600;">Not Approved</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">⚠️ Reason for Review</div>
+            <div class="reason-box">
+              <p style="margin: 0; line-height: 1.8;">${data.rejectionReason || 'The application did not meet our current requirements.'}</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 style="color: #0a3954; margin-top: 0;">What Happens Next?</h3>
+            <ul class="feature-list">
+              <li>Review the reason for the decision carefully</li>
+              <li>Address any identified issues or requirements</li>
+              <li>Resubmit your application when ready</li>
+              <li>Our team will review within 24-48 hours</li>
+            </ul>
+          </div>
+
+          <div class="action-box">
+            <p style="margin-top: 0; color: #0a3954; font-weight: 600;">Next Steps</p>
+            <p>We encourage you to address the feedback and resubmit your application. Our team is here to help you succeed.</p>
+            <a href="https://westport-dev.despaq.com/registration" class="btn">Resubmit Application</a>
+            <a href="https://westport-dev.despaq.com" class="btn" style="background: #485fc7;">Back to Home</a>
+          </div>
+
+          <div class="section" style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
+            <h3 style="color: #0a3954; margin-top: 0;">📞 Have Questions?</h3>
+            <p>Please don't hesitate to reach out to our team. We're happy to discuss your application and provide guidance on how to address the feedback.</p>
+            <p style="margin: 10px 0;">
+              <strong>Email:</strong> <a href="mailto:aaron@despq.com" style="color: #485fc7; text-decoration: none;">aaron@despq.com</a><br>
+              <strong>Response Time:</strong> Usually within 24 hours
+            </p>
+          </div>
+
+          <div class="section">
+            <p style="color: #666; font-size: 14px; margin: 0;">
+              <strong>Review Date:</strong> ${new Date().toLocaleString()}<br>
+              <strong>Application Status:</strong> <span style="color: #ff6b3d; font-weight: 600;">Under Review (Resubmit Requested)</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="footer-text"><strong>Westport EDI Portal</strong></div>
+          <div class="footer-text">For support, contact <a href="mailto:aaron@despq.com" style="color: #485fc7; text-decoration: none;">aaron@despq.com</a></div>
+          <div class="footer-text">© 2024 DespaQ. All rights reserved.</div>
+        </div>
+      </div>
+    </body>
+    </html>
+  `
+}
+
+// Email notification function
 const sendEmailNotification = async (type, data) => {
   const timestamp = new Date().toISOString()
   const emailLog = {
@@ -74,32 +454,14 @@ const sendEmailNotification = async (type, data) => {
   let htmlContent = ''
   
   if (type === 'new_registration') {
-    subject = `New Partner Registration: ${data.companyName}`
-    htmlContent = `
-      <h2>New Partner Registration Submitted</h2>
-      <p><strong>Company:</strong> ${data.companyName}</p>
-      <p><strong>Contact:</strong> ${data.contactName}</p>
-      <p><strong>Email:</strong> ${data.contactEmail}</p>
-      <p><strong>Message Types:</strong> ${data.selectedMessageTypes.join(', ')}</p>
-      <p>Action Required: Please review and approve/reject this registration in the admin panel.</p>
-    `
+    subject = `New Partner Registration Submitted - Westport EDI Portal`
+    htmlContent = getNewRegistrationTemplate(data)
   } else if (type === 'approval_confirmed') {
-    subject = `Partner Registration Approved: ${data.companyName}`
-    htmlContent = `
-      <h2>Partner Registration Approved</h2>
-      <p><strong>Company:</strong> ${data.companyName}</p>
-      <p><strong>Contact Email:</strong> ${data.contactEmail}</p>
-      <p><strong>Approved Message Types:</strong> ${data.approvedMessageTypes.join(', ')}</p>
-      <p>The partner has been activated in the system.</p>
-    `
+    subject = `Welcome! Your Account is Ready - Westport EDI Portal`
+    htmlContent = getApprovalConfirmedTemplate(data)
   } else if (type === 'rejection_notice') {
-    subject = `Partner Registration Rejected: ${data.companyName}`
-    htmlContent = `
-      <h2>Partner Registration Rejected</h2>
-      <p><strong>Company:</strong> ${data.companyName}</p>
-      <p><strong>Contact Email:</strong> ${data.contactEmail}</p>
-      <p><strong>Reason:</strong> ${data.rejectionReason}</p>
-    `
+    subject = `Registration Review Update - Westport EDI Portal`
+    htmlContent = getRejectionNoticeTemplate(data)
   }
   
   // Send email

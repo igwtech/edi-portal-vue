@@ -84,5 +84,60 @@
       "contactEmail": "john@emailtest.com",
       "approvedMessageTypes": []
     }
+  },
+  {
+    "timestamp": "2025-11-28T05:58:48.554Z",
+    "type": "new_registration",
+    "to": "aaron@despaq.com",
+    "data": {
+      "companyName": "Test Corporation Ltd",
+      "contactEmail": "john.smith@testcorp.com",
+      "contactName": "John Smith",
+      "selectedMessageTypes": [
+        "COPARN",
+        "COARRI",
+        "CODECO"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-28T05:58:56.170Z",
+    "type": "new_registration",
+    "to": "aaron@despaq.com",
+    "data": {
+      "companyName": "Test Corporation Ltd",
+      "contactEmail": "john.smith@testcorp.com",
+      "contactName": "John Smith",
+      "selectedMessageTypes": [
+        "COPARN",
+        "COARRI",
+        "CODECO"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-28T05:59:21.345Z",
+    "type": "new_registration",
+    "to": "aaron@despaq.com",
+    "data": {
+      "companyName": "Test Corporation Ltd",
+      "contactEmail": "john.smith@testcorp.com",
+      "contactName": "John Smith",
+      "selectedMessageTypes": [
+        "COPARN",
+        "COARRI",
+        "CODECO"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-28T07:29:31.565Z",
+    "type": "approval_confirmed",
+    "to": "aaron@despaq.com",
+    "data": {
+      "companyName": "Test Company",
+      "contactEmail": "john@test.com",
+      "approvedMessageTypes": []
+    }
   }
 ]

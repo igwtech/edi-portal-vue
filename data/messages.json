@@ -3402,5 +3402,132 @@
     "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS",
     "timestamp": "2025-11-28T05:21:54.447Z",
     "size": "0.02 KB"
+  },
+  {
+    "id": "MSG-1764309253513",
+    "partner": "MAERSK",
+    "messageType": "COPARN",
+    "channel": "REST API",
+    "fileName": "COPARN_20250201.txt",
+    "status": "failed",
+    "validationErrors": [
+      {
+        "ruleId": "container-info-required",
+        "ruleName": "Container Information Required",
+        "description": "Container details (number, type, weight) must be present",
+        "severity": "critical",
+        "failedFields": [
+          "containerNumber",
+          "containerType",
+          "grossWeight"
+        ],
+        "timestamp": "2025-11-28T05:54:13.514Z"
+      },
+      {
+        "ruleId": "date-format-iso8601",
+        "ruleName": "Date Format ISO 8601",
+        "description": "All dates must follow ISO 8601 format (YYYY-MM-DD)",
+        "severity": "high",
+        "failedFields": [
+          "creationDate",
+          "vesselArrivalDate"
+        ],
+        "timestamp": "2025-11-28T05:54:13.514Z"
+      },
+      {
+        "ruleId": "scn-exists",
+        "ruleName": "SCN Existence Check",
+        "description": "Service Contract Number must exist in Westport systems",
+        "severity": "medium",
+        "failedFields": [
+          "scn"
+        ],
+        "timestamp": "2025-11-28T05:54:13.514Z"
+      },
+      {
+        "ruleId": "container-type-valid",
+        "ruleName": "Container Type Validation",
+        "description": "Container type must be in approved list",
+        "severity": "high",
+        "failedFields": [
+          "containerType"
+        ],
+        "timestamp": "2025-11-28T05:54:13.514Z"
+      }
+    ],
+    "failedFields": [
+      "containerNumber",
+      "containerType",
+      "grossWeight",
+      "creationDate",
+      "vesselArrivalDate",
+      "scn",
+      "containerType"
+    ],
+    "criticalFieldsMissing": [
+      "containerNumber",
+      "containerType",
+      "grossWeight"
+    ],
+    "transformedData": {
+      "messageType": "COPARN",
+      "processingTimestamp": "2025-11-28T05:54:13.514Z",
+      "status": "pending",
+      "validationErrors": [],
+      "transformedData": {},
+      "containerInfo": {
+        "containerNumber": null,
+        "containerType": null,
+        "grossWeight": "30450",
+        "available": false
+      },
+      "vesselInfo": {
+        "vesselName": "VSL2025",
+        "vesselCode": "172",
+        "available": true
+      },
+      "partiesInfo": {
+        "count": 6,
+        "parties": [
+          "MS",
+          "CF",
+          "CY",
+          "CS",
+          "SH",
+          "CN"
+        ],
+        "available": true
+      },
+      "locationsInfo": {
+        "count": 5,
+        "locations": [
+          {
+            "qualifier": "9",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "11",
+            "code": "SGSIN"
+          },
+          {
+            "qualifier": "7",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "165",
+            "code": "MYPKG"
+          },
+          {
+            "qualifier": "147",
+            "code": "MYPKG"
+          }
+        ],
+        "available": true
+      }
+    },
+    "rawContent": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'UNH+000000001+COPARN:D:95B:UN:SMDG20'BGM+11+COPARN240201001+9'DTM+137:202502010830:203'TDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'NAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'NAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'NAD+CY+WSTCY1:160:86++WESTPORTS CY1+PORT KLANG+++MY'NAD+CS+MYSIN:160:86++MAERSK SINGAPORE+SINGAPORE+++SG'RFF+BN:BK20250201001'RFF+VON:VSL2025'LOC+9+MYPKG:139:6'LOC+11+SGSIN:139:6'LOC+7+MYPKG:139:6'DTM+133:202502030600:203'EQD+CN+MSKU1234567+45G1:102:5++2'MEA+AAE+VGM+KGM:30450'HAN+AAE+IMDG+3'FTX+HAN+++DANGEROUS GOODS – CLASS 3, UN1203 GASOLINE'TMP+2+0020:CEL'LOC+165+MYPKG:139:6'LOC+147+MYPKG:139:6'DOC+712+DRF-20250201-001'NAD+SH+MAEU:172:20++MAERSK LINE (SHIPPER)+SINGAPORE+++SG'NAD+CN+SML:172:20++SUN MARINE LOGISTICS+SHAH ALAM+++MY'CTA+IC+:ALAN TAN'COM+alan.tan@sunmarine.com:EM'CNT+16:1'UNT+23+000000001'UNZ+1+00000012345678'",
+    "timestamp": "2025-11-28T05:54:13.514Z",
+    "processingTime": 0,
+    "size": "0.92 KB"
   }
 ]

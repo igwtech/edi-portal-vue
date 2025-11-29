@@ -170,5 +170,102 @@
         "user": "System"
       }
     ]
+  },
+  {
+    "id": 7,
+    "name": "Test Company",
+    "status": "Active",
+    "registrationDate": "2025-11-28T07:29:31.565Z",
+    "contactEmail": "john@test.com",
+    "contactPhone": "1234567",
+    "messageTypes": [],
+    "approvalDate": "2025-11-28T07:29:31.565Z"
+  },
+  {
+    "id": 1764314973654,
+    "name": "Test Company",
+    "status": "Active",
+    "contactName": "John Doe",
+    "contactEmail": "john@test.com",
+    "accessRole": "Standard",
+    "subscriptions": [
+      {
+        "messageType": "CODECO",
+        "status": "Active",
+        "dateSubscribed": "2025-11-28T07:29:33.740Z"
+      }
+    ],
+    "uatProgress": {
+      "completed": 0,
+      "required": 2,
+      "percentage": 0
+    },
+    "goLiveStatus": "Not Started",
+    "dateRegistered": "2025-11-28T07:29:33.654Z",
+    "auditTrail": [
+      {
+        "action": "Partner created",
+        "timestamp": "2025-11-28T07:29:33.654Z",
+        "user": "System"
+      }
+    ]
+  },
+  {
+    "id": 1764314973706,
+    "name": "Test Company",
+    "contactName": "John Doe",
+    "contactEmail": "john@test.com",
+    "contactPhone": "1234567",
+    "subscriptions": [
+      {
+        "messageType": "CODECO",
+        "status": "Active",
+        "dateSubscribed": "2025-11-28T07:29:33.796Z"
+      }
+    ],
+    "status": "Active",
+    "dateRegistered": "2025-11-28T07:29:33.706Z",
+    "uatProgress": {
+      "completed": 0,
+      "required": 2,
+      "percentage": 0
+    },
+    "goLiveStatus": "Not Started",
+    "auditTrail": [
+      {
+        "action": "Partner created",
+        "timestamp": "2025-11-28T07:29:33.706Z",
+        "user": "System"
+      }
+    ]
+  },
+  {
+    "id": 1764314974366,
+    "name": "Test Company",
+    "status": "Active",
+    "contactName": "John Doe",
+    "contactEmail": "john@test.com",
+    "accessRole": "Standard",
+    "subscriptions": [
+      {
+        "messageType": "CODECO",
+        "status": "Active",
+        "dateSubscribed": "2025-11-28T07:29:34.452Z"
+      }
+    ],
+    "uatProgress": {
+      "completed": 0,
+      "required": 2,
+      "percentage": 0
+    },
+    "goLiveStatus": "Not Started",
+    "dateRegistered": "2025-11-28T07:29:34.366Z",
+    "auditTrail": [
+      {
+        "action": "Partner created",
+        "timestamp": "2025-11-28T07:29:34.366Z",
+        "user": "System"
+      }
+    ]
   }
 ]
