@@ -1,4 +1,4 @@
-# Email Template Improvements - Westport EDI Portal
+# Email Template Improvements - Wdlnds EDI Portal
 
 ## Overview
 Enhanced the partner registration and approval email templates with professional branding, improved visual hierarchy, and better user experience.
@@ -84,12 +84,12 @@ Enhanced the partner registration and approval email templates with professional
 ## Email Types Enhanced
 
 ### Subject Lines
-- New Registration: `New Partner Registration Submitted - Westport EDI Portal`
-- Approval: `Welcome! Your Account is Ready - Westport EDI Portal`
-- Rejection: `Registration Review Update - Westport EDI Portal`
+- New Registration: `New Partner Registration Submitted - Wdlnds EDI Portal`
+- Approval: `Welcome! Your Account is Ready - Wdlnds EDI Portal`
+- Rejection: `Registration Review Update - Wdlnds EDI Portal`
 
 ## Implementation
-All changes are in `/home/ubuntu/WestportDev/server.js`:
+All changes are in `/home/ubuntu/WdlndsDev/server.js`:
 - `getNewRegistrationTemplate(data)` - Lines 53-165
 - `getApprovalConfirmedTemplate(data)` - Lines 166-339
 - `getRejectionNoticeTemplate(data)` - Lines 340-455

@@ -54,7 +54,7 @@
       {
         "id": "scn-exists",
         "name": "SCN Existence Check",
-        "description": "Service Contract Number must exist in Westport systems",
+        "description": "Service Contract Number must exist in Wdlnds systems",
         "type": "business",
         "fields": ["scn"],
         "severity": "medium",

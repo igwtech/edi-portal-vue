@@ -2,12 +2,12 @@
   {
     "id": 1764158410534,
     "companyName": "Information Test",
-    "companyEmail": "aaron@despaq.com",
+    "companyEmail": "aaron@KontextSystems.com",
     "companyPhone": "60163236530",
     "companyAddress": "Lot 14233, Jalan Perusahaan 24",
     "contactFirstName": "Aaron",
     "contactLastName": "Sutha",
-    "contactEmail": "aaron@despaq.com",
+    "contactEmail": "aaron@KontextSystems.com",
     "contactPhone": "60163236530",
     "jobTitle": "Technical Manager",
     "selectedMessageTypes": [
@@ -127,13 +127,13 @@
   },
   {
     "id": 1764161660951,
-    "companyName": "DespAQ Test Co",
-    "companyEmail": "despaq@test.com",
+    "companyName": "Kontext Test Co",
+    "companyEmail": "Kontext@test.com",
     "companyPhone": "5551234",
-    "companyAddress": "123 DespAQ Ave",
+    "companyAddress": "123 Kontext Ave",
     "contactFirstName": "Aaron",
     "contactLastName": "Test",
-    "contactEmail": "aaron.test@despaq.com",
+    "contactEmail": "aaron.test@KontextSystems.com",
     "contactPhone": "5551234",
     "jobTitle": "Director",
     "selectedMessageTypes": [
@@ -148,7 +148,7 @@
   },
   {
     "id": 1764161665917,
-    "companyName": "DespAQ Verified",
+    "companyName": "Kontext Verified",
     "companyEmail": "verified@test.com",
     "companyPhone": "5551234",
     "companyAddress": "123 Test St",

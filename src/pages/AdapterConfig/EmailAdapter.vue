@@ -73,7 +73,7 @@
                 v-model="config.credentials.senderEmail" 
                 type="email" 
                 class="input" 
-                placeholder="noreply@westport.io"
+                placeholder="noreply@Wdlnds.io"
               >
               <span class="icon is-left"><i class="fas fa-at"></i></span>
             </div>
@@ -87,7 +87,7 @@
                 v-model="config.credentials.senderName" 
                 type="text" 
                 class="input" 
-                placeholder="Westport EDI System"
+                placeholder="Wdlnds EDI System"
               >
               <span class="icon is-left"><i class="fas fa-signature"></i></span>
             </div>
@@ -172,7 +172,7 @@
               <textarea 
                 v-model="config.bccRecipients" 
                 class="textarea" 
-                placeholder="audit@westport.io"
+                placeholder="audit@Wdlnds.io"
                 rows="3"
               ></textarea>
             </div>
@@ -186,7 +186,7 @@
                 v-model="config.subjectTemplate" 
                 type="text" 
                 class="input" 
-                placeholder="[EDI] {MESSAGE_TYPE} from Westport - {DATE}"
+                placeholder="[EDI] {MESSAGE_TYPE} from Wdlnds - {DATE}"
               >
             </div>
             <p class="help">Use {MESSAGE_TYPE}, {DATE}, {TIME}, {PARTNER_ID}, {TRACKING_ID}</p>
@@ -198,7 +198,7 @@
               <textarea 
                 v-model="config.bodyTemplate" 
                 class="textarea" 
-                placeholder="Dear Partner,&#10;&#10;Please find attached the EDI message.&#10;&#10;Message Type: {MESSAGE_TYPE}&#10;Partner: {PARTNER_ID}&#10;Timestamp: {DATE} {TIME}&#10;&#10;Best regards,&#10;Westport EDI System"
+                placeholder="Dear Partner,&#10;&#10;Please find attached the EDI message.&#10;&#10;Message Type: {MESSAGE_TYPE}&#10;Partner: {PARTNER_ID}&#10;Timestamp: {DATE} {TIME}&#10;&#10;Best regards,&#10;Wdlnds EDI System"
                 rows="8"
               ></textarea>
             </div>
@@ -336,7 +336,7 @@
                 v-model="config.replyTo" 
                 type="email" 
                 class="input" 
-                placeholder="support@westport.io"
+                placeholder="support@Wdlnds.io"
               >
             </div>
           </div>
@@ -506,11 +506,11 @@
 
       <div v-show="activeTab === 'template'" class="content">
         <h5>Email Template Example</h5>
-        <pre class="is-family-monospace is-size-7" style="background: #f5f5f5; padding: 15px; border-radius: 4px; overflow-x: auto;">Subject: [EDI] COPARN from Westport - 2025-01-15
+        <pre class="is-family-monospace is-size-7" style="background: #f5f5f5; padding: 15px; border-radius: 4px; overflow-x: auto;">Subject: [EDI] COPARN from Wdlnds - 2025-01-15
 
 Dear Partner,
 
-Please find attached the EDI message from Westport EDI System.
+Please find attached the EDI message from Wdlnds EDI System.
 
 Message Details:
   Type: COPARN
@@ -519,11 +519,11 @@ Message Details:
   Tracking ID: TRK-abc-def-ghi
   Correlation ID: CORR-xyz-123
 
-If you have any questions, please contact support@westport.io
+If you have any questions, please contact support@Wdlnds.io
 
 Best regards,
-Westport EDI System
-https://westport.io/support</pre>
+Wdlnds EDI System
+https://Wdlnds.io/support</pre>
       </div>
 
       <div v-show="activeTab === 'errors'" class="content">
@@ -609,16 +609,16 @@ export default {
           useTLS: true
         },
         credentials: {
-          senderEmail: 'noreply@westport.io',
-          senderName: 'Westport EDI System',
+          senderEmail: 'noreply@Wdlnds.io',
+          senderName: 'Wdlnds EDI System',
           username: 'demo_user',
           password: 'demo_password',
           recipientEmail: 'partner@company.com'
         },
         ccRecipients: '',
-        bccRecipients: 'audit@westport.io',
-        subjectTemplate: '[EDI] {MESSAGE_TYPE} from Westport - {DATE}',
-        bodyTemplate: 'Dear Partner,\n\nPlease find attached the EDI message from Westport EDI System.\n\nMessage Type: {MESSAGE_TYPE}\nPartner: {PARTNER_ID}\nTimestamp: {DATE} {TIME}\nTracking ID: {TRACKING_ID}\n\nBest regards,\nWestport EDI System',
+        bccRecipients: 'audit@Wdlnds.io',
+        subjectTemplate: '[EDI] {MESSAGE_TYPE} from Wdlnds - {DATE}',
+        bodyTemplate: 'Dear Partner,\n\nPlease find attached the EDI message from Wdlnds EDI System.\n\nMessage Type: {MESSAGE_TYPE}\nPartner: {PARTNER_ID}\nTimestamp: {DATE} {TIME}\nTracking ID: {TRACKING_ID}\n\nBest regards,\nWdlnds EDI System',
         attachment: {
           format: 'json',
           filenamePattern: '{MESSAGE_TYPE}_{TIMESTAMP}.json',
@@ -631,7 +631,7 @@ export default {
           maxAttempts: 3
         },
         timeout: 30,
-        replyTo: 'support@westport.io',
+        replyTo: 'support@Wdlnds.io',
         tracking: {
           enableTracking: true
         },
@@ -667,12 +667,12 @@ export default {
         await new Promise(resolve => setTimeout(resolve, 600 + Math.random() * 800))
         const endTime = performance.now()
 
-        const messageId = `<${Math.random().toString(36).substr(2, 12)}@westport.io>`
+        const messageId = `<${Math.random().toString(36).substr(2, 12)}@Wdlnds.io>`
         
         this.testResult = {
           success: true,
           recipient: this.config.credentials.recipientEmail,
-          subject: `[EDI] TEST from Westport - ${new Date().toLocaleDateString()}`,
+          subject: `[EDI] TEST from Wdlnds - ${new Date().toLocaleDateString()}`,
           sendTime: Math.round(endTime - startTime),
           messageId: messageId,
           message: 'Test email sent successfully'
@@ -720,29 +720,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.button.is-info {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-info .icon {
-  color: white !important;
-}
-
-.notification.is-info {
-  background-color: #e8f4f8 !important;
-  border-color: #082b3f !important;
-}
-
-.notification.is-info strong {
-  color: #082b3f !important;
-}
+// Styles removed to use global theme
 </style>
 
 <style scoped>

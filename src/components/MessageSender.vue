@@ -1,10 +1,10 @@
 <template>
   <div class="message-sender">
     <div class="card">
-      <header class="card-header has-background-info-light">
+      <header class="card-header">
         <p class="card-header-title">
-          <font-awesome-icon icon="paper-plane" class="mr-2" />
-          Send Mapped Messages to Westport
+          <font-awesome-icon icon="paper-plane" class="mr-2 has-text-blurple" />
+          Send Mapped Messages to Wdlnds
         </p>
       </header>
       <div class="card-content">
@@ -211,11 +211,11 @@
       </div>
     </div>
 
-    <!-- Message Queue Monitor -->
+        <!-- Message Queue Monitor -->
     <div v-if="showQueueMonitor" class="card mt-5">
-      <header class="card-header has-background-warning-light">
+      <header class="card-header">
         <p class="card-header-title">
-          <font-awesome-icon icon="list" class="mr-2" />
+          <font-awesome-icon icon="list" class="mr-2 has-text-warning" />
           Message Queue Monitor
         </p>
       </header>
@@ -367,7 +367,7 @@ export default {
           mappingConfig: mappingDraft.fieldMappings || {},
           transformations: mappingDraft.fieldTransforms || {},
           adapter: this.messageConfig.adapter,
-          endpoint: connectivityConfig.endpoint || 'https://api.westport.io/messages',
+          endpoint: connectivityConfig.endpoint || 'https://api.Wdlnds.io/messages',
           credentials: this.getCredentials(connectivityConfig),
           systemTarget: this.messageConfig.systemTarget,
           priority: this.messageConfig.priority,
@@ -414,19 +414,19 @@ export default {
           }
         case 'sftp':
           return {
-            host: connectivityConfig.sftp?.host || 'uat-sftp.westport.io',
+            host: connectivityConfig.sftp?.host || 'uat-sftp.Wdlnds.io',
             username: connectivityConfig.sftp?.username || '',
             password: connectivityConfig.sftp?.password || '',
             directory: connectivityConfig.sftp?.directory || '/inbox'
           }
         case 'email':
           return {
-            senderEmail: connectivityConfig.email?.senderEmail || 'noreply@westport.io',
-            recipientEmail: connectivityConfig.email?.recipientEmail || 'messages@westport.io'
+            senderEmail: connectivityConfig.email?.senderEmail || 'noreply@Wdlnds.io',
+            recipientEmail: connectivityConfig.email?.recipientEmail || 'messages@Wdlnds.io'
           }
         case 'db':
           return {
-            database: connectivityConfig.db?.database || 'westport_edic',
+            database: connectivityConfig.db?.database || 'Wdlnds_edic',
             table: connectivityConfig.db?.table || 'messages',
             schema: connectivityConfig.db?.schema || 'public'
           }
@@ -473,35 +473,6 @@ export default {
 <style scoped>
 .message-sender {
   padding: 1rem;
-}
-
-.card-header.has-background-info-light {
-  background-color: #082b3f !important;
-  color: white !important;
-}
-
-.card-header.has-background-info-light .card-header-title {
-  color: white !important;
-}
-
-.box.has-background-info-light {
-  background-color: #0a3a52 !important;
-  color: white !important;
-}
-
-.button.is-success {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-success:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-success .icon {
-  color: white !important;
 }
 
 .box {

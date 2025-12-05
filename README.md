@@ -1,4 +1,4 @@
-# Westport EDI Onboarding Portal
+# Wdlnds EDI Onboarding Portal
 
 A comprehensive Vue 3 frontend application for managing EDI (Electronic Data Interchange) operations, partner onboarding, message processing, and compliance monitoring.
 
@@ -29,7 +29,7 @@ This application simulates the core workflows of an EDI solution, including:
 ### Mapping Engine
 - Visual mapping interface for EDI transformations
 - Rule-based mapping with conditions
-- Source format (EDIFACT/XML) to target JSON conversion
+- Source format (X12/EDIFACT/XML) to target JSON conversion
 - Mapping validation and testing
 
 ### Validation Console
@@ -103,7 +103,7 @@ src/
 1. Clone the repository:
 ```bash
 git clone <repository-url>
-cd westport-edi-portal
+cd Wdlnds-edi-portal
 ```
 
 2. Install dependencies:
@@ -175,7 +175,7 @@ Use the demo credentials (admin/password) to access the application.
 Create a `.env` file in the root directory:
 ```env
 VITE_API_BASE_URL=http://localhost:3000/api
-VITE_APP_TITLE=Westport EDI Portal
+VITE_APP_TITLE=Wdlnds EDI Portal
 ```
 
 ### Mock Data
@@ -238,6 +238,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## 📞 Support
 
 For questions or support, please contact:
-- Email: support@westport.com
+- Email: support@Wdlnds.com
 - Documentation: [Internal Wiki]
 - Issue Tracker: [GitHub Issues]

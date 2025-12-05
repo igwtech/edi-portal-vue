@@ -1,0 +1,129 @@
+@use "sass:color";
+@use "variables" as *;
+
+// Import Bulma with overrides
+@use "bulma/sass" with (
+  $family-sans-serif: $family-sans-serif,
+  $primary: $primary,
+  $link: $link,
+  $info: $info,
+  $success: $success,
+  $warning: $warning,
+  $danger: $danger,
+  $dark: $dark,
+  $text: $text,
+  $text-strong: $text-strong,
+  
+  $radius: $radius,
+  $radius-large: $radius-large,
+  $radius-small: $radius-small,
+
+  $card-radius: $card-radius,
+  $card-shadow: $card-shadow,
+  $card-header-shadow: $card-header-shadow,
+  $card-content-padding: $card-content-padding,
+  
+  $input-radius: $input-radius,
+  $input-shadow: $input-shadow,
+  $input-border-color: $input-border-color,
+  
+  $navbar-height: $navbar-height,
+  $navbar-background-color: $navbar-background-color,
+  $navbar-item-color: $navbar-item-color
+);
+
+// Import Layout
+@use "layout";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+// Custom Helper Classes (Stripe-like utilities)
+.has-text-blurple {
+  color: $primary !important;
+}
+
+.box-stripe {
+  background-color: #ffffff;
+  border-radius: $card-radius;
+  box-shadow: $card-shadow;
+  border: 1px solid #e6ebf1;
+}
+
+.button.is-stripe {
+  background-color: $primary;
+  color: #fff;
+  border: none;
+  font-weight: 500;
+  box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: all 0.15s ease;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+  }
+  
+  &:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+}
+
+// Override table styles for cleaner look
+.table {
+  background-color: transparent;
+  
+  thead {
+    th {
+      border-bottom-width: 1px;
+      color: #8898aa;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 1rem 0.75rem;
+    }
+  }
+  
+  td {
+    vertical-align: middle;
+    border-bottom-width: 1px;
+    padding: 1rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  &.is-striped tbody tr:not(.is-selected):nth-child(even) {
+    background-color: #f8f9fe;
+  }
+}
+
+// Tag improvements
+.tag {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 0.7rem;
+}
+
+// Force Light Mode Global Overrides
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  background-color: $body-background-color !important;
+  color: $text !important;
+}
+
+.card, .box, .content-box {
+  background-color: #ffffff !important;
+  color: $text;
+}
+
+.title, .subtitle {
+  color: $text-strong;
+}
+
+// Ensure inputs are white
+.input, .textarea, .select select {
+  background-color: #ffffff !important;
+  color: $text-strong !important;
+}

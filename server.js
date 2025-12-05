@@ -17,7 +17,7 @@ const transporter = nodemailer.createTransport({
   port: 587,
   secure: false, // Use TLS
   auth: {
-    user: 'aaron@despaq.com',
+    user: 'aaron@KontextSystems.com',
     pass: 'ijmg avei yeyu zmvp'
   }
 })
@@ -29,7 +29,7 @@ transporter.verify((error, success) => {
     console.log(`   Error: ${error.message}`)
   } else {
     console.log('✅ Email service connected and ready')
-    console.log(`   Sending emails from: aaron@despaq.com`)
+    console.log(`   Sending emails from: aaron@KontextSystems.com`)
   }
 })
 
@@ -81,8 +81,8 @@ const getNewRegistrationTemplate = (data) => {
     <body>
       <div class="container">
         <div class="header">
-          <div class="header-logo">DespaQ</div>
-          <h1 class="header-title">Westport EDI Portal</h1>
+          <div class="header-logo">Kontext</div>
+          <h1 class="header-title">Wdlnds EDI Portal</h1>
         </div>
 
         <div class="content">
@@ -141,7 +141,7 @@ const getNewRegistrationTemplate = (data) => {
           <div class="action-box">
             <p style="margin-top: 0; color: #0a3954; font-weight: 600;">⚡ Action Required</p>
             <p>Please review this registration in the admin panel and approve or reject the request.</p>
-            <a href="https://westport-dev.despaq.com/admin-approvals" class="btn">Review Registration</a>
+            <a href="https://Wdlnds-dev.KontextSystems.com/admin-approvals" class="btn">Review Registration</a>
           </div>
 
           <div class="section">
@@ -153,9 +153,9 @@ const getNewRegistrationTemplate = (data) => {
         </div>
 
         <div class="footer">
-          <div class="footer-text"><strong>Westport EDI Portal</strong></div>
-          <div class="footer-text">For support, contact <a href="mailto:aaron@despq.com" style="color: #485fc7; text-decoration: none;">aaron@despq.com</a></div>
-          <div class="footer-text">© 2024 DespaQ. All rights reserved.</div>
+          <div class="footer-text"><strong>Wdlnds EDI Portal</strong></div>
+          <div class="footer-text">For support, contact <a href="mailto:support@kontextsystems.com" style="color: #485fc7; text-decoration: none;">support@kontextsystems.com</a></div>
+          <div class="footer-text">© 2025 Kontext Systems. All rights reserved.</div>
         </div>
       </div>
     </body>
@@ -203,8 +203,8 @@ const getApprovalConfirmedTemplate = (data) => {
     <body>
       <div class="container">
         <div class="header">
-          <div class="header-logo">DespaQ</div>
-          <h1 class="header-title">Westport EDI Portal</h1>
+          <div class="header-logo">Kontext</div>
+          <h1 class="header-title">Wdlnds EDI Portal</h1>
         </div>
 
         <div class="success-badge">
@@ -213,7 +213,7 @@ const getApprovalConfirmedTemplate = (data) => {
 
         <div class="content">
           <div class="section">
-            <h2 style="color: #0a3954; margin-top: 0;">Welcome to the Westport EDI Portal</h2>
+            <h2 style="color: #0a3954; margin-top: 0;">Welcome to the Wdlnds EDI Portal</h2>
             <p>Your account has been successfully activated. You can now access the portal and begin your UAT journey.</p>
           </div>
 
@@ -245,8 +245,8 @@ const getApprovalConfirmedTemplate = (data) => {
           <div class="action-box">
             <p style="margin-top: 0; color: #0a3954; font-weight: 600; font-size: 16px;">Get Started</p>
             <p>Access your dashboard to review documentation and start testing your integrations.</p>
-            <a href="https://westport-dev.despaq.com/login" class="btn">Login to Portal</a>
-            <a href="https://westport-dev.despaq.com/documentation" class="btn" style="background: #485fc7;">View Documentation</a>
+            <a href="https://Wdlnds-dev.KontextSystems.com/login" class="btn">Login to Portal</a>
+            <a href="https://Wdlnds-dev.KontextSystems.com/documentation" class="btn" style="background: #485fc7;">View Documentation</a>
           </div>
 
           <div class="section">
@@ -300,9 +300,9 @@ const getApprovalConfirmedTemplate = (data) => {
         </div>
 
         <div class="footer">
-          <div class="footer-text"><strong>Westport EDI Portal</strong></div>
-          <div class="footer-text">For support, contact <a href="mailto:aaron@despq.com" style="color: #485fc7; text-decoration: none;">aaron@despq.com</a></div>
-          <div class="footer-text">© 2024 DespaQ. All rights reserved.</div>
+          <div class="footer-text"><strong>Wdlnds EDI Portal</strong></div>
+          <div class="footer-text">For support, contact <a href="mailto:support@kontextsystems.com" style="color: #485fc7; text-decoration: none;">support@kontextsystems.com</a></div>
+          <div class="footer-text">© 2025 Kontext Systems. All rights reserved.</div>
         </div>
       </div>
     </body>
@@ -345,8 +345,8 @@ const getRejectionNoticeTemplate = (data) => {
     <body>
       <div class="container">
         <div class="header">
-          <div class="header-logo">DespaQ</div>
-          <h1 class="header-title">Westport EDI Portal</h1>
+          <div class="header-logo">Kontext</div>
+          <h1 class="header-title">Wdlnds EDI Portal</h1>
         </div>
 
         <div class="alert-badge">
@@ -356,7 +356,7 @@ const getRejectionNoticeTemplate = (data) => {
         <div class="content">
           <div class="section">
             <h2 style="color: #0a3954; margin-top: 0;">Registration Status Update</h2>
-            <p>Thank you for your interest in the Westport EDI Portal. After careful review of your registration application, we are unable to approve it at this time.</p>
+            <p>Thank you for your interest in the Wdlnds EDI Portal. After careful review of your registration application, we are unable to approve it at this time.</p>
           </div>
 
           <div class="section">
@@ -397,8 +397,8 @@ const getRejectionNoticeTemplate = (data) => {
           <div class="action-box">
             <p style="margin-top: 0; color: #0a3954; font-weight: 600;">Next Steps</p>
             <p>We encourage you to address the feedback and resubmit your application. Our team is here to help you succeed.</p>
-            <a href="https://westport-dev.despaq.com/registration" class="btn">Resubmit Application</a>
-            <a href="https://westport-dev.despaq.com" class="btn" style="background: #485fc7;">Back to Home</a>
+            <a href="https://Wdlnds-dev.KontextSystems.com/registration" class="btn">Resubmit Application</a>
+            <a href="https://Wdlnds-dev.KontextSystems.com" class="btn" style="background: #485fc7;">Back to Home</a>
           </div>
 
           <div class="section" style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
@@ -419,9 +419,9 @@ const getRejectionNoticeTemplate = (data) => {
         </div>
 
         <div class="footer">
-          <div class="footer-text"><strong>Westport EDI Portal</strong></div>
+          <div class="footer-text"><strong>Wdlnds EDI Portal</strong></div>
           <div class="footer-text">For support, contact <a href="mailto:aaron@despq.com" style="color: #485fc7; text-decoration: none;">aaron@despq.com</a></div>
-          <div class="footer-text">© 2024 DespaQ. All rights reserved.</div>
+          <div class="footer-text">© 2025 Kontext. All rights reserved.</div>
         </div>
       </div>
     </body>
@@ -435,7 +435,7 @@ const sendEmailNotification = async (type, data) => {
   const emailLog = {
     timestamp,
     type,
-    to: 'aaron@despaq.com',
+    to: 'aaron@KontextSystems.com',
     data
   }
   
@@ -454,27 +454,27 @@ const sendEmailNotification = async (type, data) => {
   let htmlContent = ''
   
   if (type === 'new_registration') {
-    subject = `New Partner Registration Submitted - Westport EDI Portal`
+    subject = `New Partner Registration Submitted - Wdlnds EDI Portal`
     htmlContent = getNewRegistrationTemplate(data)
   } else if (type === 'approval_confirmed') {
-    subject = `Welcome! Your Account is Ready - Westport EDI Portal`
+    subject = `Welcome! Your Account is Ready - Wdlnds EDI Portal`
     htmlContent = getApprovalConfirmedTemplate(data)
   } else if (type === 'rejection_notice') {
-    subject = `Registration Review Update - Westport EDI Portal`
+    subject = `Registration Review Update - Wdlnds EDI Portal`
     htmlContent = getRejectionNoticeTemplate(data)
   }
   
   // Send email
   try {
     const mailOptions = {
-      from: 'aaron@despaq.com',
-      to: 'aaron@despaq.com',
+      from: 'aaron@KontextSystems.com',
+      to: 'aaron@KontextSystems.com',
       subject: subject,
       html: htmlContent
     }
     
     const info = await transporter.sendMail(mailOptions)
-    console.log(`📧 EMAIL SENT to aaron@despaq.com`)
+    console.log(`📧 EMAIL SENT to aaron@KontextSystems.com`)
     console.log(`   Message ID: ${info.messageId}`)
     console.log(`   Type: ${type}`)
     console.log(`   Time: ${timestamp}`)
@@ -493,7 +493,7 @@ const sendEmailNotification = async (type, data) => {
     emailLog.sent = true
     emailLog.messageId = info.messageId
   } catch (error) {
-    console.log(`❌ EMAIL FAILED to aaron@despaq.com`)
+    console.log(`❌ EMAIL FAILED to aaron@KontextSystems.com`)
     console.log(`   Error: ${error.message}`)
     console.log(`   Type: ${type}`)
     console.log('   Note: Configure EMAIL_USER and EMAIL_PASSWORD to send real emails')
@@ -531,16 +531,16 @@ const initializeSampleData = () => {
       contactEmail: "john.smith@maersk.com",
       accessRole: "Admin",
       subscriptions: [
-        { messageType: "COPARN", status: "Active", dateSubscribed: "2024-01-15" },
-        { messageType: "CODECO", status: "Active", dateSubscribed: "2024-01-15" }
+        { messageType: "COPARN", status: "Active", dateSubscribed: "2025-01-15" },
+        { messageType: "CODECO", status: "Active", dateSubscribed: "2025-01-15" }
       ],
       uatProgress: { completed: 4, required: 4, percentage: 100 },
       goLiveStatus: "Approved",
-      dateRegistered: "2024-01-15",
+      dateRegistered: "2025-01-15",
       auditTrail: [
-        { action: "Registration Submitted", timestamp: "2024-01-15T09:00:00Z", user: "System" },
-        { action: "UAT Completed", timestamp: "2024-01-20T14:30:00Z", user: "John Smith" },
-        { action: "Go-Live Approved", timestamp: "2024-01-22T10:15:00Z", user: "Admin" }
+        { action: "Registration Submitted", timestamp: "2025-01-15T09:00:00Z", user: "System" },
+        { action: "UAT Completed", timestamp: "2025-01-20T14:30:00Z", user: "John Smith" },
+        { action: "Go-Live Approved", timestamp: "2025-01-22T10:15:00Z", user: "Admin" }
       ]
     }
   ]

@@ -97,21 +97,21 @@
           <div class="columns is-multiline">
             <!-- Total Messages Processed -->
             <div class="column is-one-quarter">
-              <div class="card kpi-card gradient-blue-primary">
+              <div class="card kpi-card">
                 <div class="card-content">
                   <div class="media">
                     <div class="media-left">
-                      <span class="icon is-large has-text-white">
+                      <span class="icon is-large has-text-blurple">
                         <font-awesome-icon icon="check-circle" size="2x" />
                       </span>
                     </div>
                     <div class="media-content">
-                      <p class="title is-3 has-text-white mb-0">{{ formatNumber(kpiData.totalMessages) }}</p>
-                      <p class="subtitle is-6 has-text-white-bis">Total Messages Processed</p>
+                      <p class="title is-3 has-text-dark mb-0">{{ formatNumber(kpiData.totalMessages) }}</p>
+                      <p class="subtitle is-6 has-text-grey">Total Messages Processed</p>
                     </div>
                   </div>
                   <div class="progress-section">
-                    <small class="has-text-white-bis">↑ 12.5% from last period</small>
+                    <small class="has-text-success">↑ 12.5% from last period</small>
                   </div>
                 </div>
               </div>
@@ -119,60 +119,60 @@
 
             <!-- Success Rate -->
             <div class="column is-one-quarter">
-              <div class="card kpi-card gradient-blue-secondary">
+              <div class="card kpi-card">
                 <div class="card-content">
                   <div class="media">
                     <div class="media-left">
-                      <span class="icon is-large has-text-white">
+                      <span class="icon is-large has-text-success">
                         <font-awesome-icon icon="arrow-up" size="2x" />
                       </span>
                     </div>
                     <div class="media-content">
-                      <p class="title is-3 has-text-white mb-0">{{ kpiData.successRate }}%</p>
-                      <p class="subtitle is-6 has-text-white-bis">Success Rate</p>
+                      <p class="title is-3 has-text-dark mb-0">{{ kpiData.successRate }}%</p>
+                      <p class="subtitle is-6 has-text-grey">Success Rate</p>
                     </div>
                   </div>
-                  <div class="progress-bar" :style="{ width: kpiData.successRate + '%' }"></div>
+                  <div class="progress-bar" :style="{ width: kpiData.successRate + '%', backgroundColor: '#3ecf8e' }"></div>
                 </div>
               </div>
             </div>
 
             <!-- Average Processing Time -->
             <div class="column is-one-quarter">
-              <div class="card kpi-card gradient-blue-tertiary">
+              <div class="card kpi-card">
                 <div class="card-content">
                   <div class="media">
                     <div class="media-left">
-                      <span class="icon is-large has-text-white">
+                      <span class="icon is-large has-text-info">
                         <font-awesome-icon icon="clock" size="2x" />
                       </span>
                     </div>
                     <div class="media-content">
-                      <p class="title is-3 has-text-white mb-0">{{ kpiData.avgProcessTime }}s</p>
-                      <p class="subtitle is-6 has-text-white-bis">Avg Processing Time</p>
+                      <p class="title is-3 has-text-dark mb-0">{{ kpiData.avgProcessTime }}s</p>
+                      <p class="subtitle is-6 has-text-grey">Avg Processing Time</p>
                     </div>
                   </div>
-                  <small class="has-text-white-bis">Median end-to-end latency</small>
+                  <small class="has-text-grey">Median end-to-end latency</small>
                 </div>
               </div>
             </div>
 
             <!-- SLA Breaches -->
             <div class="column is-one-quarter">
-              <div class="card kpi-card gradient-yellow">
+              <div class="card kpi-card">
                 <div class="card-content">
                   <div class="media">
                     <div class="media-left">
-                      <span class="icon is-large has-text-dark-blue">
+                      <span class="icon is-large has-text-warning">
                         <font-awesome-icon icon="exclamation-triangle" size="2x" />
                       </span>
                     </div>
                     <div class="media-content">
-                      <p class="title is-3 has-text-dark-blue mb-0">{{ kpiData.slaBreaches }}</p>
-                      <p class="subtitle is-6 has-text-dark-blue-bis">SLA Breaches (Week)</p>
+                      <p class="title is-3 has-text-dark mb-0">{{ kpiData.slaBreaches }}</p>
+                      <p class="subtitle is-6 has-text-grey">SLA Breaches (Week)</p>
                     </div>
                   </div>
-                  <small class="has-text-dark-blue-bis">Threshold breaches under SLA</small>
+                  <small class="has-text-danger">Threshold breaches under SLA</small>
                 </div>
               </div>
             </div>
@@ -186,9 +186,9 @@
           <div class="columns">
             <div class="column is-8">
               <div class="card">
-                <header class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-                  <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-                    <font-awesome-icon icon="chart-bar" class="mr-2" />
+                <header class="card-header">
+                  <p class="card-header-title">
+                    <font-awesome-icon icon="chart-bar" class="mr-2 has-text-blurple" />
                     Success Rate by Partner
                   </p>
                   <p class="card-header-icon heading is-6">Heatmap View</p>
@@ -217,9 +217,9 @@
             <!-- Message Type Breakdown -->
             <div class="column is-4">
               <div class="card">
-                <header class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-                  <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-                    <font-awesome-icon icon="pie-chart" class="mr-2" />
+                <header class="card-header">
+                  <p class="card-header-title">
+                    <font-awesome-icon icon="pie-chart" class="mr-2 has-text-blurple" />
                     Message Types Distribution
                   </p>
                 </header>
@@ -253,9 +253,9 @@
           <div class="columns">
             <div class="column is-6">
               <div class="card">
-                <header class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-                  <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-                    <font-awesome-icon icon="bug" class="mr-2" />
+                <header class="card-header">
+                  <p class="card-header-title">
+                    <font-awesome-icon icon="bug" class="mr-2 has-text-blurple" />
                     Failure Cause Distribution
                   </p>
                 </header>
@@ -286,9 +286,9 @@
             <!-- SLA Trend -->
             <div class="column is-6">
               <div class="card">
-                <header class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-                  <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-                    <font-awesome-icon icon="chart-line" class="mr-2" />
+                <header class="card-header">
+                  <p class="card-header-title">
+                    <font-awesome-icon icon="chart-line" class="mr-2 has-text-blurple" />
                     Weekly SLA Compliance
                   </p>
                 </header>
@@ -318,9 +318,9 @@
       <section class="section">
         <div class="container">
           <div class="card">
-            <header class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-              <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-                <font-awesome-icon icon="table" class="mr-2" />
+            <header class="card-header">
+              <p class="card-header-title">
+                <font-awesome-icon icon="table" class="mr-2 has-text-blurple" />
                 Message Performance Detail
               </p>
               <div class="card-header-icon">
@@ -362,10 +362,10 @@
                       <td><span class="has-text-danger" style="font-weight: bold;">{{ row.failed }}</span></td>
                       <td>{{ row.avgProc }}</td>
                       <td>
-                        <span v-if="row.slaStatus === 'Compliant'" class="tag" style="background-color: #082b3f; color: white; font-weight: bold;">
+                        <span v-if="row.slaStatus === 'Compliant'" class="tag" style="background-color: var(--bulma-info); color: white; font-weight: bold;">
                           ✅ Compliant
                         </span>
-                        <span v-else class="tag" style="background-color: #ffdd57; color: #0a1821; font-weight: bold;">
+                        <span v-else class="tag" style="background-color:  var(--bulma-warning); color: #0a1821; font-weight: bold;">
                           ⚠️ {{ row.slaStatus }}
                         </span>
                       </td>
@@ -970,7 +970,7 @@
                   </span>
                   <span>Schedule Report</span>
                 </button>
-                <p class="help mt-3" style="color: #082b3f; font-weight: bold;">💾 Sample file: <code style="background-color: #e8f4f8; color: #082b3f; padding: 0.25rem 0.5rem; border-radius: 3px;">weekly_report_edic_westports_2025-11-27.xlsx</code></p>
+                <p class="help mt-3" style="color: #082b3f; font-weight: bold;">💾 Sample file: <code style="background-color: #e8f4f8; color: #082b3f; padding: 0.25rem 0.5rem; border-radius: 3px;">weekly_report_edic_Wdlndss_2025-11-27.xlsx</code></p>
               </div>
             </div>
           </section>
@@ -1481,7 +1481,7 @@ export default {
       this.$forceUpdate()
     },
     exportReport() {
-      alert('Exporting report: weekly_report_edic_westports_2025-11-27.xlsx')
+      alert('Exporting report: weekly_report_edic_Wdlndss_2025-11-27.xlsx')
       // Implement actual export logic
     },
     scheduleReport() {
@@ -1568,101 +1568,21 @@ export default {
 </script>
 
 <style scoped>
-/* KPI Cards */
-.has-text-dark-blue {
-  color: #082b3f !important;
-}
-
-.has-text-dark-blue-bis {
-  color: #0a3a52 !important;
-}
-
-.button.is-info.blue-button {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info.blue-button:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-success {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-success:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-success .icon {
-  color: white !important;
-}
+/* Simplified Dashboard Styles */
 
 .kpi-card {
   height: 100%;
-  transition: transform 0.2s, box-shadow 0.2s;
-  border: none;
-}
-
-.kpi-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-}
-
-.gradient-blue {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-}
-
-.gradient-blue-primary {
-  background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);
-  color: white;
-}
-
-.gradient-blue-secondary {
-  background: linear-gradient(135deg, #0a3a52 0%, #082b3f 100%);
-  color: white;
-}
-
-.gradient-blue-tertiary {
-  background: linear-gradient(135deg, #0a3a52 0%, #0a1821 100%);
-  color: white;
-}
-
-.gradient-yellow {
-  background: linear-gradient(135deg, #ffdd57 0%, #ffd93d 100%);
-  color: #0a1821;
-}
-
-.gradient-green {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  color: white;
-}
-
-.gradient-purple {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  color: white;
-}
-
-.gradient-orange {
-  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-  color: white;
+  border: 1px solid #e6ebf1;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .progress-bar {
   height: 4px;
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: #e6ebf1;
   margin-top: 0.5rem;
   border-radius: 2px;
-}
-
-.progress-section {
-  margin-top: 1rem;
 }
 
 /* Partner Chart */
@@ -1679,15 +1599,10 @@ export default {
   align-items: center;
 }
 
-.partner-name {
-  font-weight: bold;
-  font-size: 0.95rem;
-}
-
 .partner-bar-container {
   background-color: #f5f5f5;
   border-radius: 4px;
-  height: 30px;
+  height: 24px;
   overflow: hidden;
   position: relative;
 }
@@ -1698,181 +1613,18 @@ export default {
   align-items: center;
   justify-content: flex-end;
   padding-right: 8px;
-  transition: width 0.3s ease;
 }
 
 .bar-label {
   color: white;
-  font-weight: bold;
-  font-size: 0.85rem;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
-.partner-stats {
-  text-align: right;
-  color: #666;
-}
-
-/* Message Type List */
-.message-type-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.message-type-item {
-  padding: 0.75rem;
-  background-color: #f9f9f9;
-  border-radius: 4px;
-  border-left: 4px solid #ddd;
-}
-
-.tag {
-  color: white;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.85rem;
-  font-weight: bold;
-}
-
-/* Failure Causes */
-.failure-causes {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.failure-item {
-  padding: 1rem;
-  background-color: #f9f9f9;
-  border-radius: 4px;
-}
-
-.failure-indicator {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  margin-right: 0.5rem;
-}
-
-.progress {
-  margin-top: 0.5rem;
-}
-
-/* SLA Trend */
-.sla-trend {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 1rem;
-}
-
-.sla-day {
-  padding: 1rem;
-  background-color: #f9f9f9;
-  border-radius: 4px;
-  text-align: center;
-}
-
-.day-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-
-.day-breaches {
-  margin-top: 0.5rem;
-}
-
-/* Performance Table */
-.table-container {
-  overflow-x: auto;
-}
-
-.table thead tr {
-  background-color: #f5f5f5;
-}
-
-.table tbody tr:hover {
-  background-color: #fafafa;
-}
-
-.sortable {
-  cursor: pointer;
-  user-select: none;
-}
-
-.sortable:hover {
-  background-color: #efefef;
-}
-
-/* Analytics */
-.analytics-chart {
-  min-height: 500px;
-}
-
-.time-series-chart {
+/* Charts */
+.bar-chart, .pie-chart-svg, .time-series-chart {
   width: 100%;
   height: auto;
-}
-
-.chart-placeholder {
-  background-color: #f9f9f9;
-  border-radius: 4px;
-  padding: 1rem;
-  border: 1px solid #e0e0e0;
-}
-
-.partner-analytics {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.partner-analytics-row {
-  padding: 1.5rem;
-  background-color: #f9f9f9;
-  border-radius: 4px;
-  border-left: 4px solid #667eea;
-}
-
-.partner-info strong {
-  display: block;
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-}
-
-.partner-metrics {
-  display: flex;
-  gap: 1rem;
-  margin-top: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.metric {
-  display: inline-block;
-}
-
-.metric small {
-  display: block;
-  margin-bottom: 0.25rem;
-}
-
-/* Forecast */
-.forecast-card {
-  border: 2px solid #f0f0f0;
-  transition: all 0.3s ease;
-}
-
-.forecast-card:hover {
-  border-color: #667eea;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
-}
-
-.forecast-heatmap {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }
 
 .risk-row {
@@ -1882,347 +1634,25 @@ export default {
   align-items: center;
 }
 
-.risk-label {
-  font-weight: bold;
-}
-
 .risk-bar {
   border-radius: 4px;
-  padding: 0.75rem;
+  padding: 0.5rem;
   color: white;
   font-weight: bold;
   text-align: center;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.risk-value {
-  font-size: 0.9rem;
-}
-
-.risk-status {
-  text-align: center;
-}
-
-/* API Integration */
-.api-endpoint {
-  display: block;
-  background-color: #f5f5f5;
-  padding: 0.75rem;
-  border-radius: 4px;
-  font-family: 'Courier New', monospace;
-  font-size: 0.85rem;
-  overflow-x: auto;
-  color: #d63384;
-}
-
-.api-example {
-  display: block;
-  background-color: #f5f5f5;
-  padding: 0.75rem;
-  border-radius: 4px;
-  font-family: 'Courier New', monospace;
   font-size: 0.8rem;
-  overflow-x: auto;
-  color: #0c5460;
 }
 
-.bi-integration ol {
-  margin-left: 1.5rem;
-  line-height: 1.8;
-}
-
-.bi-integration li {
-  margin-bottom: 0.5rem;
-}
-
-/* Tabs */
-.tabs {
-  margin-bottom: 2rem;
-}
-
-.tabs ul li a {
-  border-bottom: 3px solid transparent;
-  transition: all 0.3s ease;
-}
-
-.tabs ul li.is-active a {
-  border-bottom-color: #082b3f;
-  color: #082b3f;
-}
-
-/* Messages and Items */
-.message-item, .partner-item {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #f5f5f5;
-}
-
-.message-item:last-child, .partner-item:last-child {
-  border-bottom: none;
-}
-
-.divider {
-  height: 1px;
-  background-color: #e0e0e0;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .partner-row {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
-  
-  .risk-row {
-    grid-template-columns: 1fr;
-  }
-  
-  .sla-trend {
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  }
-}
-
-/* Monitoring Tab Styles */
-.monitoring-stat-card {
-  height: 100%;
-  transition: transform 0.2s, box-shadow 0.2s;
-  border: none;
-}
-
-.monitoring-stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.monitoring-stat-card.has-background-primary {
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%) !important;
-}
-
-.monitoring-stat-card.has-background-info {
-  background: linear-gradient(135deg, #0047ab 0%, #1976d2 100%) !important;
-}
-
-.monitoring-stat-card.has-background-warning {
-  background: linear-gradient(135deg, #ff9800 0%, #ffa500 100%) !important;
-}
-
-/* Card headers for monitoring tables */
-.card-header.has-background-primary {
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%) !important;
-}
-
-.card-header.has-background-info {
-  background: linear-gradient(135deg, #0047ab 0%, #1976d2 100%) !important;
-}
-
-.card-header.has-background-warning {
-  background: linear-gradient(135deg, #ff9800 0%, #ffa500 100%) !important;
-}
-
-/* Table row highlighting */
-.has-background-danger-light {
-  background-color: #ffe5e5 !important;
-}
-
-.has-background-info-light {
-  background-color: #e5f1ff !important;
-}
-
-/* Tag styles for monitoring */
-.tag {
-  font-weight: 600;
-}
-
-.tag.is-success {
-  background-color: #082b3f !important;
-  color: white !important;
-  font-weight: bold !important;
-}
-
-.tag.is-danger {
-  background-color: #f14668 !important;
-  color: white !important;
-  font-weight: bold !important;
-}
-
-.tag.is-info {
-  background-color: #3273dc !important;
-  color: white !important;
-  font-weight: bold !important;
-}
-
-.tag.is-light {
-  background-color: #f5f5f5 !important;
-  color: #363636 !important;
-  border: 1px solid #dbdbdb !important;
-  font-weight: 600 !important;
-}
-
-.tag.is-warning {
-  background-color: #ffdd57 !important;
-  color: #363636 !important;
-  font-weight: bold !important;
-}
-
-/* Analytics Chart Styles */
-.volume-chart {
-  display: flex;
-  justify-content: center;
-  padding: 1rem 0;
-}
-
-.bar-chart {
-  width: 100%;
-  height: auto;
-  min-height: 300px;
-}
-
-.pie-chart {
-  display: flex;
-  justify-content: center;
-  padding: 1rem 0;
-}
-
-.pie-chart-svg {
-  width: 250px;
-  height: 250px;
-}
-
-.time-series-chart {
-  width: 100%;
-  height: auto;
-  min-height: 400px;
-}
-
-/* Partner Analytics */
-.partner-analytics {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.partner-analytics-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* API Info */
+.api-endpoint, .api-example {
+  display: block;
+  background-color: #f7f9fc;
   padding: 1rem;
-  border: 1px solid #f0f0f0;
-  border-radius: 4px;
-  transition: background-color 0.2s;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #32325d;
+  border: 1px solid #e6ebf1;
 }
 
-.partner-analytics-row:hover {
-  background-color: #f9f9f9;
-}
-
-.partner-info {
-  flex: 1;
-}
-
-.partner-metrics {
-  display: flex;
-  gap: 1.5rem;
-  margin-top: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.metric {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.metric-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid #f0f0f0;
-  font-size: 0.9rem;
-}
-
-.metric-row:last-child {
-  border-bottom: none;
-}
-
-.metrics-list {
-  margin-top: 1rem;
-}
-
-/* Additional styling for tab content */
-.card-header {
-  transition: all 0.3s ease;
-}
-
-.card-header:hover {
-  box-shadow: 0 2px 4px rgba(8, 43, 63, 0.1);
-}
-
-.card {
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.card:hover {
-  box-shadow: 0 4px 8px rgba(8, 43, 63, 0.15);
-}
-
-/* Status tag styling */
-.tag[style*="background-color: #082b3f"] {
-  font-weight: bold;
-  padding: 0.5rem 0.75rem;
-  border-radius: 4px;
-}
-
-.tag[style*="background-color: #ffdd57"] {
-  font-weight: bold;
-  padding: 0.5rem 0.75rem;
-  border-radius: 4px;
-}
-
-/* Select styling */
-.select select {
-  border-radius: 4px;
-  padding-left: 0.75rem;
-}
-
-/* Input styling */
-.input {
-  border-radius: 4px;
-  border-color: #ddd;
-  transition: border-color 0.3s ease;
-}
-
-.input:focus {
-  border-color: #082b3f;
-  box-shadow: 0 0 0 0.125rem rgba(8, 43, 63, 0.25);
-}
-
-/* Label styling for consistency */
-.label {
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-/* Section backgrounds */
-.section {
-  background-color: transparent;
-}
-
-/* Notification styling */
-.notification {
-  border-radius: 4px;
-  margin-bottom: 1.5rem;
-}
-
-/* Progress bar styling */
-.progress {
-  border-radius: 4px;
-  height: 8px;
-}
-
-.progress.is-small {
-  height: 4px;
-}
 </style>

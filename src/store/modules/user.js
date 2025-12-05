@@ -5,7 +5,7 @@ export default {
       firstName: 'John',
       lastName: 'Doe',
       username: 'admin',
-      email: 'john.doe@westport.com',
+      email: 'john.doe@Wdlnds.com',
       role: 'Administrator',
       avatar: null
     }
@@ -36,7 +36,7 @@ export default {
         firstName: 'John',
         lastName: 'Doe',
         username: 'admin',
-        email: 'john.doe@westport.com',
+        email: 'john.doe@Wdlnds.com',
         role: 'Administrator'
       }
       commit('SET_PROFILE', mockProfile)

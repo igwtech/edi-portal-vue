@@ -19,9 +19,9 @@
         <!-- REST API Card -->
         <div class="column is-6">
           <div class="card">
-            <div class="card-header has-background-info adapter-header-blue">
-              <p class="card-header-title has-text-white">
-                <span class="icon mr-2"><i class="fas fa-globe"></i></span>
+            <div class="card-header">
+              <p class="card-header-title">
+                <span class="icon mr-2 has-text-blurple"><i class="fas fa-globe"></i></span>
                 REST API Adapter
               </p>
             </div>
@@ -40,7 +40,7 @@
                 </ul>
               </div>
               <div class="card-footer">
-                <router-link to="/adapter-config-rest" class="card-footer-item button is-small is-info">
+                <router-link to="/adapter-config-rest" class="card-footer-item button is-small is-info is-light">
                   <span class="icon"><i class="fas fa-cog"></i></span>
                   <span>Configure REST API</span>
                 </router-link>
@@ -52,9 +52,9 @@
         <!-- SFTP Card -->
         <div class="column is-6">
           <div class="card">
-            <div class="card-header has-background-info adapter-header-blue">
-              <p class="card-header-title has-text-white">
-                <span class="icon mr-2"><i class="fas fa-file-upload"></i></span>
+            <div class="card-header">
+              <p class="card-header-title">
+                <span class="icon mr-2 has-text-blurple"><i class="fas fa-file-upload"></i></span>
                 SFTP Adapter
               </p>
             </div>
@@ -73,7 +73,7 @@
                 </ul>
               </div>
               <div class="card-footer">
-                <router-link to="/adapter-config-sftp" class="card-footer-item button is-small is-info">
+                <router-link to="/adapter-config-sftp" class="card-footer-item button is-small is-info is-light">
                   <span class="icon"><i class="fas fa-cog"></i></span>
                   <span>Configure SFTP</span>
                 </router-link>
@@ -85,9 +85,9 @@
         <!-- Email Card -->
         <div class="column is-6">
           <div class="card">
-            <div class="card-header has-background-info adapter-header-blue">
-              <p class="card-header-title has-text-white">
-                <span class="icon mr-2"><i class="fas fa-envelope"></i></span>
+            <div class="card-header">
+              <p class="card-header-title">
+                <span class="icon mr-2 has-text-blurple"><i class="fas fa-envelope"></i></span>
                 Email Adapter
               </p>
             </div>
@@ -106,7 +106,7 @@
                 </ul>
               </div>
               <div class="card-footer">
-                <router-link to="/adapter-config-email" class="card-footer-item button is-small is-info">
+                <router-link to="/adapter-config-email" class="card-footer-item button is-small is-info is-light">
                   <span class="icon"><i class="fas fa-cog"></i></span>
                   <span>Configure Email</span>
                 </router-link>
@@ -118,9 +118,9 @@
         <!-- Database Card -->
         <div class="column is-6">
           <div class="card">
-            <div class="card-header has-background-info adapter-header-blue">
-              <p class="card-header-title has-text-white">
-                <span class="icon mr-2"><i class="fas fa-database"></i></span>
+            <div class="card-header">
+              <p class="card-header-title">
+                <span class="icon mr-2 has-text-blurple"><i class="fas fa-database"></i></span>
                 Database Adapter
               </p>
             </div>
@@ -139,7 +139,7 @@
                 </ul>
               </div>
               <div class="card-footer">
-                <router-link to="/adapter-config-database" class="card-footer-item button is-small is-info">
+                <router-link to="/adapter-config-database" class="card-footer-item button is-small is-info is-light">
                   <span class="icon"><i class="fas fa-cog"></i></span>
                   <span>Configure Database</span>
                 </router-link>
@@ -151,9 +151,9 @@
         <!-- EDI Network Card -->
         <div class="column is-12">
           <div class="card">
-            <div class="card-header has-background-info adapter-header-blue">
-              <p class="card-header-title has-text-white">
-                <span class="icon mr-2"><i class="fas fa-network-wired"></i></span>
+            <div class="card-header">
+              <p class="card-header-title">
+                <span class="icon mr-2 has-text-blurple"><i class="fas fa-network-wired"></i></span>
                 EDI Network Adapter
               </p>
             </div>
@@ -173,7 +173,7 @@
                 </ul>
               </div>
               <div class="card-footer">
-                <router-link to="/adapter-config-edi" class="card-footer-item button is-small is-info">
+                <router-link to="/adapter-config-edi" class="card-footer-item button is-small is-info is-light">
                   <span class="icon"><i class="fas fa-cog"></i></span>
                   <span>Configure EDI Network</span>
                 </router-link>
@@ -206,10 +206,10 @@
                 <span>REST API</span>
               </span>
             </td>
-            <td><span class="tag" :class="adapterStatus.restApi.configured ? 'tag-blue' : 'is-light'">{{ adapterStatus.restApi.configured ? 'Configured' : 'Not Configured' }}</span></td>
-            <td><i v-if="adapterStatus.restApi.configured" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-danger"></i></td>
-            <td><i v-if="adapterStatus.restApi.tested" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-light"></i></td>
-            <td><router-link to="/adapter-config-rest" class="button is-small is-info">Configure</router-link></td>
+            <td><span class="tag" :class="adapterStatus.restApi.configured ? 'is-primary' : 'is-light'">{{ adapterStatus.restApi.configured ? 'Configured' : 'Not Configured' }}</span></td>
+            <td><i v-if="adapterStatus.restApi.configured" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-danger"></i></td>
+            <td><i v-if="adapterStatus.restApi.tested" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-light"></i></td>
+            <td><router-link to="/adapter-config-rest" class="button is-small is-info is-light">Configure</router-link></td>
           </tr>
           <tr>
             <td>
@@ -218,10 +218,10 @@
                 <span>SFTP</span>
               </span>
             </td>
-            <td><span class="tag" :class="adapterStatus.sftp.configured ? 'tag-blue' : 'is-light'">{{ adapterStatus.sftp.configured ? 'Configured' : 'Not Configured' }}</span></td>
-            <td><i v-if="adapterStatus.sftp.configured" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-danger"></i></td>
-            <td><i v-if="adapterStatus.sftp.tested" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-light"></i></td>
-            <td><router-link to="/adapter-config-sftp" class="button is-small is-info">Configure</router-link></td>
+            <td><span class="tag" :class="adapterStatus.sftp.configured ? 'is-primary' : 'is-light'">{{ adapterStatus.sftp.configured ? 'Configured' : 'Not Configured' }}</span></td>
+            <td><i v-if="adapterStatus.sftp.configured" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-danger"></i></td>
+            <td><i v-if="adapterStatus.sftp.tested" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-light"></i></td>
+            <td><router-link to="/adapter-config-sftp" class="button is-small is-info is-light">Configure</router-link></td>
           </tr>
           <tr>
             <td>
@@ -230,10 +230,10 @@
                 <span>Email</span>
               </span>
             </td>
-            <td><span class="tag" :class="adapterStatus.email.configured ? 'tag-blue' : 'is-light'">{{ adapterStatus.email.configured ? 'Configured' : 'Not Configured' }}</span></td>
-            <td><i v-if="adapterStatus.email.configured" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-danger"></i></td>
-            <td><i v-if="adapterStatus.email.tested" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-light"></i></td>
-            <td><router-link to="/adapter-config-email" class="button is-small is-info">Configure</router-link></td>
+            <td><span class="tag" :class="adapterStatus.email.configured ? 'is-primary' : 'is-light'">{{ adapterStatus.email.configured ? 'Configured' : 'Not Configured' }}</span></td>
+            <td><i v-if="adapterStatus.email.configured" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-danger"></i></td>
+            <td><i v-if="adapterStatus.email.tested" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-light"></i></td>
+            <td><router-link to="/adapter-config-email" class="button is-small is-info is-light">Configure</router-link></td>
           </tr>
           <tr>
             <td>
@@ -242,10 +242,10 @@
                 <span>Database</span>
               </span>
             </td>
-            <td><span class="tag" :class="adapterStatus.database.configured ? 'tag-blue' : 'is-light'">{{ adapterStatus.database.configured ? 'Configured' : 'Not Configured' }}</span></td>
-            <td><i v-if="adapterStatus.database.configured" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-danger"></i></td>
-            <td><i v-if="adapterStatus.database.tested" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-light"></i></td>
-            <td><router-link to="/adapter-config-database" class="button is-small is-info">Configure</router-link></td>
+            <td><span class="tag" :class="adapterStatus.database.configured ? 'is-primary' : 'is-light'">{{ adapterStatus.database.configured ? 'Configured' : 'Not Configured' }}</span></td>
+            <td><i v-if="adapterStatus.database.configured" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-danger"></i></td>
+            <td><i v-if="adapterStatus.database.tested" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-light"></i></td>
+            <td><router-link to="/adapter-config-database" class="button is-small is-info is-light">Configure</router-link></td>
           </tr>
           <tr>
             <td>
@@ -254,10 +254,10 @@
                 <span>EDI Network</span>
               </span>
             </td>
-            <td><span class="tag" :class="adapterStatus.edi.configured ? 'tag-blue' : 'is-light'">{{ adapterStatus.edi.configured ? 'Configured' : 'Not Configured' }}</span></td>
-            <td><i v-if="adapterStatus.edi.configured" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-danger"></i></td>
-            <td><i v-if="adapterStatus.edi.tested" class="fas fa-check has-text-info"></i><i v-else class="fas fa-times has-text-light"></i></td>
-            <td><router-link to="/adapter-config-edi" class="button is-small is-info">Configure</router-link></td>
+            <td><span class="tag" :class="adapterStatus.edi.configured ? 'is-primary' : 'is-light'">{{ adapterStatus.edi.configured ? 'Configured' : 'Not Configured' }}</span></td>
+            <td><i v-if="adapterStatus.edi.configured" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-danger"></i></td>
+            <td><i v-if="adapterStatus.edi.tested" class="fas fa-check has-text-success"></i><i v-else class="fas fa-times has-text-light"></i></td>
+            <td><router-link to="/adapter-config-edi" class="button is-small is-info is-light">Configure</router-link></td>
           </tr>
         </tbody>
       </table>
@@ -281,27 +281,27 @@
         <tbody>
           <tr>
             <td><strong>Real-time Delivery</strong></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
             <td><i class="fas fa-times has-text-danger"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
           </tr>
           <tr>
             <td><strong>Batch Processing</strong></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
             <td><i class="fas fa-times has-text-danger"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
           </tr>
           <tr>
             <td><strong>Automatic Retry</strong></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
           </tr>
           <tr>
             <td><strong>Encryption</strong></td>
@@ -329,26 +329,26 @@
           </tr>
           <tr>
             <td><strong>Multi-target</strong></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
             <td><i class="fas fa-times has-text-danger"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
           </tr>
           <tr>
             <td><strong>Message Tracking</strong></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
-            <td><i class="fas fa-check has-text-info"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
+            <td><i class="fas fa-check has-text-success"></i></td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <!-- Quick Start Guide -->
-    <div class="box has-background-light">
+    <div class="box has-background-white-bis">
       <h2 class="title is-4">Quick Start Guide</h2>
       
       <div class="steps">
@@ -467,7 +467,7 @@ export default {
   min-width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: #082b3f;
+  background-color: #635bff;
   color: white;
   display: flex;
   align-items: center;
@@ -479,31 +479,7 @@ export default {
 }
 
 .step-item.is-completed .step-marker {
-  background-color: #082b3f;
-}
-
-.adapter-header-blue {
-  background-color: #082b3f !important;
-}
-
-.tag-blue {
-  background-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-info .icon {
-  color: white !important;
+  background-color: #635bff;
 }
 
 .step-details {

@@ -4,7 +4,7 @@
     "taxType": "GST",
     "description": "Goods and Services Tax",
     "rate": 7,
-    "createdBy": "admin@despaq.com",
+    "createdBy": "admin@KontextSystems.com",
     "createdAt": "2025-10-01T09:33:00Z",
     "lastModifiedBy": null,
     "lastModifiedAt": null,
@@ -15,7 +15,7 @@
         "versionId": "v1.0",
         "versionNumber": "v1.0",
         "createdAt": "2025-10-01T09:33:00Z",
-        "createdBy": "admin@despaq.com",
+        "createdBy": "admin@KontextSystems.com",
         "isCurrent": true,
         "changes": []
       }
@@ -27,7 +27,7 @@
     "taxType": "SST",
     "description": "Sales and Service Tax",
     "rate": 6,
-    "createdBy": "admin@despaq.com",
+    "createdBy": "admin@KontextSystems.com",
     "createdAt": "2025-10-01T09:33:00Z",
     "lastModifiedBy": null,
     "lastModifiedAt": null,
@@ -38,7 +38,7 @@
         "versionId": "v1.0",
         "versionNumber": "v1.0",
         "createdAt": "2025-10-01T09:33:00Z",
-        "createdBy": "admin@despaq.com",
+        "createdBy": "admin@KontextSystems.com",
         "isCurrent": true,
         "changes": []
       }

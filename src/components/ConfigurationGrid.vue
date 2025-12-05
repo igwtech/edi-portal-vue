@@ -9,7 +9,7 @@
         <div class="card-header-icon">
           <button 
             v-if="canEdit" 
-            class="button is-success is-small"
+            class="button is-primary is-small"
             @click="$emit('add')"
           >
             <font-awesome-icon icon="plus" class="mr-1" />
@@ -185,21 +185,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.button.is-success {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-
-  &:hover {
-    background-color: #0a3a52 !important;
-    border-color: #0a3a52 !important;
-  }
-
-  .icon {
-    color: white !important;
-  }
-}
-
 .configuration-grid {
   .table {
     tbody tr.clickable-row {

@@ -64,9 +64,9 @@
     <div v-show="activeTab === 'overview'" class="columns is-multiline">
       <div class="column is-12">
         <div class="card">
-          <div class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-            <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-              <font-awesome-icon icon="info-circle" class="mr-2" />
+          <div class="card-header">
+            <p class="card-header-title">
+              <font-awesome-icon icon="info-circle" class="mr-2 has-text-blurple" />
               COPARN Message Overview
             </p>
           </div>
@@ -111,13 +111,13 @@
     <div v-show="activeTab === 'edifact'" class="columns is-multiline">
       <div class="column is-12">
         <div class="card">
-          <div class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-            <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-              <font-awesome-icon icon="file-code" class="mr-2" />
+          <div class="card-header">
+            <p class="card-header-title">
+              <font-awesome-icon icon="file-code" class="mr-2 has-text-blurple" />
               EDIFACT Source Message
             </p>
             <div class="card-header-icon">
-              <button class="button is-small is-info" @click="copyToClipboard(edifactRaw)">
+              <button class="button is-small is-info is-light" @click="copyToClipboard(edifactRaw)">
                 <span class="icon"><font-awesome-icon icon="copy" /></span>
                 <span>Copy</span>
               </button>
@@ -217,13 +217,13 @@
     <div v-show="activeTab === 'json'" class="columns is-multiline">
       <div class="column is-12">
         <div class="card">
-          <div class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-            <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-              <font-awesome-icon icon="code" class="mr-2" />
+          <div class="card-header">
+            <p class="card-header-title">
+              <font-awesome-icon icon="code" class="mr-2 has-text-blurple" />
               JSON Output (Transformed)
             </p>
             <div class="card-header-icon">
-              <button class="button is-small" style="background-color: #082b3f; color: white; border: none;" @click="copyToClipboard(JSON.stringify(jsonOutput, null, 2))">
+              <button class="button is-small is-primary" @click="copyToClipboard(JSON.stringify(jsonOutput, null, 2))">
                 <span class="icon"><font-awesome-icon icon="copy" /></span>
                 <span>Copy</span>
               </button>
@@ -257,9 +257,9 @@
     <div v-show="activeTab === 'mapping'" class="columns is-multiline">
       <div class="column is-12">
         <div class="card">
-          <div class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-            <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-              <font-awesome-icon icon="exchange-alt" class="mr-2" />
+          <div class="card-header">
+            <p class="card-header-title">
+              <font-awesome-icon icon="exchange-alt" class="mr-2 has-text-blurple" />
               Interactive Visual Field Mapping
             </p>
           </div>
@@ -292,9 +292,9 @@
     <div v-show="activeTab === 'table-mapping'" class="columns is-multiline">
       <div class="column is-12">
         <div class="card">
-          <div class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-            <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-              <font-awesome-icon icon="table" class="mr-2" />
+          <div class="card-header">
+            <p class="card-header-title">
+              <font-awesome-icon icon="table" class="mr-2 has-text-blurple" />
               EDIFACT to JSON Field Mapping (Table View)
             </p>
           </div>
@@ -336,13 +336,13 @@
     <div v-show="activeTab === 'config'" class="columns is-multiline">
       <div class="column is-12">
         <div class="card">
-          <div class="card-header" style="background-color: #e8f4f8; border-bottom: 2px solid #082b3f;">
-            <p class="card-header-title" style="color: #082b3f; font-weight: bold;">
-              <font-awesome-icon icon="cog" class="mr-2" />
+          <div class="card-header">
+            <p class="card-header-title">
+              <font-awesome-icon icon="cog" class="mr-2 has-text-blurple" />
               Mapping Configuration (JSON)
             </p>
             <div class="card-header-icon">
-              <button class="button is-small" style="background-color: #082b3f; color: white; border: none;" @click="downloadConfig">
+              <button class="button is-small is-primary" @click="downloadConfig">
                 <span class="icon"><font-awesome-icon icon="download" /></span>
                 <span>Download</span>
               </button>
@@ -409,7 +409,7 @@ import MappingWidget from '@/components/MappingWidget.vue'
 const mappingConfigData = {
   "id": "COPARN_DEMO_20250201",
   "name": "COPARN EDIFACT Demo Mapping",
-  "description": "Complete field mapping configuration from COPARN EDIFACT to Westport JSON format",
+  "description": "Complete field mapping configuration from COPARN EDIFACT to Wdlnds JSON format",
   "sourceFormat": "COPARN_EDIFACT",
   "targetMessageType": "COPARN",
   "createdAt": "2025-02-01T08:30:00Z",
@@ -533,7 +533,7 @@ const mappingConfigData = {
     }
   ],
   "testData": {
-    "sampleEDIFACT": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'\nUNH+000000001+COPARN:D:95B:UN:SMDG20'\nBGM+11+COPARN240201001+9'\nDTM+137:202502010830:203'\nTDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'\nNAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'\nNAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'\nLOC+9+MYPKG:139:6'\nLOC+11+SGSIN:139:6'\nCNT+16:1'\nUNT+10+000000001'\nUNZ+1+00000012345678'",
+    "sampleEDIFACT": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'\nUNH+000000001+COPARN:D:95B:UN:SMDG20'\nBGM+11+COPARN240201001+9'\nDTM+137:202502010830:203'\nTDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'\nNAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'\nNAD+CF+WSTPRTS:160:86++WdlndsS MALAYSIA SDN BHD+PORT KLANG+++MY'\nLOC+9+MYPKG:139:6'\nLOC+11+SGSIN:139:6'\nCNT+16:1'\nUNT+10+000000001'\nUNZ+1+00000012345678'",
     "expectedJSON": {
       "interchange": {
         "sender_id": "MAEU",
@@ -553,7 +553,7 @@ const mappingConfigData = {
         },
         "receiver": {
           "code": "WSTPRTS",
-          "name": "WESTPORTS MALAYSIA SDN BHD",
+          "name": "WdlndsS MALAYSIA SDN BHD",
           "address": "PORT KLANG",
           "country": "MY"
         }
@@ -848,8 +848,8 @@ BGM+11+COPARN240201001+9'
 DTM+137:202502010830:203'
 TDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'
 NAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'
-NAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'
-NAD+CY+WSTCY1:160:86++WESTPORTS CY1+PORT KLANG+++MY'
+NAD+CF+WSTPRTS:160:86++WdlndsS MALAYSIA SDN BHD+PORT KLANG+++MY'
+NAD+CY+WSTCY1:160:86++WdlndsS CY1+PORT KLANG+++MY'
 NAD+CS+MYSIN:172:20++MAERSK SINGAPORE+SINGAPORE+++SG'
 RFF+BN:BK20250201001'
 RFF+VON:VSL2025'
@@ -891,7 +891,7 @@ UNZ+1+00000012345678'`,
           },
           "receiver": {
             "code": "WSTPRTS",
-            "name": "WESTPORTS MALAYSIA SDN BHD",
+            "name": "WdlndsS MALAYSIA SDN BHD",
             "country": "MY"
           },
           "vessel": {
@@ -1019,23 +1019,6 @@ UNZ+1+00000012345678'`,
 </script>
 
 <style scoped>
-.message.is-info {
-  background-color: #e8f4f8 !important;
-  border-left: 4px solid #082b3f !important;
-  color: #082b3f !important;
-}
-
-.message.is-info .message-header {
-  background-color: #082b3f !important;
-  color: white !important;
-  font-weight: bold;
-}
-
-.message.is-info .message-body {
-  background-color: #e8f4f8 !important;
-  color: #082b3f !important;
-}
-
 .coparn-demo {
   padding: 2rem 1rem;
 }

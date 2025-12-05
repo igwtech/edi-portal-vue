@@ -22,7 +22,7 @@
           </div>
           <div class="message-body">
             <p>
-              Westport uses standardized UN/EDIFACT message formats for all EDI communications. Partners can download these templates 
+              Wdlnds uses standardized UN/EDIFACT message formats for all EDI communications. Partners can download these templates 
               to understand the required message structure and integrate with our systems. Each template includes field mappings, examples, and implementation guides.
             </p>
             <p class="mt-3">
@@ -241,7 +241,7 @@
               <pre class="is-size-7 has-text-white"><code>{{ selectedMessageType.sampleData.edifact }}</code></pre>
             </div>
 
-            <p class="heading mt-5 mb-3">Westport JSON Format</p>
+            <p class="heading mt-5 mb-3">Wdlnds JSON Format</p>
             <div class="box has-background-dark">
               <pre class="is-size-7 has-text-white"><code>{{ JSON.stringify(selectedMessageType.sampleData.json, null, 2) }}</code></pre>
             </div>
@@ -273,7 +273,7 @@
                   <li>3. Review the message structure and field mappings</li>
                   <li>4. Use our Self-Service Mapping Tool to create custom mappings</li>
                   <li>5. Test your mappings with sample data</li>
-                  <li>6. Contact Westport support to enable production integration</li>
+                  <li>6. Contact Wdlnds support to enable production integration</li>
                 </ol>
               </div>
               <div class="column is-6">

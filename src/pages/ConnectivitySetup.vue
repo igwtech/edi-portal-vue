@@ -19,11 +19,11 @@
       <div class="column is-12">
         <div class="message is-info">
           <div class="message-header">
-            <p>Westport Push Method</p>
+            <p>Wdlnds Push Method</p>
           </div>
           <div class="message-body">
             <p>
-              Westport uses a push-based integration model where you specify your connectivity method and we provide the UAT endpoint for sending test messages. 
+              Wdlnds uses a push-based integration model where you specify your connectivity method and we provide the UAT endpoint for sending test messages. 
               Select your preferred method below and we'll guide you through the configuration process.
             </p>
           </div>
@@ -191,12 +191,12 @@
             <div class="box has-background-dark">
               <pre class="is-size-7 has-text-white"><code>
 Method: POST
-Endpoint: https://uat-api.westport.io/messages/receive
+Endpoint: https://uat-api.Wdlnds.io/messages/receive
 Content-Type: application/json
 Authorization: Bearer YOUR_API_KEY
 
 Example Request:
-curl -X POST https://uat-api.westport.io/messages/receive \
+curl -X POST https://uat-api.Wdlnds.io/messages/receive \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -d '{
@@ -255,7 +255,7 @@ Response:
             <div class="box has-background-dark">
               <pre class="is-size-7 has-text-white"><code>
 Method: POST
-Endpoint: https://uat-push.westport.io/v1/messages
+Endpoint: https://uat-push.Wdlnds.io/v1/messages
 Content-Type: application/json
 
 Headers Required:
@@ -316,7 +316,7 @@ Rate Limit: 1000 requests/hour</code></pre>
             <p class="heading is-size-6 mb-3">SFTP Connection Details</p>
             <div class="box has-background-dark">
               <pre class="is-size-7 has-text-white"><code>
-Host: uat-sftp.westport.io
+Host: uat-sftp.Wdlnds.io
 Port: 22
 Directory: /inbox/messages/
 Username: {your_username}
@@ -324,7 +324,7 @@ Authentication: SSH Key or Password
 File Format: JSON (preferred) or XML
 
 Example Command:
-sftp -i ~/.ssh/id_rsa -P 22 username@uat-sftp.westport.io
+sftp -i ~/.ssh/id_rsa -P 22 username@uat-sftp.Wdlnds.io
 put message.json /inbox/messages/</code></pre>
             </div>
 
@@ -391,7 +391,7 @@ put message.json /inbox/messages/</code></pre>
             <p class="heading is-size-6 mb-3">Email Configuration</p>
             <div class="box has-background-dark">
               <pre class="is-size-7 has-text-white"><code>
-Recipient Email: uat-messages@westport.io
+Recipient Email: uat-messages@Wdlnds.io
 Subject Format: EDI-{MessageType}-{PartnerID}
 Attachment Format: JSON or XML
 Max Attachment Size: 25MB
@@ -456,7 +456,7 @@ Supported Attachment Types:
             <div class="notification is-warning is-light mb-4">
               <p class="heading is-size-6 mb-2">⚠️ Requires Manual Setup</p>
               <p class="is-size-7">
-                EDI Network integration requires coordinated setup with both Westport and your VAN provider. 
+                EDI Network integration requires coordinated setup with both Wdlnds and your VAN provider. 
                 Contact our EDI support team to initiate the process.
               </p>
             </div>
@@ -464,7 +464,7 @@ Supported Attachment Types:
             <div class="box has-background-dark">
               <pre class="is-size-7 has-text-white"><code>
 VAN Provider Integration:
-- Westport EDI Network ID: WESTPORT001
+- Wdlnds EDI Network ID: Wdlnds001
 - Your Company ID: {Your_EDI_ID}
 
 Supported Protocols:
@@ -477,8 +477,8 @@ Standard: X12 EDI Format
 Version: 005010
 
 Contact EDI Support:
-Email: edi-support@westport.io
-Phone: +1-800-WESTPORT
+Email: edi-support@Wdlnds.io
+Phone: +1-800-Wdlnds
 Hours: 9AM-5PM EST, Monday-Friday</code></pre>
             </div>
 
@@ -523,7 +523,7 @@ Hours: 9AM-5PM EST, Monday-Friday</code></pre>
             <div class="notification is-info is-light">
               <p class="heading is-size-7 mb-2">Next Steps</p>
               <ol class="is-size-7">
-                <li>1. Contact our EDI support team at edi-support@westport.io</li>
+                <li>1. Contact our EDI support team at edi-support@Wdlnds.io</li>
                 <li>2. Provide your EDI ID and VAN provider information</li>
                 <li>3. Complete mailbox setup with your VAN provider</li>
                 <li>4. Exchange functional acknowledgments (997)</li>
@@ -590,7 +590,7 @@ Hours: 9AM-5PM EST, Monday-Friday</code></pre>
                     <td class="is-size-7">
                       <span v-if="config.method === 'api'">API Key: {{ config.data.apiKey.substring(0, 10) }}***</span>
                       <span v-else-if="config.method === 'https'">Partner: {{ config.data.partnerId }}</span>
-                      <span v-else-if="config.method === 'sftp'">{{ config.data.username }}@sftp.westport.io</span>
+                      <span v-else-if="config.method === 'sftp'">{{ config.data.username }}@sftp.Wdlnds.io</span>
                       <span v-else-if="config.method === 'email'">{{ config.data.senderEmail }}</span>
                       <span v-else-if="config.method === 'edi'">EDI ID: {{ config.data.ediId }}</span>
                     </td>

@@ -5,13 +5,13 @@
     
     <!-- Drawer Content -->
     <div class="drawer-panel">
-      <div class="drawer-header">
+      <div class="drawer-header has-background-white">
         <div>
-          <p class="title is-5">
+          <p class="title is-5 has-text-dark">
             <font-awesome-icon icon="list" class="mr-2" />
             Message Details & Audit Trail
           </p>
-          <p class="subtitle is-7">ID: {{ message?.id }}</p>
+          <p class="subtitle is-7 has-text-grey">ID: {{ message?.id }}</p>
         </div>
         <button class="delete is-large" @click="$emit('close')"></button>
       </div>
@@ -309,21 +309,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.button.is-success {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-
-  &:hover {
-    background-color: #0a3a52 !important;
-    border-color: #0a3a52 !important;
-  }
-
-  .icon {
-    color: white !important;
-  }
-}
-
 .log-drawer {
   position: fixed;
   top: 0;
@@ -336,11 +321,6 @@ export default {
   &.is-open {
     width: 500px;
   }
-}
-
-.box.has-background-info-light {
-  background-color: #0a3a52 !important;
-  color: white !important;
 }
 
 .drawer-backdrop {
@@ -397,7 +377,7 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: #ffffff;
 }
 
 .drawer-body {

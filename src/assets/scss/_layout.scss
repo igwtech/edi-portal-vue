@@ -1,0 +1,283 @@
+@use "sass:color";
+@use "variables" as *;
+
+// Layout Styles extracted from App.vue and modernized
+
+#wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: $body-background-color;
+
+  nav.navbar {
+    z-index: 100;
+    width: 100%;
+    background-color: $navbar-background-color;
+    box-shadow: $navbar-box-shadow;
+    border-bottom: 1px solid #e6ebf1;
+    height: $navbar-height;
+
+    .navbar-brand {
+        align-items: center;
+        padding-left: 1rem;
+    }
+
+    .navbar-item {
+        color: $navbar-item-color;
+        font-weight: 500;
+
+        &:hover {
+            color: $navbar-item-hover-color;
+            background-color: transparent;
+        }
+
+        &.has-text-white { // Override legacy class
+            color: $navbar-item-color !important;
+        }
+    }
+
+    .navbar-link {
+        color: $navbar-item-color;
+        &:hover {
+            color: $navbar-item-hover-color !important;
+        }
+        &.has-text-white {
+            color: $navbar-item-color !important;
+        }
+    }
+
+    .button {
+        &.is-dark {
+            background-color: transparent;
+            color: $text;
+            border: 1px solid transparent;
+            
+            &:hover {
+                color: $primary;
+                background-color: color.change($primary, $alpha: 0.05);
+            }
+        }
+    }
+
+    .navbar-dropdown {
+        background-color: #ffffff;
+        border: 1px solid #e6ebf1;
+        box-shadow: $card-shadow;
+        border-radius: $radius;
+        padding: 0.5rem;
+        min-width: 220px;
+
+        .navbar-item {
+            color: $text !important;
+            border-radius: $radius-small;
+            margin-bottom: 2px;
+            padding: 0.5rem 1rem;
+            
+            &:hover {
+                background-color: #f7f9fc !important;
+                color: $primary !important;
+            }
+            
+            &.is-active {
+                background-color: color.change($primary, $alpha: 0.1) !important;
+                color: $primary !important;
+                font-weight: 600;
+            }
+        }
+    }
+  }
+
+  // Sidebar
+  aside.menu {
+    background-color: #ffffff;
+    border-right: 1px solid #e6ebf1;
+    width: 260px;
+    height: calc(100vh - #{$navbar-height});
+    position: fixed;
+    top: $navbar-height;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+    transition: width 0.3s ease;
+
+    .menu-header {
+      padding: 0 1.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid #f7f9fc;
+      margin-bottom: 1rem;
+    }
+
+    .menu-logo {
+      max-width: 140px;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-role-indicator {
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-weight: 600;
+      display: inline-block;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      
+      &.role-Wdlnds {
+        background-color: color.change($danger, $alpha: 0.1);
+        color: $danger;
+      }
+      
+      &.role-partner-uat {
+        background-color: color.change($warning, $alpha: 0.1);
+        color: color.adjust($warning, $lightness: -10%);
+      }
+      
+      &.role-partner-live {
+        background-color: color.change($success, $alpha: 0.1);
+        color: color.adjust($success, $lightness: -10%);
+      }
+    }
+
+    .menu-list {
+      padding: 0 1rem;
+
+      li {
+          margin-bottom: 2px;
+      }
+      
+      a.menu-item {
+        padding: 0.6rem 1rem;
+        color: $text;
+        border-radius: $radius;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background-color: #f7f9fc;
+          color: $primary;
+        }
+
+        &.is-active, &.router-link-active {
+          background-color: color.change($primary, $alpha: 0.08);
+          color: $primary;
+          font-weight: 600;
+
+          .icon {
+              color: $primary;
+          }
+        }
+      }
+    }
+
+    .icon {
+        color: #8898aa;
+        transition: color 0.2s ease;
+    }
+
+    .menu-footer {
+      margin-top: auto;
+      padding: 1rem 1.5rem;
+      
+      .footer-separator {
+          background-color: #e6ebf1;
+          height: 1px;
+          margin: 1rem 0;
+      }
+
+      .footer-logout {
+        color: $text;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        padding: 0.5rem;
+        border-radius: $radius;
+        transition: all 0.2s;
+
+        &:hover {
+          color: $danger;
+          background-color: color.change($danger, $alpha: 0.05);
+        }
+      }
+    }
+  }
+
+  .main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin-left: 260px;
+    padding-top: $navbar-height;
+    background-color: $body-background-color;
+
+    .section {
+      flex-grow: 1;
+      padding: 2rem;
+    }
+
+    .footer {
+      background-color: transparent;
+      padding: 1.5rem;
+      border-top: 1px solid #e6ebf1;
+      font-size: 0.85rem;
+      color: #8898aa;
+    }
+  }
+
+  .main-content-centered {
+    margin-left: 0;
+    padding-top: $navbar-height;
+  }
+}
+
+// Badge counters
+.badge-counter {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: $danger;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    border: 2px solid #fff;
+}
+
+// Status badges
+.badge {
+  padding: 0.35em 0.65em;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+
+  &.is-success {
+    background-color: color.change($success, $alpha: 0.1);
+    color: color.adjust($success, $lightness: -10%);
+  }
+
+  &.is-warning {
+    background-color: color.change($warning, $alpha: 0.1);
+    color: color.adjust($warning, $lightness: -15%);
+  }
+
+  &.is-danger {
+    background-color: color.change($danger, $alpha: 0.1);
+    color: $danger;
+  }
+
+  &.is-info {
+    background-color: color.change($info, $alpha: 0.1);
+    color: $info;
+  }
+}

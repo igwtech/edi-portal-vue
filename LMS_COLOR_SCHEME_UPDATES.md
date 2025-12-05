@@ -2,7 +2,7 @@
 
 ## Blue Color Palette Applied
 
-The DespaQ LMS now uses a cohesive blue color scheme throughout all training components, matching the overall application theme:
+The Kontext LMS now uses a cohesive blue color scheme throughout all training components, matching the overall application theme:
 
 ### Primary Colors Used
 
@@ -76,7 +76,7 @@ Six gradient variations are used across course cards for visual distinction whil
 
 ## Benefits
 
-✅ **Consistent Branding** - Matches DespaQ application theme  
+✅ **Consistent Branding** - Matches Kontext application theme  
 ✅ **No Load Delays** - All styling is CSS/SVG based  
 ✅ **Professional Look** - Modern gradient design  
 ✅ **Accessible** - High contrast colors for readability  

@@ -147,7 +147,7 @@ class MessageQueue {
       messageType: message.targetFormat,
       data: transformedData,
       timestamp: new Date().toISOString(),
-      source: 'DespaQ EDIC 2.0'
+      source: 'Kontext EDIC 2.0'
     }
 
     try {
@@ -225,7 +225,7 @@ class MessageQueue {
 
     const emailPayload = {
       to: message.credentials.recipientEmail,
-      from: message.credentials.senderEmail || 'noreply@westport.io',
+      from: message.credentials.senderEmail || 'noreply@Wdlnds.io',
       subject: `${message.targetFormat.toUpperCase()} Message: ${message.correlationId}`,
       body: `
         <p>Message Type: <strong>${message.targetFormat}</strong></p>

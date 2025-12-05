@@ -183,10 +183,10 @@ Download a CSV file containing all audit trail information.
 **Example CSV Output:**
 ```
 ItemId,Code,Action,Field,OldValue,NewValue,User,Timestamp,Version
-iso-20gp-001,20GP,CREATE,code,,20GP,admin@despaq.com,2025-10-01T09:33:00Z,v1.0
-iso-20gp-001,20GP,CREATE,description,,20' General Purpose,admin@despaq.com,2025-10-01T09:33:00Z,v1.0
-iso-20gp-001,20GP,UPDATE,description,20' General Purpose,20-foot Container,admin@despaq.com,2025-10-01T10:15:00Z,v1.1
-iso-20gp-001,20GP,RESTORE,description,20-foot Container,20' General Purpose,admin@despaq.com,2025-10-01T11:00:00Z,v1.2
+iso-20gp-001,20GP,CREATE,code,,20GP,admin@KontextSystems.com,2025-10-01T09:33:00Z,v1.0
+iso-20gp-001,20GP,CREATE,description,,20' General Purpose,admin@KontextSystems.com,2025-10-01T09:33:00Z,v1.0
+iso-20gp-001,20GP,UPDATE,description,20' General Purpose,20-foot Container,admin@KontextSystems.com,2025-10-01T10:15:00Z,v1.1
+iso-20gp-001,20GP,RESTORE,description,20-foot Container,20' General Purpose,admin@KontextSystems.com,2025-10-01T11:00:00Z,v1.2
 ```
 
 ---
@@ -301,7 +301,7 @@ Each configuration record contains:
   id: "unique-identifier",
   code: "unique-code",
   description: "human-readable",
-  createdBy: "admin@despaq.com",
+  createdBy: "admin@KontextSystems.com",
   createdAt: "2025-10-01T09:33:00Z",
   lastModifiedBy: "user@email.com",
   lastModifiedAt: "2025-10-01T10:15:00Z",

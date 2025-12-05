@@ -43,7 +43,7 @@
                 v-model="config.endpoint" 
                 type="url" 
                 class="input" 
-                placeholder="https://api.westport.io/v1/messages"
+                placeholder="https://api.Wdlnds.io/v1/messages"
               >
               <span class="icon is-left"><i class="fas fa-globe"></i></span>
             </div>
@@ -269,7 +269,7 @@
       <div v-show="activeTab === 'request'" class="content">
         <h5>HTTP POST Request Format</h5>
         <pre class="is-family-monospace is-size-7" style="background: #f5f5f5; padding: 15px; border-radius: 4px; overflow-x: auto;">POST /v1/messages HTTP/1.1
-Host: api.westport.io
+Host: api.Wdlnds.io
 Authorization: Bearer sk_live_xxx
 Content-Type: application/json
 X-API-Version: 2.0
@@ -382,7 +382,7 @@ X-Correlation-ID: corr-xxx-yyy-zzz
             <tr>
               <td><code>403</code></td>
               <td>Forbidden - Partner not authorized</td>
-              <td>Contact Westport support</td>
+              <td>Contact Wdlnds support</td>
             </tr>
             <tr>
               <td><code>409</code></td>
@@ -440,7 +440,7 @@ export default {
     return {
       config: {
         adapter: 'api',
-        endpoint: 'https://api.westport.io/v1/messages',
+        endpoint: 'https://api.Wdlnds.io/v1/messages',
         credentials: {
           apiKey: 'sk_demo_rest_api_key_12345',
           partnerId: 'WP-DEMO-001'
@@ -565,29 +565,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.button.is-info {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-info .icon {
-  color: white !important;
-}
-
-.notification.is-info {
-  background-color: #e8f4f8 !important;
-  border-color: #082b3f !important;
-}
-
-.notification.is-info strong {
-  color: #082b3f !important;
-}
+// Styles removed to use global theme
 </style>
 
 <style scoped>

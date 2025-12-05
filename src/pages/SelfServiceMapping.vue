@@ -10,7 +10,7 @@
     <div class="columns is-multiline">
       <div class="column is-12">
         <h1 class="title">Self-Service Mapping Engine</h1>
-        <p class="subtitle">Upload your message format and create custom mappings to Westport's standardized formats</p>
+        <p class="subtitle">Upload your message format and create custom mappings to Wdlnds's standardized formats</p>
       </div>
     </div>
 
@@ -23,7 +23,7 @@
           </div>
           <div class="message-body">
             <p>
-              This self-service tool allows you to upload your own message format and create field-level mappings to Westport's standardized UN/EDIFACT formats. 
+              This self-service tool allows you to upload your own message format and create field-level mappings to Wdlnds's standardized UN/EDIFACT formats. 
               You can define transformation rules, test your mappings with sample data, and export the configuration for use in your integration.
             </p>
             <p class="mt-3">
@@ -117,11 +117,11 @@
             <!-- Step 2: Select Target -->
             <div v-show="currentStep === 2" class="step-content">
               <p class="heading mb-3">Step 2: Select Target Message Type</p>
-              <p class="mb-4">Choose which Westport message type you want to map your format to.</p>
+              <p class="mb-4">Choose which Wdlnds message type you want to map your format to.</p>
 
               <div class="box mb-4">
                 <div class="field">
-                  <label class="label">Target Westport Message Type</label>
+                  <label class="label">Target Wdlnds Message Type</label>
                   <div class="control">
                     <div class="select is-fullwidth">
                       <select v-model="selectedTargetMessageType">

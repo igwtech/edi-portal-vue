@@ -1,7 +1,7 @@
 {
   "id": "COPARN_DEMO_20250201",
   "name": "COPARN EDIFACT Demo Mapping",
-  "description": "Complete field mapping configuration from COPARN EDIFACT to Westport JSON format",
+  "description": "Complete field mapping configuration from COPARN EDIFACT to Wdlnds JSON format",
   "sourceFormat": "COPARN_EDIFACT",
   "targetMessageType": "COPARN",
   "createdAt": "2025-02-01T08:30:00Z",
@@ -125,7 +125,7 @@
     }
   ],
   "testData": {
-    "sampleEDIFACT": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'\nUNH+000000001+COPARN:D:95B:UN:SMDG20'\nBGM+11+COPARN240201001+9'\nDTM+137:202502010830:203'\nTDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'\nNAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'\nNAD+CF+WSTPRTS:160:86++WESTPORTS MALAYSIA SDN BHD+PORT KLANG+++MY'\nLOC+9+MYPKG:139:6'\nLOC+11+SGSIN:139:6'\nCNT+16:1'\nUNT+10+000000001'\nUNZ+1+00000012345678'",
+    "sampleEDIFACT": "UNB+UNOA:2+MAEU+WSTPRTS+250201:0830+00000012345678'\nUNH+000000001+COPARN:D:95B:UN:SMDG20'\nBGM+11+COPARN240201001+9'\nDTM+137:202502010830:203'\nTDT+20+VSL2025+1++MAEU:172:20++MYSIN:172:20'\nNAD+MS+MAEU:172:20++MAERSK LINE MALAYSIA SDN BHD+KUALA LUMPUR+++MY'\nNAD+CF+WSTPRTS:160:86++WdlndsS MALAYSIA SDN BHD+PORT KLANG+++MY'\nLOC+9+MYPKG:139:6'\nLOC+11+SGSIN:139:6'\nCNT+16:1'\nUNT+10+000000001'\nUNZ+1+00000012345678'",
     "expectedJSON": {
       "interchange": {
         "sender_id": "MAEU",
@@ -145,7 +145,7 @@
         },
         "receiver": {
           "code": "WSTPRTS",
-          "name": "WESTPORTS MALAYSIA SDN BHD",
+          "name": "WdlndsS MALAYSIA SDN BHD",
           "address": "PORT KLANG",
           "country": "MY"
         }

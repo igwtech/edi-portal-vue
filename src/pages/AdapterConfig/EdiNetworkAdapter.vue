@@ -94,7 +94,7 @@
               <textarea 
                 v-model="config.credentials.receiverCodes" 
                 class="textarea" 
-                placeholder="WESTPORT&#10;WESTPORT2&#10;WESTPORT3"
+                placeholder="Wdlnds&#10;Wdlnds2&#10;Wdlnds3"
                 rows="4"
               ></textarea>
             </div>
@@ -146,7 +146,7 @@
                 v-model="config.van.host" 
                 type="text" 
                 class="input" 
-                placeholder="ebridge.westport.io"
+                placeholder="ebridge.Wdlnds.io"
               >
               <span class="icon is-left"><i class="fas fa-server"></i></span>
             </div>
@@ -175,7 +175,7 @@
                 v-model="config.van.as2.url" 
                 type="url" 
                 class="input" 
-                placeholder="https://ebridge.westport.io/as2"
+                placeholder="https://ebridge.Wdlnds.io/as2"
               >
               <span class="icon is-left"><i class="fas fa-globe"></i></span>
             </div>
@@ -215,7 +215,7 @@
                 v-model="config.van.mailboxName" 
                 type="text" 
                 class="input" 
-                placeholder="/c=us/admd=telecom/prmd=westport"
+                placeholder="/c=us/admd=telecom/prmd=Wdlnds"
               >
             </div>
           </div>
@@ -487,7 +487,7 @@
               <textarea 
                 v-model="testEdi" 
                 class="textarea" 
-                placeholder="ISA*00*          *00*          *01*MAERSK     *01*WESTPORT   *..."
+                placeholder="ISA*00*          *00*          *01*MAERSK     *01*Wdlnds   *..."
                 rows="10"
               ></textarea>
             </div>
@@ -600,8 +600,8 @@
 
       <div v-show="activeTab === 'x12'" class="content">
         <h5>X12 EDI Format Example</h5>
-        <pre class="is-family-monospace is-size-7" style="background: #f5f5f5; padding: 15px; border-radius: 4px; overflow-x: auto;">ISA*00*          *00*          *01*MAERSK     *01*WESTPORT   *210115*1030*U*00401*000000001*0*P*:*
-GS*SH*MAERSK*WESTPORT*20210115*1030*1*X*004010*
+        <pre class="is-family-monospace is-size-7" style="background: #f5f5f5; padding: 15px; border-radius: 4px; overflow-x: auto;">ISA*00*          *00*          *01*MAERSK     *01*Wdlnds   *210115*1030*U*00401*000000001*0*P*:*
+GS*SH*MAERSK*Wdlnds*20210115*1030*1*X*004010*
 ST*856*0001*005010X106A1*
 BIN*001*MAEU1234567*
 NM101*WH*2*MAERSK WAREHOUSE*
@@ -727,19 +727,19 @@ export default {
           ediId: 'MAERSK123456789',
           ediQualifier: '01',
           senderCode: 'MAERSK',
-          receiverCodes: 'WESTPORT\nWESTPORT2',
+          receiverCodes: 'Wdlnds\nWdlnds2',
           companyName: 'Maersk Line Limited'
         },
         van: {
           provider: 'ebridge',
-          host: 'ebridge.westport.io',
+          host: 'ebridge.Wdlnds.io',
           protocol: 'as2',
           as2: {
-            url: 'https://ebridge.westport.io/as2'
+            url: 'https://ebridge.Wdlnds.io/as2'
           },
           username: 'edi_partner',
           password: 'edi_password',
-          mailboxName: '/c=us/admd=telecom/prmd=westport'
+          mailboxName: '/c=us/admd=telecom/prmd=Wdlnds'
         },
         message: {
           envelopeType: 'x12',
@@ -767,7 +767,7 @@ export default {
           verifyServerCert: true
         }
       },
-      testEdi: "ISA*00*          *00*          *01*MAERSK     *01*WESTPORT   *210115*1030*U*00401*000000001*0*P*:*\nGS*SH*MAERSK*WESTPORT*20210115*1030*1*X*004010*\nST*856*0001*\nBIN*001*TEST123456*\nSE*5*0001*\nGE*1*1*\nIEA*1*000000001*",
+      testEdi: "ISA*00*          *00*          *01*MAERSK     *01*Wdlnds   *210115*1030*U*00401*000000001*0*P*:*\nGS*SH*MAERSK*Wdlnds*20210115*1030*1*X*004010*\nST*856*0001*\nBIN*001*TEST123456*\nSE*5*0001*\nGE*1*1*\nIEA*1*000000001*",
       testInProgress: false,
       showTestResults: false,
       testResult: {},
@@ -787,10 +787,10 @@ export default {
   methods: {
     updateProviderDefaults() {
       const defaults = {
-        ebridge: { host: 'ebridge.westport.io', protocol: 'as2' },
-        inovis: { host: 'inovis.westport.io', protocol: 'as2' },
-        sitel: { host: 'sitel.westport.io', protocol: 'as2' },
-        axway: { host: 'axway.westport.io', protocol: 'as2' }
+        ebridge: { host: 'ebridge.Wdlnds.io', protocol: 'as2' },
+        inovis: { host: 'inovis.Wdlnds.io', protocol: 'as2' },
+        sitel: { host: 'sitel.Wdlnds.io', protocol: 'as2' },
+        axway: { host: 'axway.Wdlnds.io', protocol: 'as2' }
       }
       const provider = this.config.van.provider
       if (defaults[provider]) {
@@ -801,9 +801,9 @@ export default {
 
     updateProtocolDefaults() {
       const protocols = {
-        as2: { url: 'https://ebridge.westport.io/as2' },
+        as2: { url: 'https://ebridge.Wdlnds.io/as2' },
         as3: { url: null },
-        x400: { mailbox: '/c=us/admd=telecom/prmd=westport' }
+        x400: { mailbox: '/c=us/admd=telecom/prmd=Wdlnds' }
       }
       const protocol = this.config.van.protocol
       if (protocols[protocol]) {
@@ -877,29 +877,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.button.is-info {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-info .icon {
-  color: white !important;
-}
-
-.notification.is-info {
-  background-color: #e8f4f8 !important;
-  border-color: #082b3f !important;
-}
-
-.notification.is-info strong {
-  color: #082b3f !important;
-}
+// Styles removed to use global theme
 </style>
 
 <style scoped>

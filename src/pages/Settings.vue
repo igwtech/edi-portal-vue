@@ -89,7 +89,7 @@
                         <div class="field">
                           <label class="label">System Name</label>
                           <div class="control has-icons-left">
-                            <input class="input" type="text" placeholder="EDIC Westports Demo" v-model="systemSettings.systemName">
+                            <input class="input" type="text" placeholder="EDIC Wdlndss Demo" v-model="systemSettings.systemName">
                             <span class="icon is-left"><font-awesome-icon icon="edit" /></span>
                           </div>
                         </div>
@@ -241,11 +241,11 @@
                   </div>
 
                   <div class="mt-5">
-                    <button class="button mr-2" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="saveSystemSettings">
+                    <button class="button is-primary mr-2" @click="saveSystemSettings">
                       <span class="icon"><font-awesome-icon icon="save" /></span>
                       <span>Save Settings</span>
                     </button>
-                    <button class="button" style="background-color: #0a3a52; border-color: #0a3a52; color: white;" @click="resetSystemSettings">
+                    <button class="button is-light" @click="resetSystemSettings">
                       <span class="icon"><font-awesome-icon icon="sync" /></span>
                       <span>Reset to Defaults</span>
                     </button>
@@ -268,7 +268,7 @@
           </h2>
           
           <div class="mb-4">
-            <button class="button" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="openAddUserModal">
+            <button class="button is-primary" @click="openAddUserModal">
               <span class="icon"><font-awesome-icon icon="user-plus" /></span>
               <span>Add New User</span>
             </button>
@@ -338,14 +338,14 @@
           <div class="columns is-multiline">
             <div class="column is-12">
               <div class="card mb-5">
-                <header class="card-header" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);">
-                  <p class="card-header-title has-text-white">
-                    <font-awesome-icon icon="user-tie" class="mr-2" />
+                <header class="card-header">
+                  <p class="card-header-title">
+                    <font-awesome-icon icon="user-tie" class="mr-2 has-text-blurple" />
                     Role Management
                   </p>
                 </header>
                 <div class="card-content">
-                  <button class="button mb-4" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="openCreateRoleModal">
+                  <button class="button is-primary mb-4" @click="openCreateRoleModal">
                     <span class="icon"><font-awesome-icon icon="plus-circle" /></span>
                     <span>Create New Role</span>
                   </button>
@@ -372,9 +372,9 @@
           <div class="columns is-multiline">
             <div class="column is-12">
               <div class="card">
-                <header class="card-header" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);">
-                  <p class="card-header-title has-text-white">
-                    <font-awesome-icon icon="th" class="mr-2" />
+                <header class="card-header">
+                  <p class="card-header-title">
+                    <font-awesome-icon icon="th" class="mr-2 has-text-blurple" />
                     Permission Matrix by Role
                   </p>
                 </header>
@@ -440,9 +440,9 @@
           <div class="columns is-multiline mt-4">
             <div class="column is-12">
               <div class="card">
-                <header class="card-header" style="background: linear-gradient(135deg, #0a3a52 0%, #082b3f 100%);">
-                  <p class="card-header-title has-text-white">
-                    <font-awesome-icon icon="key" class="mr-2" />
+                <header class="card-header">
+                  <p class="card-header-title">
+                    <font-awesome-icon icon="key" class="mr-2 has-text-blurple" />
                     Resource & Data Permissions
                   </p>
                 </header>
@@ -483,7 +483,7 @@
           </div>
 
           <div class="mt-5">
-            <button class="button mr-2" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="saveRBACConfiguration">
+            <button class="button is-primary mr-2" @click="saveRBACConfiguration">
               <span class="icon"><font-awesome-icon icon="save" /></span>
               <span>Save RBAC Configuration</span>
             </button>
@@ -546,7 +546,7 @@
               <div class="column is-3">
                 <div class="field">
                   <label class="label">&nbsp;</label>
-                  <button class="button is-fullwidth" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="searchSystemLogs">
+                  <button class="button is-primary is-fullwidth" @click="searchSystemLogs">
                     <span class="icon"><font-awesome-icon icon="search" /></span>
                     <span>Search Logs</span>
                   </button>
@@ -654,7 +654,7 @@
               <div class="column is-3">
                 <div class="field">
                   <label class="label">&nbsp;</label>
-                  <button class="button is-fullwidth" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="searchAuditLogs">
+                  <button class="button is-primary is-fullwidth" @click="searchAuditLogs">
                     <span class="icon"><font-awesome-icon icon="search" /></span>
                     <span>Search Audit</span>
                   </button>
@@ -729,7 +729,7 @@
                   <p class="title is-6 mb-3">{{ report.value }}</p>
                   <p class="subtitle is-7 has-text-grey">{{ report.description }}</p>
                   <div class="mt-3">
-                    <button class="button is-small is-fullwidth" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="downloadReport(report)">
+                    <button class="button is-small is-primary is-fullwidth" @click="downloadReport(report)">
                       <font-awesome-icon icon="file-download" class="mr-1" />
                       Download
                     </button>
@@ -741,9 +741,9 @@
 
           <!-- System Health Dashboard -->
           <div class="card mb-5">
-            <header class="card-header" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);">
-              <p class="card-header-title has-text-white">
-                <font-awesome-icon icon="heartbeat" class="mr-2" />
+            <header class="card-header">
+              <p class="card-header-title">
+                <font-awesome-icon icon="heartbeat" class="mr-2 has-text-blurple" />
                 System Health Overview
               </p>
             </header>
@@ -860,8 +860,8 @@
     <div :class="['modal', { 'is-active': modals.addUser }]">
       <div class="modal-background" @click="modals.addUser = false"></div>
       <div class="modal-card">
-        <header class="modal-card-head" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);">
-          <p class="modal-card-title has-text-white">Add New User</p>
+        <header class="modal-card-head">
+          <p class="modal-card-title">Add New User</p>
           <button class="delete" aria-label="close" @click="modals.addUser = false"></button>
         </header>
         <section class="modal-card-body">
@@ -881,7 +881,7 @@
           <div class="field">
             <label class="label">Email</label>
             <div class="control has-icons-left">
-              <input class="input" type="email" placeholder="john@westports.com" v-model="newUserForm.email">
+              <input class="input" type="email" placeholder="john@Wdlndss.com" v-model="newUserForm.email">
               <span class="icon is-left"><font-awesome-icon icon="envelope" /></span>
             </div>
           </div>
@@ -908,7 +908,7 @@
         </section>
         <footer class="modal-card-foot">
           <button class="button" @click="modals.addUser = false">Cancel</button>
-          <button class="button" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="saveNewUser">
+          <button class="button is-primary" @click="saveNewUser">
             <span class="icon"><font-awesome-icon icon="save" /></span>
             <span>Create User</span>
           </button>
@@ -920,8 +920,8 @@
     <div :class="['modal', { 'is-active': modals.editRole }]">
       <div class="modal-background" @click="modals.editRole = false"></div>
       <div class="modal-card">
-        <header class="modal-card-head" style="background: linear-gradient(135deg, #0a3a52 0%, #082b3f 100%);">
-          <p class="modal-card-title has-text-white">Edit Role</p>
+        <header class="modal-card-head">
+          <p class="modal-card-title">Edit Role</p>
           <button class="delete" aria-label="close" @click="modals.editRole = false"></button>
         </header>
         <section class="modal-card-body" v-if="selectedRole">
@@ -960,7 +960,7 @@
         </section>
         <footer class="modal-card-foot">
           <button class="button" @click="modals.editRole = false">Cancel</button>
-          <button class="button" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="saveEditedRole">
+          <button class="button is-primary" @click="saveEditedRole">
             <span class="icon"><font-awesome-icon icon="save" /></span>
             <span>Save Changes</span>
           </button>
@@ -972,8 +972,8 @@
     <div :class="['modal', { 'is-active': modals.createRole }]">
       <div class="modal-background" @click="modals.createRole = false"></div>
       <div class="modal-card">
-        <header class="modal-card-head" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);">
-          <p class="modal-card-title has-text-white">Create New Role</p>
+        <header class="modal-card-head">
+          <p class="modal-card-title">Create New Role</p>
           <button class="delete" aria-label="close" @click="modals.createRole = false"></button>
         </header>
         <section class="modal-card-body">
@@ -1013,7 +1013,7 @@
         </section>
         <footer class="modal-card-foot">
           <button class="button" @click="modals.createRole = false">Cancel</button>
-          <button class="button" style="background-color: #082b3f; border-color: #082b3f; color: white;" @click="saveNewRole">
+          <button class="button is-primary" @click="saveNewRole">
             <span class="icon"><font-awesome-icon icon="plus-circle" /></span>
             <span>Create Role</span>
           </button>
@@ -1064,7 +1064,7 @@ export default {
       
       // System Parameters
       systemSettings: {
-        systemName: 'EDIC Westports Demo',
+        systemName: 'EDIC Wdlndss Demo',
         systemVersion: 'v2.3.8',
         environment: 'Production',
         timezone: 'UTC',
@@ -1085,11 +1085,11 @@ export default {
       
       // User Management
       userList: [
-        { id: 1, username: 'admin', fullName: 'Administrator', email: 'admin@westports.com', role: 'Admin', active: true, lastLogin: '2025-11-27 14:32:15' },
-        { id: 2, username: 'john.doe', fullName: 'John Doe', email: 'john@westports.com', role: 'Manager', active: true, lastLogin: '2025-11-27 09:15:42' },
-        { id: 3, username: 'jane.smith', fullName: 'Jane Smith', email: 'jane@westports.com', role: 'Operator', active: true, lastLogin: '2025-11-26 16:45:30' },
-        { id: 4, username: 'bob.wilson', fullName: 'Bob Wilson', email: 'bob@westports.com', role: 'Viewer', active: false, lastLogin: '2025-11-20 11:22:10' },
-        { id: 5, username: 'alice.brown', fullName: 'Alice Brown', email: 'alice@westports.com', role: 'Operator', active: true, lastLogin: '2025-11-27 10:05:22' }
+        { id: 1, username: 'admin', fullName: 'Administrator', email: 'admin@Wdlndss.com', role: 'Admin', active: true, lastLogin: '2025-11-27 14:32:15' },
+        { id: 2, username: 'john.doe', fullName: 'John Doe', email: 'john@Wdlndss.com', role: 'Manager', active: true, lastLogin: '2025-11-27 09:15:42' },
+        { id: 3, username: 'jane.smith', fullName: 'Jane Smith', email: 'jane@Wdlndss.com', role: 'Operator', active: true, lastLogin: '2025-11-26 16:45:30' },
+        { id: 4, username: 'bob.wilson', fullName: 'Bob Wilson', email: 'bob@Wdlndss.com', role: 'Viewer', active: false, lastLogin: '2025-11-20 11:22:10' },
+        { id: 5, username: 'alice.brown', fullName: 'Alice Brown', email: 'alice@Wdlndss.com', role: 'Operator', active: true, lastLogin: '2025-11-27 10:05:22' }
       ],
       
       // RBAC
@@ -1181,7 +1181,7 @@ export default {
     
     resetSystemSettings() {
       this.systemSettings = {
-        systemName: 'EDIC Westports Demo',
+        systemName: 'EDIC Wdlndss Demo',
         systemVersion: 'v2.3.8',
         environment: 'Production',
         timezone: 'UTC',
@@ -1383,12 +1383,12 @@ export default {
 }
 
 .role-card.has-background-dark-blue {
-  background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%) !important;
+  background-color: #635bff !important;
   color: white;
 }
 
 .role-card.has-background-black {
-  background-color: #1a1a1a !important;
+  background-color: #32325d !important;
   color: white;
 }
 
@@ -1421,8 +1421,8 @@ export default {
 }
 
 .tabs ul li.is-active a {
-  border-bottom-color: #082b3f;
-  color: #082b3f;
+  border-bottom-color: #635bff;
+  color: #635bff;
 }
 
 /* Modal Styling */

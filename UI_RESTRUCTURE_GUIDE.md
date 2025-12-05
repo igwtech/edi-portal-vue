@@ -6,7 +6,7 @@
 ```
 Grid Row:
 ┌────────────────────────────────────────────────────────────────┐
-│ 20GP │ 20' General Purpose │ admin@despaq.com │ 10/01/25 │
+│ 20GP │ 20' General Purpose │ admin@KontextSystems.com │ 10/01/25 │
 │ [Edit] [Delete] │ [Version History] │
 │   ↓ Separate buttons and actions
 └────────────────────────────────────────────────────────────────┘
@@ -24,7 +24,7 @@ Clicking buttons would:
 ```
 Grid Row:
 ┌────────────────────────────────────────────────────────────────┐
-│ 20GP │ 20' General Purpose │ admin@despaq.com │ 10/01/25 │
+│ 20GP │ 20' General Purpose │ admin@KontextSystems.com │ 10/01/25 │
 │                          Click row to view details →
 └────────────────────────────────────────────────────────────────┘
                              ↓

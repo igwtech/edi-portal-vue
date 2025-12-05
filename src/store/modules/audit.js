@@ -8,7 +8,7 @@ export default {
         actor: "John Doe",
         action: "Partner Registration",
         details: "Registered new partner: Maersk",
-        timestamp: "2024-10-05T10:30:00Z",
+        timestamp: "2025-10-05T10:30:00Z",
         status: "Completed"
       },
       {
@@ -17,7 +17,7 @@ export default {
         actor: "Jane Smith",
         action: "Updated Mapping Rules",
         details: "Modified COPARN mapping for container field validation",
-        timestamp: "2024-10-05T09:15:00Z",
+        timestamp: "2025-10-05T09:15:00Z",
         status: "Approved"
       },
       {
@@ -26,7 +26,7 @@ export default {
         actor: "Admin User",
         action: "Partner Approval",
         details: "Approved CMA CGM for production deployment",
-        timestamp: "2024-10-04T16:45:00Z",
+        timestamp: "2025-10-04T16:45:00Z",
         status: "Completed"
       },
       {
@@ -35,7 +35,7 @@ export default {
         actor: "System",
         action: "Message Reprocessing",
         details: "Reprocessed failed message MSG002",
-        timestamp: "2024-10-04T14:20:00Z",
+        timestamp: "2025-10-04T14:20:00Z",
         status: "Completed"
       },
       {
@@ -44,7 +44,7 @@ export default {
         actor: "Sarah Wilson",
         action: "Partner Configuration",
         details: "Updated Hapag-Lloyd message type subscriptions",
-        timestamp: "2024-10-04T13:30:00Z",
+        timestamp: "2025-10-04T13:30:00Z",
         status: "Completed"
       },
       {
@@ -53,7 +53,7 @@ export default {
         actor: "Mike Johnson",
         action: "SLA Threshold Update",
         details: "Modified CODECO processing time threshold from 3 to 2.5 minutes",
-        timestamp: "2024-10-04T12:15:00Z",
+        timestamp: "2025-10-04T12:15:00Z",
         status: "Approved"
       },
       {
@@ -62,7 +62,7 @@ export default {
         actor: "Lisa Chen",
         action: "New Mapping Created",
         details: "Created IFTMIN mapping rules for container instructions",
-        timestamp: "2024-10-04T11:00:00Z",
+        timestamp: "2025-10-04T11:00:00Z",
         status: "Pending"
       },
       {
@@ -71,7 +71,7 @@ export default {
         actor: "David Brown",
         action: "Partner Deactivation",
         details: "Temporarily deactivated Evergreen due to integration issues",
-        timestamp: "2024-10-04T10:45:00Z",
+        timestamp: "2025-10-04T10:45:00Z",
         status: "Completed"
       },
       {
@@ -80,7 +80,7 @@ export default {
         actor: "Admin User",
         action: "Security Review",
         details: "Approved security audit recommendations for API endpoints",
-        timestamp: "2024-10-04T09:30:00Z",
+        timestamp: "2025-10-04T09:30:00Z",
         status: "Approved"
       },
       {
@@ -89,7 +89,7 @@ export default {
         actor: "Tom Anderson",
         action: "Database Maintenance",
         details: "Performed routine database optimization and cleanup",
-        timestamp: "2024-10-04T08:00:00Z",
+        timestamp: "2025-10-04T08:00:00Z",
         status: "Completed"
       },
       {
@@ -98,7 +98,7 @@ export default {
         actor: "Emily Davis",
         action: "Contact Update",
         details: "Updated primary contact information for COSCO",
-        timestamp: "2024-10-03T16:20:00Z",
+        timestamp: "2025-10-03T16:20:00Z",
         status: "Completed"
       },
       {
@@ -107,7 +107,7 @@ export default {
         actor: "System",
         action: "Bulk Reprocessing",
         details: "Reprocessed 15 failed messages from Yang Ming",
-        timestamp: "2024-10-03T15:10:00Z",
+        timestamp: "2025-10-03T15:10:00Z",
         status: "Completed"
       }
     ],
@@ -119,7 +119,7 @@ export default {
         approver: "Operations Manager",
         partner: "MSC",
         status: "Pending",
-        requestDate: "2024-10-05T08:00:00Z",
+        requestDate: "2025-10-05T08:00:00Z",
         description: "Approval request for MSC production go-live"
       },
       {
@@ -129,8 +129,8 @@ export default {
         approver: "Technical Lead",
         partner: "All Partners",
         status: "Approved",
-        requestDate: "2024-10-04T15:30:00Z",
-        approvalDate: "2024-10-04T16:15:00Z",
+        requestDate: "2025-10-04T15:30:00Z",
+        approvalDate: "2025-10-04T16:15:00Z",
         description: "Update validation rules for vessel codes"
       },
       {
@@ -140,7 +140,7 @@ export default {
         approver: "Operations Manager",
         partner: "Hapag-Lloyd",
         status: "Pending",
-        requestDate: "2024-10-04T14:00:00Z",
+        requestDate: "2025-10-04T14:00:00Z",
         description: "Request to modify SLA thresholds for IFTMBC messages"
       },
       {
@@ -150,8 +150,8 @@ export default {
         approver: "Admin User",
         partner: "Evergreen",
         status: "Rejected",
-        requestDate: "2024-10-04T12:30:00Z",
-        approvalDate: "2024-10-04T13:45:00Z",
+        requestDate: "2025-10-04T12:30:00Z",
+        approvalDate: "2025-10-04T13:45:00Z",
         description: "Temporary suspension due to security concerns"
       },
       {
@@ -161,8 +161,8 @@ export default {
         approver: "Technical Lead",
         partner: "ZIM",
         status: "Approved",
-        requestDate: "2024-10-04T10:15:00Z",
-        approvalDate: "2024-10-04T11:30:00Z",
+        requestDate: "2025-10-04T10:15:00Z",
+        approvalDate: "2025-10-04T11:30:00Z",
         description: "Enable new API endpoints for enhanced message tracking"
       },
       {
@@ -172,18 +172,18 @@ export default {
         approver: "Operations Manager",
         partner: "All Partners",
         status: "Pending",
-        requestDate: "2024-10-03T16:00:00Z",
+        requestDate: "2025-10-03T16:00:00Z",
         description: "Migrate historical data to new archive storage system"
       }
     ],
     complianceReports: [
       {
         id: 1,
-        name: "Monthly Compliance Report - September 2024",
+        name: "Monthly Compliance Report - September 2025",
         type: "Monthly",
-        period: "2024-09",
+        period: "2025-09",
         generatedBy: "System",
-        generatedDate: "2024-10-01T00:00:00Z",
+        generatedDate: "2025-10-01T00:00:00Z",
         status: "Completed",
         downloadUrl: "#"
       }

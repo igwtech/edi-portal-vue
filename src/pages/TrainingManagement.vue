@@ -23,38 +23,38 @@
       <div class="container">
         <div class="columns is-multiline">
           <div class="column is-3">
-            <div class="card kpi-card gradient-blue-primary">
+            <div class="card kpi-card">
               <div class="card-content has-text-centered">
-                <p class="heading has-text-white">Total Users</p>
-                <p class="title has-text-white">{{ adminStats.totalUsers }}</p>
-                <p class="help has-text-white-ter">Active personnel</p>
+                <p class="heading has-text-grey">Total Users</p>
+                <p class="title has-text-blurple">{{ adminStats.totalUsers }}</p>
+                <p class="help has-text-grey-light">Active personnel</p>
               </div>
             </div>
           </div>
           <div class="column is-3">
-            <div class="card kpi-card gradient-blue-secondary">
+            <div class="card kpi-card">
               <div class="card-content has-text-centered">
-                <p class="heading has-text-white">Training Enrollment</p>
-                <p class="title has-text-white">{{ adminStats.enrolledInTraining }}</p>
-                <p class="help has-text-white-ter">{{ ((adminStats.enrolledInTraining / adminStats.totalUsers) * 100).toFixed(1) }}% enrolled</p>
+                <p class="heading has-text-grey">Training Enrollment</p>
+                <p class="title has-text-info">{{ adminStats.enrolledInTraining }}</p>
+                <p class="help has-text-grey-light">{{ ((adminStats.enrolledInTraining / adminStats.totalUsers) * 100).toFixed(1) }}% enrolled</p>
               </div>
             </div>
           </div>
           <div class="column is-3">
-            <div class="card kpi-card gradient-yellow">
+            <div class="card kpi-card">
               <div class="card-content has-text-centered">
-                <p class="heading">Completion Rate</p>
-                <p class="title">{{ adminStats.completionRate }}%</p>
-                <p class="help">Courses finished</p>
+                <p class="heading has-text-grey">Completion Rate</p>
+                <p class="title has-text-warning">{{ adminStats.completionRate }}%</p>
+                <p class="help has-text-grey-light">Courses finished</p>
               </div>
             </div>
           </div>
           <div class="column is-3">
-            <div class="card kpi-card gradient-blue-tertiary">
+            <div class="card kpi-card">
               <div class="card-content has-text-centered">
-                <p class="heading has-text-white">Compliance Rate</p>
-                <p class="title has-text-white">{{ adminStats.complianceRate }}%</p>
-                <p class="help has-text-white-ter">Training requirements met</p>
+                <p class="heading has-text-grey">Compliance Rate</p>
+                <p class="title has-text-success">{{ adminStats.complianceRate }}%</p>
+                <p class="help has-text-grey-light">Training requirements met</p>
               </div>
             </div>
           </div>
@@ -418,38 +418,20 @@ export default {
 
 <style scoped>
 .training-management {
-  background-color: #f5f5f5;
+  background-color: transparent;
   min-height: 100vh;
   padding-bottom: 3rem;
 }
 
 .kpi-card {
   transition: transform 0.2s, box-shadow 0.2s;
+  height: 100%;
+  border: 1px solid #e6ebf1;
 }
 
 .kpi-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-}
-
-.gradient-blue-primary {
-  background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);
-  color: white;
-}
-
-.gradient-blue-secondary {
-  background: linear-gradient(135deg, #0a3a52 0%, #082b3f 100%);
-  color: white;
-}
-
-.gradient-blue-tertiary {
-  background: linear-gradient(135deg, #0a3a52 0%, #0a1821 100%);
-  color: white;
-}
-
-.gradient-yellow {
-  background: linear-gradient(135deg, #ffdd57 0%, #ffd93d 100%);
-  color: #0a1821;
 }
 
 .progress-bars {

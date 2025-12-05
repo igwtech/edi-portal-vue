@@ -3,8 +3,8 @@ import App from './App.vue'
 import router from './router'
 import store from './store'
 
-// Import Bulma CSS
-import 'bulma/css/bulma.css'
+// Import Custom SCSS (includes Bulma and overrides)
+import '@/assets/scss/main.scss'
 
 // FontAwesome imports
 import { library } from '@fortawesome/fontawesome-svg-core'

@@ -1,12 +1,12 @@
 # 🎓 LMS Quick Start Guide
 
-**DespaQ Learning Management System - 5-Minute Setup**
+**Kontext Learning Management System - 5-Minute Setup**
 
 ---
 
 ## 🚀 What You Just Got
 
-A complete **Learning Management & Training System** for the DespaQ EDIC platform with:
+A complete **Learning Management & Training System** for the Kontext EDIC platform with:
 
 ✅ **6 Ready-to-Use Courses** (30 lessons total)  
 ✅ **Role-Based Learning Paths** (Operator → Supervisor → Admin)  
@@ -38,7 +38,7 @@ Navigate to: /learning
 
 **Access Training Management**:
 ```
-Menu → Training Mgmt (Westport/Admin only)
+Menu → Training Mgmt (Wdlnds/Admin only)
 OR
 Navigate to: /training-management
 ```
@@ -55,7 +55,7 @@ Navigate to: /training-management
 
 | Course | Duration | Level | Audience |
 |--------|----------|-------|----------|
-| Introduction to DespaQ EDIC | 2h | Beginner | All Roles |
+| Introduction to Kontext EDIC | 2h | Beginner | All Roles |
 | Managing EDI Messages | 3h | Intermediate | Operators+ |
 | SLA Dashboard | 2h | Intermediate | Supervisors+ |
 | Dynamic Mapping Studio | 4h | Advanced | Admins |
@@ -70,7 +70,7 @@ Navigate to: /training-management
 
 ### Step 1: Access Learning Portal
 ```
-1. Log in to DespaQ portal
+1. Log in to Kontext portal
 2. Click "Learning Portal" in main menu
 3. You're in! 🎉
 ```
@@ -78,7 +78,7 @@ Navigate to: /training-management
 ### Step 2: Enroll in Your First Course
 ```
 1. Go to "All Courses" tab
-2. Find "Introduction to DespaQ EDIC Platform"
+2. Find "Introduction to Kontext EDIC Platform"
 3. Click "Enroll Now"
 4. Confirm enrollment
 ```
@@ -222,7 +222,7 @@ Documentation:
 ```
 START
   ↓
-Introduction to DespaQ EDIC (2h) [Quiz included]
+Introduction to Kontext EDIC (2h) [Quiz included]
   ↓
 Managing EDI Messages (3h) [Lab + Quiz included]
   ↓
@@ -407,7 +407,7 @@ minimumScore: 70
 - Review comprehensive guide: `LMS_IMPLEMENTATION_GUIDE.md`
 - Check audit log for issues
 - Export reports for documentation
-- Contact DespaQ support: lms-support@despaq.com
+- Contact Kontext support: lms-support@KontextSystems.com
 
 ---
 
@@ -466,5 +466,5 @@ Happy Learning! 🚀
 
 ---
 
-*DespaQ Learning Management System v1.0*  
-*October 2024*
+*Kontext Learning Management System v1.0*  
+*October 2025*

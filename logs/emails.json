@@ -29,10 +29,10 @@
   {
     "timestamp": "2025-11-26T12:54:20.952Z",
     "type": "new_registration",
-    "to": "aaron@despaq.com",
+    "to": "aaron@KontextSystems.com",
     "data": {
-      "companyName": "DespAQ Test Co",
-      "contactEmail": "aaron.test@despaq.com",
+      "companyName": "Kontext Test Co",
+      "contactEmail": "aaron.test@KontextSystems.com",
       "contactName": "Aaron Test",
       "selectedMessageTypes": [
         "COPARN"
@@ -42,9 +42,9 @@
   {
     "timestamp": "2025-11-26T12:54:25.917Z",
     "type": "new_registration",
-    "to": "aaron@despaq.com",
+    "to": "aaron@KontextSystems.com",
     "data": {
-      "companyName": "DespAQ Verified",
+      "companyName": "Kontext Verified",
       "contactEmail": "aaron@verified.com",
       "contactName": "Aaron Verified",
       "selectedMessageTypes": [
@@ -55,7 +55,7 @@
   {
     "timestamp": "2025-11-26T12:58:43.000Z",
     "type": "new_registration",
-    "to": "aaron@despaq.com",
+    "to": "aaron@KontextSystems.com",
     "data": {
       "companyName": "Gmail Test",
       "contactEmail": "test@gmail.com",
@@ -68,17 +68,17 @@
   {
     "timestamp": "2025-11-27T23:54:56.774Z",
     "type": "approval_confirmed",
-    "to": "aaron@despaq.com",
+    "to": "aaron@KontextSystems.com",
     "data": {
       "companyName": "Information Test",
-      "contactEmail": "aaron@despaq.com",
+      "contactEmail": "aaron@KontextSystems.com",
       "approvedMessageTypes": []
     }
   },
   {
     "timestamp": "2025-11-28T00:08:17.273Z",
     "type": "approval_confirmed",
-    "to": "aaron@despaq.com",
+    "to": "aaron@KontextSystems.com",
     "data": {
       "companyName": "Email Test Co",
       "contactEmail": "john@emailtest.com",
@@ -88,7 +88,7 @@
   {
     "timestamp": "2025-11-28T05:58:48.554Z",
     "type": "new_registration",
-    "to": "aaron@despaq.com",
+    "to": "aaron@KontextSystems.com",
     "data": {
       "companyName": "Test Corporation Ltd",
       "contactEmail": "john.smith@testcorp.com",
@@ -103,7 +103,7 @@
   {
     "timestamp": "2025-11-28T05:58:56.170Z",
     "type": "new_registration",
-    "to": "aaron@despaq.com",
+    "to": "aaron@KontextSystems.com",
     "data": {
       "companyName": "Test Corporation Ltd",
       "contactEmail": "john.smith@testcorp.com",
@@ -118,7 +118,7 @@
   {
     "timestamp": "2025-11-28T05:59:21.345Z",
     "type": "new_registration",
-    "to": "aaron@despaq.com",
+    "to": "aaron@KontextSystems.com",
     "data": {
       "companyName": "Test Corporation Ltd",
       "contactEmail": "john.smith@testcorp.com",
@@ -133,7 +133,7 @@
   {
     "timestamp": "2025-11-28T07:29:31.565Z",
     "type": "approval_confirmed",
-    "to": "aaron@despaq.com",
+    "to": "aaron@KontextSystems.com",
     "data": {
       "companyName": "Test Company",
       "contactEmail": "john@test.com",

@@ -14,7 +14,7 @@
           <font-awesome-icon icon="graduation-cap" class="mr-3" />
           Learning Management & Training Portal
         </h1>
-        <p class="subtitle">Complete role-based training courses and certifications to master DespaQ EDIC platform</p>
+        <p class="subtitle">Complete role-based training courses and certifications to master Kontext EDIC platform</p>
       </div>
     </div>
 

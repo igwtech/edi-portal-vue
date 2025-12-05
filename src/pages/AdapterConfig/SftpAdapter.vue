@@ -43,7 +43,7 @@
                 v-model="config.credentials.host" 
                 type="text" 
                 class="input" 
-                placeholder="sftp.westport.io"
+                placeholder="sftp.Wdlnds.io"
               >
               <span class="icon is-left"><i class="fas fa-server"></i></span>
             </div>
@@ -277,14 +277,14 @@
         <label class="label">Directory Structure Example</label>
         <div class="content is-small" style="background: #f5f5f5; padding: 10px; border-radius: 4px; font-family: monospace;">
           <p>/inbox/messages/</p>
-          <p>&nbsp;&nbsp;&nbsp;&nbsp;2024/</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;2025/</p>
           <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12/</p>
           <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;15/</p>
-          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COPARN_20241215_102530_MSG001.json</p>
-          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COPARN_20241215_102535_MSG002.json</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COPARN_20251215_102530_MSG001.json</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COPARN_20251215_102535_MSG002.json</p>
           <p>/archive/sent/</p>
-          <p>&nbsp;&nbsp;&nbsp;&nbsp;2024-12-15/</p>
-          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COPARN_20241215_102530_MSG001.json</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;2025-12-15/</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COPARN_20251215_102530_MSG001.json</p>
         </div>
       </div>
     </div>
@@ -413,7 +413,7 @@
         <p>Generate RSA key pair for key-based authentication:</p>
         <pre class="is-family-monospace is-size-7" style="background: #f5f5f5; padding: 15px; border-radius: 4px; overflow-x: auto;">ssh-keygen -t rsa -b 4096 -f partner_key -N ""
 
-# Public key to register with Westport:
+# Public key to register with Wdlnds:
 cat partner_key.pub
 
 # Private key to paste here:
@@ -422,7 +422,7 @@ cat partner_key</pre>
         <ul>
           <li>Use RSA 4096-bit keys minimum for security</li>
           <li>Never share private key with anyone</li>
-          <li>Register public key with Westport administrator</li>
+          <li>Register public key with Wdlnds administrator</li>
           <li>Rotate keys annually</li>
         </ul>
       </div>
@@ -505,7 +505,7 @@ export default {
       config: {
         adapter: 'sftp',
         credentials: {
-          host: 'sftp.westport.io',
+          host: 'sftp.Wdlnds.io',
           port: 22,
           username: 'demo_partner',
           password: 'demo_password',
@@ -614,29 +614,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.button.is-info {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-info .icon {
-  color: white !important;
-}
-
-.notification.is-info {
-  background-color: #e8f4f8 !important;
-  border-color: #082b3f !important;
-}
-
-.notification.is-info strong {
-  color: #082b3f !important;
-}
+// Styles removed to use global theme
 </style>
 
 <style scoped>
@@ -644,3 +622,4 @@ export default {
   cursor: pointer;
 }
 </style>
+

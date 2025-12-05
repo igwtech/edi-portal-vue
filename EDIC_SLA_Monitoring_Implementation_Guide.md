@@ -6,7 +6,7 @@ _Last Updated: 27 Nov 2025_
 
 ## 1. 🎯 Objective
 
-To design and implement a **real-time SLA Monitoring and Analytics Dashboard** for Westports’ EDIC 2.0 ecosystem that provides:
+To design and implement a **real-time SLA Monitoring and Analytics Dashboard** for Wdlndss’ EDIC 2.0 ecosystem that provides:
 - End-to-end visibility of all message interfaces (COPARN, COARRI, CODECO, etc.).
 - Poller and connector status with threshold alerts.
 - SLA-driven color-coded health checks.
@@ -142,7 +142,7 @@ Triggered when SLA exceeds threshold (data from Appendix actions section).
 
 **Example: COARRI Breach**
 1. System detects delay >120 mins.  
-2. Auto email to `AppSupport@westports.com.my`.  
+2. Auto email to `AppSupport@Wdlndss.com.my`.  
 3. Telegram alert to Ops group.  
 4. Log created in “Incident Register”.  
 5. Once resolved → status auto-updated to “Recovered”.  
@@ -296,11 +296,11 @@ This EDIC SLA Dashboard fully demonstrates:
 - Predictive analytics & exportable reports.
 - ISO 27001-compliant audit and configuration traceability.
 
-It fulfills **Appendix Excel 2** requirements across operational, analytical, and governance dimensions — positioning DespaQ’s platform as a complete, intelligent monitoring hub for Westports.
+It fulfills **Appendix Excel 2** requirements across operational, analytical, and governance dimensions — positioning Kontext’s platform as a complete, intelligent monitoring hub for Wdlndss.
 
 ---
 
-**Author:** DespaQ Solutions Team  
+**Author:** Kontext Solutions Team  
 **Version:** 1.0  
 **Reference:** Appendix Excel 2 – SLA by Messages EDIC Dashboard Monitoring Guide  
 **Compliance:** RFP Section 2.3.1, 2.3.7, 2.3.8, 2.6.4, 2.6.5

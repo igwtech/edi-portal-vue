@@ -21,7 +21,7 @@
           <div class="level-right">
             <div class="level-item">
               <div class="buttons">
-                <button class="button" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%); color: white; border-color: #082b3f;" @click="refreshRequests" :disabled="isLoading">
+                <button class="button is-stripe" @click="refreshRequests" :disabled="isLoading">
                   <span class="icon">
                     <font-awesome-icon icon="sync" :spin="isLoading" />
                   </span>
@@ -157,13 +157,13 @@
 
     <!-- Requests List -->
     <div v-for="request in filteredRequests" :key="request.id" class="card mb-4">
-      <header class="card-header" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f1 100%); border-bottom: 2px solid #082b3f;">
-        <div class="card-header-title" style="color: #082b3f;">
+      <header class="card-header">
+        <div class="card-header-title">
           <div class="level is-fullwidth" style="margin: 0;">
             <div class="level-left">
               <div>
-                <p class="title is-5" style="color: #082b3f;">{{ request.companyName }}</p>
-                <p class="subtitle is-6" style="color: #0a3a52;">
+                <p class="title is-5">{{ request.companyName }}</p>
+                <p class="subtitle is-6 has-text-grey">
                   <font-awesome-icon icon="user" class="mr-2" />
                   {{ request.contactFirstName }} {{ request.contactLastName }}
                 </p>
@@ -385,8 +385,7 @@
       <footer v-if="request.status === 'Pending Approval' || editingId === request.id" class="card-footer">
         <div class="card-footer-item">
           <button 
-            class="button is-fullwidth"
-            style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%); color: white; border-color: #082b3f; font-weight: 600;"
+            class="button is-fullwidth is-stripe"
             @click="editingId === request.id ? saveEdits(request) : approveRequest(request)"
             :disabled="editingId !== request.id && getApprovalData(request.id).approvedMessageTypes.length === 0"
           >
@@ -410,7 +409,6 @@
         <div v-if="editingId !== request.id" class="card-footer-item">
           <button 
             class="button is-fullwidth"
-            style="background: #f5f5f5; color: #082b3f; border-color: #ddd; font-weight: 600;"
             @click="editingId = request.id"
           >
             <span class="icon">
@@ -748,56 +746,42 @@ export default {
 </script>
 
 <style scoped>
+/* Simplified Admin Approvals Styles */
+
 .admin-approvals {
   padding: 0 1rem;
 }
 
-.card {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* Gradient KPI Card Classes */
-.gradient-blue-primary {
-  background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%);
-  color: white;
-}
-
-.gradient-blue-secondary {
-  background: linear-gradient(135deg, #0a3a52 0%, #082b3f 100%);
-  color: white;
-}
-
-.gradient-blue-tertiary {
-  background: linear-gradient(135deg, #0a3a52 0%, #0a1821 100%);
-  color: white;
+.kpi-card {
+  height: 100%;
+  border: 1px solid #e6ebf1;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .card-header {
-  background-color: #fafafa;
-  border-bottom: 2px solid #f5f5f5;
+  background-color: transparent;
+  border-bottom: 1px solid #e6ebf1;
 }
 
 .box {
-  border-left: 4px solid #082b3f;
+  border-left: 4px solid #635bff; /* Blurple */
   border-radius: 4px;
 }
 
 .box.has-background-white-bis {
-  background-color: #f9fafb;
-}
-
-.box.has-background-white {
-  border-left-color: #082b3f;
+  background-color: #f7f9fc;
 }
 
 .tabs ul li a {
-  color: #0a3954;
-  border-bottom-color: #0a3954;
+  color: #8898aa;
+  border-bottom-color: #e6ebf1;
 }
 
 .tabs ul li.is-active a {
-  border-bottom-color: #082b3f;
-  color: #082b3f;
+  border-bottom-color: #635bff;
+  color: #635bff;
   font-weight: 600;
 }
 
@@ -809,7 +793,7 @@ export default {
 }
 
 .checkbox:hover {
-  background-color: #f5f5f5;
+  background-color: #f7f9fc;
 }
 
 .checkbox input[type="checkbox"] {
@@ -827,32 +811,7 @@ export default {
   border-radius: 4px;
 }
 
-.tag.is-info {
-  background-color: #e8f4f8;
-  color: #0a3954;
-}
-
-.button.is-success {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-  font-weight: 600;
-}
-
-.button.is-success:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-danger {
-  background-color: #f14668;
-  font-weight: 600;
-}
-
-.button.is-danger:hover {
-  background-color: #e03c5c;
-}
-
+/* Button overrides - leveraging global styles where possible */
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -860,7 +819,7 @@ export default {
 
 .card-footer {
   display: flex;
-  border-top: 1px solid #f5f5f5;
+  border-top: 1px solid #e6ebf1;
 }
 
 .card-footer-item {
@@ -869,15 +828,7 @@ export default {
 }
 
 .card-footer-item:not(:last-child) {
-  border-right: 1px solid #f5f5f5;
-}
-
-.card-footer-item:first-child {
-  padding-left: 1rem;
-}
-
-.card-footer-item:last-child {
-  padding-right: 1rem;
+  border-right: 1px solid #e6ebf1;
 }
 
 .level {
@@ -901,19 +852,13 @@ export default {
 }
 
 @media screen and (max-width: 768px) {
-  .columns.is-multiline .column.is-5,
-  .columns.is-multiline .column.is-7 {
-    flex-basis: 100%;
-    max-width: 100%;
-  }
-
   .card-footer {
     flex-direction: column;
   }
 
   .card-footer-item {
     border-right: none;
-    border-bottom: 1px solid #f5f5f5;
+    border-bottom: 1px solid #e6ebf1;
   }
 
   .card-footer-item:last-child {

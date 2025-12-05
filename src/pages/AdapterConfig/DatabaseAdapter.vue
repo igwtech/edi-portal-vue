@@ -85,7 +85,7 @@
                 v-model="config.database.database" 
                 type="text" 
                 class="input" 
-                placeholder="westport_edi"
+                placeholder="Wdlnds_edi"
               >
               <span class="icon is-left"><i class="fas fa-database"></i></span>
             </div>
@@ -657,7 +657,7 @@ export default {
           type: 'postgresql',
           host: 'localhost',
           port: 5432,
-          database: 'westport_edi',
+          database: 'Wdlnds_edi',
           username: 'edi_user',
           password: 'edi_password',
           sslMode: 'prefer',
@@ -795,29 +795,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.button.is-info {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-info .icon {
-  color: white !important;
-}
-
-.notification.is-info {
-  background-color: #e8f4f8 !important;
-  border-color: #082b3f !important;
-}
-
-.notification.is-info strong {
-  color: #082b3f !important;
-}
+// Styles removed to use global theme
 </style>
 
 <style scoped>

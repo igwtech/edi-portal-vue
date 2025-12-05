@@ -365,7 +365,7 @@ export default {
         retryInterval: 300, // 5 minutes in seconds
         maxRetries: 3,
         slaThreshold: 10, // 10 minutes for demo
-        alertEmails: 'aaron@despaq.com'
+        alertEmails: 'aaron@KontextSystems.com'
       },
       autoRefreshInterval: null
     }
@@ -537,7 +537,7 @@ export default {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            userId: 'aaron@despaq.com',
+            userId: 'aaron@KontextSystems.com',
             reason: 'Manual resend from Live Monitoring dashboard'
           })
         })

@@ -4,8 +4,8 @@
     <section class="hero is-primary">
       <div class="hero-body">
         <div class="container has-text-centered">
-          <img src="@/assets/Logo_DespaQ.png" alt="DespaQ Logo" style="max-width: 150px; margin-bottom: 2rem;">
-          <h1 class="title has-text-white">Westport EDI Portal</h1>
+          <img src="@/assets/Logo_Kontext.png" alt="Kontext Logo" style="max-width: 150px; margin-bottom: 2rem;">
+          <h1 class="title has-text-white">Wdlnds EDI Portal</h1>
           <p class="subtitle has-text-white">Trading Partner UAT Account Registration</p>
         </div>
       </div>
@@ -326,7 +326,7 @@
               <p>
                 <font-awesome-icon icon="check-circle" class="mr-2" />
                 <strong>Registration Successful!</strong><br>
-                Your registration has been submitted. An email has been sent to the Westport EDI administrator for approval.
+                Your registration has been submitted. An email has been sent to the Wdlnds EDI administrator for approval.
                 You will receive a confirmation email once your account is activated. This typically happens within 24 business hours.
               </p>
             </div>
@@ -349,9 +349,9 @@
     <footer class="footer has-background-light">
       <div class="content has-text-centered">
         <p>
-          <strong>Westport EDI Portal</strong> | For support, contact <a href="mailto:aaron@despq.com">aaron@despq.com</a>
+          <strong>Wdlnds EDI Portal</strong> | For support, contact <a href="mailto:aaron@despq.com">aaron@despq.com</a>
         </p>
-        <p>© 2024 DespaQ. All rights reserved.</p>
+        <p>© 2025 Kontext. All rights reserved.</p>
       </div>
     </footer>
   </div>

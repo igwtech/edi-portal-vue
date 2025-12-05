@@ -79,7 +79,7 @@
             </div>
             
             <p class="mb-4">
-              Create custom field mappings by uploading your message format and mapping it to Westport's standardized formats.
+              Create custom field mappings by uploading your message format and mapping it to Wdlnds's standardized formats.
             </p>
 
             <div class="box has-background-light mb-4">
@@ -122,7 +122,7 @@
                     <font-awesome-icon icon="1" class="mr-2" />
                     Download Templates
                   </p>
-                  <p class="is-size-7 has-text-grey">Review Westport's standardized message formats</p>
+                  <p class="is-size-7 has-text-grey">Review Wdlnds's standardized message formats</p>
                 </div>
               </div>
               <div class="column is-3 has-text-centered">

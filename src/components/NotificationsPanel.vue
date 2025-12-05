@@ -4,9 +4,9 @@
     
     <div class="notifications-container">
       <!-- Header -->
-      <div class="notifications-header" style="background: linear-gradient(135deg, #082b3f 0%, #0a3a52 100%); color: white; border-bottom: 2px solid #082b3f;">
-        <h3 class="title is-4" style="color: white; margin: 0;">Notifications</h3>
-        <button class="delete" @click="closePanel" style="background-color: rgba(255,255,255,0.2);"></button>
+      <div class="notifications-header">
+        <h3 class="title is-4">Notifications</h3>
+        <button class="delete" @click="closePanel"></button>
       </div>
 
       <!-- Notifications List -->
@@ -153,17 +153,22 @@ export default {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+// Global Variables used implicitly via main.scss, but here we define local usage
+$panel-border-color: #e6ebf1;
+$panel-bg-color: #ffffff;
+$primary-color: #635bff;
+
 .notifications-panel {
   position: fixed;
   top: 0;
   right: -400px;
   width: 400px;
   height: 100vh;
-  background-color: white;
-  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+  background-color: $panel-bg-color;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.05);
   z-index: 1050;
-  transition: right 0.3s ease-in-out;
+  transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
 }
@@ -178,9 +183,10 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.2);
   z-index: 1040;
   cursor: pointer;
+  backdrop-filter: blur(2px);
 }
 
 .notifications-container {
@@ -193,15 +199,18 @@ export default {
 
 .notifications-header {
   padding: 1.5rem;
-  border-bottom: 2px solid #082b3f;
+  border-bottom: 1px solid $panel-border-color;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-shrink: 0;
-}
-
-.notifications-header .title {
-  margin: 0;
+  background-color: $panel-bg-color;
+  
+  .title {
+    margin: 0;
+    color: #32325d;
+    font-weight: 600;
+  }
 }
 
 .notifications-list {
@@ -213,19 +222,19 @@ export default {
 .notification-item {
   display: flex;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid $panel-border-color;
   cursor: pointer;
   transition: background-color 0.2s;
   position: relative;
 }
 
 .notification-item:hover {
-  background-color: #f9f9f9;
+  background-color: #f7f9fc;
 }
 
 .notification-item.is-unread {
-  background-color: #e8f4f8;
-  border-left: 3px solid #082b3f;
+  background-color: rgba(99, 91, 255, 0.05);
+  border-left: 3px solid $primary-color;
 }
 
 .notification-icon {
@@ -241,6 +250,7 @@ export default {
   display: inline-flex;
   justify-content: center;
   align-items: center;
+  color: #8898aa;
 }
 
 .notification-content {
@@ -251,13 +261,13 @@ export default {
 .notification-title {
   margin: 0 0 0.25rem 0;
   font-weight: 600;
-  color: #363636;
+  color: #32325d;
   font-size: 0.95rem;
 }
 
 .notification-message {
   margin: 0.25rem 0;
-  color: #666;
+  color: #6b7c93;
   font-size: 0.9rem;
   word-wrap: break-word;
 }
@@ -265,7 +275,7 @@ export default {
 .notification-sla {
   margin-top: 0.5rem;
   padding-top: 0.5rem;
-  border-top: 1px solid #e8e8e8;
+  border-top: 1px solid $panel-border-color;
 }
 
 .notification-indicator {
@@ -276,28 +286,30 @@ export default {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #082b3f;
+  background-color: $primary-color;
   flex-shrink: 0;
 }
 
 .notifications-footer {
   padding: 1rem 1.5rem;
-  border-top: 2px solid #082b3f;
+  border-top: 1px solid $panel-border-color;
   display: flex;
   gap: 1rem;
   flex-shrink: 0;
   justify-content: flex-end;
+  background-color: #f7f9fc;
 }
 
-.notifications-footer .button {
+.notifications-footer .button.is-text {
   margin: 0;
-  color: #082b3f;
-  font-weight: 600;
-}
-
-.notifications-footer .button:hover {
-  background-color: #f5f5f5;
-  color: #0a3a52;
+  color: #6b7c93;
+  font-weight: 500;
+  text-decoration: none;
+  
+  &:hover {
+    color: $primary-color;
+    background-color: transparent;
+  }
 }
 
 @media (max-width: 768px) {

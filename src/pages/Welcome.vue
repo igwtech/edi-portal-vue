@@ -10,7 +10,7 @@
       <div class="column is-12">
         <h1 class="title">
           <font-awesome-icon icon="hand-spock" class="mr-3" />
-          Welcome to Westport EDI Portal
+          Welcome to Wdlnds EDI Portal
         </h1>
         <p class="subtitle" v-if="!isGoLivePhase">Partner Onboarding Journey - Begin Your Integration</p>
         <p class="subtitle" v-else>Go-Live Approval - Final Step to Production</p>
@@ -121,7 +121,7 @@
                   <li><strong>Review Configuration:</strong> Verify all mappings and connectivity settings are correct</li>
                   <li><strong>Testing Confirmation:</strong> Confirm all 6 integration tests have passed</li>
                   <li><strong>Documentation:</strong> Ensure all documentation and SOPs are complete</li>
-                  <li><strong>Submit Go-Live Request:</strong> Submit your request for Westport admin approval</li>
+                  <li><strong>Submit Go-Live Request:</strong> Submit your request for Wdlnds admin approval</li>
                 </ol>
               </div>
               
@@ -264,7 +264,7 @@ export default {
       this.$router.push('/integration-testing')
     },
     submitGoLiveRequest() {
-      alert('✅ Go-Live request submitted successfully!\n\nThe Westport admin team will review your request and contact you within 24-48 hours.')
+      alert('✅ Go-Live request submitted successfully!\n\nThe Wdlnds admin team will review your request and contact you within 24-48 hours.')
       this.isGoLivePhase = false
       this.$router.push('/dashboard')
     }
@@ -279,39 +279,13 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.button.is-success {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-success:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-success .icon {
-  color: white !important;
-}
-
-/* Quick Links Button Styling */
-.button.is-info {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-info .icon {
-  color: white !important;
-}
+// Use Global Variables
+$step-color-completed: #635bff; // Blurple
+$step-color-active: #5469d4; // Info
+$step-color-inactive: #e6ebf1;
 
 .welcome-page {
-  background: white;
+  background: transparent;
 }
 
 .steps {
@@ -340,43 +314,43 @@ export default {
   left: 60%;
   width: 80%;
   height: 2px;
-  background-color: #dbdbdb;
+  background-color: $step-color-inactive;
   z-index: 1;
 }
 
 .step-item.is-completed::after {
-  background-color: #082b3f;
+  background-color: $step-color-completed;
 }
 
 .step-item.is-active::after {
-  background-color: #485fc7;
+  background-color: $step-color-active;
 }
 
 .step-marker {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: #dbdbdb;
+  background-color: $step-color-inactive;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 0.75rem;
   position: relative;
   z-index: 2;
-  color: #7a7a7a;
+  color: #8898aa;
   font-size: 1.25rem;
   transition: all 0.3s ease;
 }
 
 .step-item.is-completed .step-marker {
-  background-color: #082b3f;
+  background-color: $step-color-completed;
   color: white;
 }
 
 .step-item.is-active .step-marker {
-  background-color: #485fc7;
+  background-color: $step-color-active;
   color: white;
-  box-shadow: 0 0 10px rgba(72, 95, 199, 0.3);
+  box-shadow: 0 0 10px rgba(84, 105, 212, 0.3);
 }
 
 .step-details {
@@ -386,53 +360,18 @@ export default {
 
 .step-title {
   font-weight: 600;
-  color: #363636;
+  color: #32325d;
   margin-bottom: 0.25rem;
   font-size: 0.95rem;
 }
 
 .has-text-grey {
   font-size: 0.85rem;
-  color: #7a7a7a;
+  color: #8898aa;
 }
 
 .quick-links {
   margin-top: 3rem;
-}
-
-.link-card {
-  background: white;
-  border: 1px solid #e8e8e8;
-  border-radius: 8px;
-  padding: 1.5rem;
-  height: 100%;
-  transition: all 0.3s ease;
-  text-decoration: none;
-  color: inherit;
-  display: block;
-
-  &:hover {
-    border-color: #3273dc;
-    box-shadow: 0 2px 12px rgba(50, 115, 220, 0.15);
-    transform: translateY(-2px);
-  }
-
-  .icon {
-    font-size: 2rem;
-    color: #3273dc;
-    margin-bottom: 0.75rem;
-  }
-
-  .title {
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-  }
-
-  .subtitle {
-    font-size: 0.85rem;
-    color: #7a7a7a;
-  }
 }
 
 @media (max-width: 768px) {

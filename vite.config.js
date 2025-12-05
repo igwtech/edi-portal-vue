@@ -17,7 +17,7 @@ export default defineConfig({
     }
   },
   server: {
-    allowedHosts: ['westport-dev.despaq.com', 'localhost', '127.0.0.1'],
+    allowedHosts: ['Wdlnds-dev.KontextSystems.com', 'localhost', '127.0.0.1'],
     proxy: {
       '/api': {
         target: 'http://localhost:3001',

@@ -133,7 +133,7 @@
       <footer class="modal-card-foot">
         <button class="button" @click="$emit('close')">Cancel</button>
         <button 
-          class="button is-success"
+          class="button is-primary"
           @click="saveData"
           :disabled="!isFormValid"
         >
@@ -239,21 +239,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.button.is-success {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-
-  &:hover {
-    background-color: #0a3a52 !important;
-    border-color: #0a3a52 !important;
-  }
-
-  .icon {
-    color: white !important;
-  }
-}
-
 .modal-card-foot {
   padding: 1rem;
   border-top: 1px solid #ddd;

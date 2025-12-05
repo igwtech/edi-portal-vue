@@ -334,7 +334,7 @@ export default {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             ...formData,
-            user: this.currentUser?.email || 'admin@despaq.com'
+            user: this.currentUser?.email || 'admin@KontextSystems.com'
           })
         })
 
@@ -375,7 +375,7 @@ export default {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            user: this.currentUser?.email || 'admin@despaq.com'
+            user: this.currentUser?.email || 'admin@KontextSystems.com'
           })
         })
 
@@ -446,7 +446,7 @@ export default {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             versionId,
-            user: this.currentUser?.email || 'admin@despaq.com'
+            user: this.currentUser?.email || 'admin@KontextSystems.com'
           })
         })
 
@@ -498,7 +498,7 @@ export default {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            user: this.currentUser?.email || 'admin@despaq.com'
+            user: this.currentUser?.email || 'admin@KontextSystems.com'
           })
         })
 

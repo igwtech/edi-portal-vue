@@ -5,7 +5,7 @@
     "description": "20' General Purpose",
     "effectiveDate": "2025-10-01",
     "remarks": "Standard 20-foot container",
-    "createdBy": "admin@despaq.com",
+    "createdBy": "admin@KontextSystems.com",
     "createdAt": "2025-10-01T09:33:00Z",
     "lastModifiedBy": null,
     "lastModifiedAt": null,
@@ -16,7 +16,7 @@
         "versionId": "v1.0",
         "versionNumber": "v1.0",
         "createdAt": "2025-10-01T09:33:00Z",
-        "createdBy": "admin@despaq.com",
+        "createdBy": "admin@KontextSystems.com",
         "isCurrent": true,
         "changes": [
           {
@@ -38,7 +38,7 @@
         "field": "code",
         "oldValue": null,
         "newValue": "20GP",
-        "user": "admin@despaq.com",
+        "user": "admin@KontextSystems.com",
         "timestamp": "2025-10-01T09:33:00Z",
         "version": "v1.0"
       },
@@ -47,7 +47,7 @@
         "field": "description",
         "oldValue": null,
         "newValue": "20' General Purpose",
-        "user": "admin@despaq.com",
+        "user": "admin@KontextSystems.com",
         "timestamp": "2025-10-01T09:33:00Z",
         "version": "v1.0"
       }
@@ -59,7 +59,7 @@
     "description": "40' High Cube",
     "effectiveDate": "2025-10-01",
     "remarks": "High capacity 40-foot container",
-    "createdBy": "admin@despaq.com",
+    "createdBy": "admin@KontextSystems.com",
     "createdAt": "2025-10-01T09:33:00Z",
     "lastModifiedBy": null,
     "lastModifiedAt": null,
@@ -70,7 +70,7 @@
         "versionId": "v1.0",
         "versionNumber": "v1.0",
         "createdAt": "2025-10-01T09:33:00Z",
-        "createdBy": "admin@despaq.com",
+        "createdBy": "admin@KontextSystems.com",
         "isCurrent": true,
         "changes": [
           {
@@ -92,7 +92,7 @@
         "field": "code",
         "oldValue": null,
         "newValue": "40HC",
-        "user": "admin@despaq.com",
+        "user": "admin@KontextSystems.com",
         "timestamp": "2025-10-01T09:33:00Z",
         "version": "v1.0"
       },
@@ -101,7 +101,7 @@
         "field": "description",
         "oldValue": null,
         "newValue": "40' High Cube",
-        "user": "admin@despaq.com",
+        "user": "admin@KontextSystems.com",
         "timestamp": "2025-10-01T09:33:00Z",
         "version": "v1.0"
       }

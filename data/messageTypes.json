@@ -37,7 +37,7 @@
             "mandatory": true,
             "fields": [
               {"position": 1, "name": "Date/Time Qualifier", "format": "AN", "length": "3", "example": "137"},
-              {"position": 2, "name": "Date", "format": "N", "length": "8", "example": "20241015"},
+              {"position": 2, "name": "Date", "format": "N", "length": "8", "example": "20251015"},
               {"position": 3, "name": "Time", "format": "N", "length": "4", "example": "1430"}
             ]
           },
@@ -117,7 +117,7 @@
         ]
       },
       "sampleData": {
-        "edifact": "UNH+1+COPARN:D:03B:UN:ITG13'BGM+85+BOOKING123+9'DTM+137:20241015:1430'RFF+BN:BOOKING123'NAD+CZ+++MAERSK LINE'GID+1+1:CT'MEA+AAE+G+KGM:12500'LOC+5+USNYC'TDT+1++3:172:20'UNT+9+1'",
+        "edifact": "UNH+1+COPARN:D:03B:UN:ITG13'BGM+85+BOOKING123+9'DTM+137:20251015:1430'RFF+BN:BOOKING123'NAD+CZ+++MAERSK LINE'GID+1+1:CT'MEA+AAE+G+KGM:12500'LOC+5+USNYC'TDT+1++3:172:20'UNT+9+1'",
         "json": {
           "messageType": "COPARN",
           "messageVersion": "D.03B",
@@ -125,7 +125,7 @@
           "documentType": "85",
           "documentNumber": "BOOKING123",
           "messageFunction": "9",
-          "messageDate": "2024-10-15",
+          "messageDate": "2025-10-15",
           "messageTime": "14:30",
           "bookingReference": "BOOKING123",
           "carrier": {
@@ -284,7 +284,7 @@
         ]
       },
       "sampleData": {
-        "edifact": "UNH+1+CODECO:D:03B:UN:ITG13'BGM+315+MOVE001+9'DTM+137:20241015:1430'CNT+16:5'LOC+9+TERMINAL01'EQD+CN+MSKU1234567'SEL+SL123456+SH'GDS+CONTAINERLOAD'UNT+8+1'",
+        "edifact": "UNH+1+CODECO:D:03B:UN:ITG13'BGM+315+MOVE001+9'DTM+137:20251015:1430'CNT+16:5'LOC+9+TERMINAL01'EQD+CN+MSKU1234567'SEL+SL123456+SH'GDS+CONTAINERLOAD'UNT+8+1'",
         "json": {
           "messageType": "CODECO",
           "messageVersion": "D.03B",
@@ -292,7 +292,7 @@
           "documentType": "315",
           "documentNumber": "MOVE001",
           "messageFunction": "9",
-          "eventDate": "2024-10-15",
+          "eventDate": "2025-10-15",
           "eventTime": "14:30",
           "totalContainers": 5,
           "location": {
@@ -426,13 +426,13 @@
         ]
       },
       "sampleData": {
-        "edifact": "UNH+1+COARRI:D:03B:UN:ITG13'BGM+35+ARRIVAL001'DTM+137:20241015'LOC+9+USNYC'TDT+20+VESSEL001+VOYAGE001'CNT+16:250'EQD+CN+MSKU1234567'UNT+7+1'",
+        "edifact": "UNH+1+COARRI:D:03B:UN:ITG13'BGM+35+ARRIVAL001'DTM+137:20251015'LOC+9+USNYC'TDT+20+VESSEL001+VOYAGE001'CNT+16:250'EQD+CN+MSKU1234567'UNT+7+1'",
         "json": {
           "messageType": "COARRI",
           "messageVersion": "D.03B",
           "messageReference": "00000000000001",
           "documentNumber": "ARRIVAL001",
-          "arrivalDate": "2024-10-15",
+          "arrivalDate": "2025-10-15",
           "location": {
             "portCode": "USNYC",
             "locationType": "Port"
@@ -556,13 +556,13 @@
         ]
       },
       "sampleData": {
-        "edifact": "UNH+1+CUSDEC:D:03B:UN:ITG13'BGM+351+CUST001'DTM+137:20241015'NAD+BY+++IMPORTER'GDS+GOODS+Electronics and Components'MEA+AAE+KGM+12500'CNT+16:250'UNT+7+1'",
+        "edifact": "UNH+1+CUSDEC:D:03B:UN:ITG13'BGM+351+CUST001'DTM+137:20251015'NAD+BY+++IMPORTER'GDS+GOODS+Electronics and Components'MEA+AAE+KGM+12500'CNT+16:250'UNT+7+1'",
         "json": {
           "messageType": "CUSDEC",
           "messageVersion": "D.03B",
           "messageReference": "00000000000001",
           "declarationNumber": "CUST001",
-          "declarationDate": "2024-10-15",
+          "declarationDate": "2025-10-15",
           "importer": {
             "role": "BY",
             "name": "IMPORTER"
@@ -627,7 +627,7 @@
           "fileSize": "320KB"
         }
       ],
-      "lastUpdated": "2024-10-01T00:00:00Z",
+      "lastUpdated": "2025-10-01T00:00:00Z",
       "version": "1.0"
     },
     {
@@ -656,7 +656,7 @@
           "fileSize": "340KB"
         }
       ],
-      "lastUpdated": "2024-10-01T00:00:00Z",
+      "lastUpdated": "2025-10-01T00:00:00Z",
       "version": "1.0"
     },
     {
@@ -685,7 +685,7 @@
           "fileSize": "310KB"
         }
       ],
-      "lastUpdated": "2024-10-01T00:00:00Z",
+      "lastUpdated": "2025-10-01T00:00:00Z",
       "version": "1.0"
     },
     {
@@ -714,7 +714,7 @@
           "fileSize": "330KB"
         }
       ],
-      "lastUpdated": "2024-10-01T00:00:00Z",
+      "lastUpdated": "2025-10-01T00:00:00Z",
       "version": "1.0"
     }
   ]

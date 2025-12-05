@@ -8,7 +8,7 @@
       "version": "2.1",
       "status": "Active",
       "partnersUsing": 8,
-      "lastModified": "2024-10-01T14:30:00Z"
+      "lastModified": "2025-10-01T14:30:00Z"
     },
     {
       "id": 2,
@@ -18,7 +18,7 @@
       "version": "1.5",
       "status": "Active",
       "partnersUsing": 12,
-      "lastModified": "2024-09-28T09:15:00Z"
+      "lastModified": "2025-09-28T09:15:00Z"
     },
     {
       "id": 3,
@@ -28,7 +28,7 @@
       "version": "1.0",
       "status": "Draft",
       "partnersUsing": 0,
-      "lastModified": "2024-10-03T16:45:00Z"
+      "lastModified": "2025-10-03T16:45:00Z"
     }
   ],
   "mappingRules": [
@@ -77,7 +77,7 @@
       "description": "Validate mapping rules and syntax",
       "status": "completed",
       "assignee": "Technical Team",
-      "dueDate": "2024-10-01",
+      "dueDate": "2025-10-01",
       "comments": ""
     },
     {
@@ -86,7 +86,7 @@
       "description": "Confirm business logic and requirements",
       "status": "current",
       "assignee": "Business Analyst",
-      "dueDate": "2024-10-06",
+      "dueDate": "2025-10-06",
       "comments": ""
     },
     {
@@ -95,7 +95,7 @@
       "description": "Ensure regulatory compliance",
       "status": "pending",
       "assignee": "Compliance Officer",
-      "dueDate": "2024-10-08",
+      "dueDate": "2025-10-08",
       "comments": ""
     },
     {
@@ -104,7 +104,7 @@
       "description": "Deploy to live environment",
       "status": "pending",
       "assignee": "DevOps Team",
-      "dueDate": "2024-10-10",
+      "dueDate": "2025-10-10",
       "comments": ""
     }
   ],
@@ -113,21 +113,21 @@
       "id": 1,
       "action": "Template Created",
       "user": "John Smith",
-      "timestamp": "2024-10-01T09:00:00Z",
+      "timestamp": "2025-10-01T09:00:00Z",
       "comments": "Initial COPARN mapping template"
     },
     {
       "id": 2,
       "action": "Rules Modified",
       "user": "Jane Doe",
-      "timestamp": "2024-10-02T14:30:00Z",
+      "timestamp": "2025-10-02T14:30:00Z",
       "comments": "Added mandatory validation for carrier"
     },
     {
       "id": 3,
       "action": "Testing Completed",
       "user": "Test Team",
-      "timestamp": "2024-10-03T11:15:00Z",
+      "timestamp": "2025-10-03T11:15:00Z",
       "comments": "All test cases passed successfully"
     }
   ],
@@ -138,7 +138,7 @@
       "baseTemplate": "EDIFACT COPARN to JSON",
       "customRules": ["Port Code Mapping", "Date Format"],
       "status": "Active",
-      "appliedDate": "2024-09-15T00:00:00Z"
+      "appliedDate": "2025-09-15T00:00:00Z"
     },
     {
       "id": 2,
@@ -146,7 +146,7 @@
       "baseTemplate": "EDIFACT COPARN to JSON",
       "customRules": ["Container Type Override", "Weight Conversion"],
       "status": "Testing",
-      "appliedDate": "2024-10-01T00:00:00Z"
+      "appliedDate": "2025-10-01T00:00:00Z"
     }
   ]
 }

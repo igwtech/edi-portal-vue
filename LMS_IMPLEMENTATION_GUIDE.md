@@ -1,6 +1,6 @@
-# 🎓 DespaQ Learning Management System (LMS) - Complete Guide
+# 🎓 Kontext Learning Management System (LMS) - Complete Guide
 
-**Version 1.0** | Generated: October 2024
+**Version 1.0** | Generated: October 2025
 
 ---
 
@@ -23,7 +23,7 @@
 
 ## Overview
 
-The DespaQ Learning Management System (LMS) is a comprehensive training platform designed to onboard and continuously educate users on the DespaQ EDIC 2.0 EDI processing platform. The system supports:
+The Kontext Learning Management System (LMS) is a comprehensive training platform designed to onboard and continuously educate users on the Kontext EDIC 2.0 EDI processing platform. The system supports:
 
 - **Self-paced learning** with role-based course assignments
 - **Interactive training modules** (videos, documents, labs, quizzes)
@@ -147,9 +147,9 @@ The DespaQ Learning Management System (LMS) is a comprehensive training platform
 
 #### Course Structure
 ```
-Course (e.g., "Introduction to DespaQ EDIC Platform")
+Course (e.g., "Introduction to Kontext EDIC Platform")
 ├── Module 1: Platform Overview
-│   ├── Lesson 1: What is DespaQ EDIC? (Video - 5 min)
+│   ├── Lesson 1: What is Kontext EDIC? (Video - 5 min)
 │   ├── Lesson 2: Key Features Tour (Video - 8 min)
 │   └── Lesson 3: Dashboard Walkthrough (Interactive - 10 min)
 ├── Module 2: Your First Steps
@@ -263,7 +263,7 @@ Course (e.g., "Introduction to DespaQ EDIC Platform")
 #### 1. **Operator** (Frontline Users)
 - **Access**: Learning Portal
 - **Required Training**:
-  - Introduction to DespaQ EDIC Platform (Mandatory)
+  - Introduction to Kontext EDIC Platform (Mandatory)
   - Managing EDI Messages (Mandatory)
 - **Duration**: ~5 hours
 - **Certification**: Basic Operator Certificate
@@ -301,14 +301,14 @@ Course (e.g., "Introduction to DespaQ EDIC Platform")
 
 ### Available Courses
 
-#### Course 1: **Introduction to DespaQ EDIC Platform**
+#### Course 1: **Introduction to Kontext EDIC Platform**
 - **ID**: `course-001`
 - **Duration**: 2 hours
 - **Level**: Beginner
 - **Target Roles**: Operator, Supervisor, Admin
 - **Modules**: 2
 - **Learning Outcomes**:
-  - Understand DespaQ EDIC platform capabilities
+  - Understand Kontext EDIC platform capabilities
   - Navigate the user interface
   - Access key features and dashboards
   - Understand your role in the system
@@ -383,7 +383,7 @@ Course (e.g., "Introduction to DespaQ EDIC Platform")
 ```
 Start Here
     ↓
-Course 1: Introduction to DespaQ EDIC Platform (2h)
+Course 1: Introduction to Kontext EDIC Platform (2h)
     ↓
     ├─→ Quiz: Platform Basics
     ├─→ Certificate: Operator Ready
@@ -447,7 +447,7 @@ Certification Earned ✓
 
 #### Step 1: Access the Learning Portal
 ```
-1. Log into DespaQ portal
+1. Log into Kontext portal
 2. Navigate to main menu
 3. Click "Learning Portal" → Learning Management
 4. Or use route: https://your-portal/learning
@@ -601,7 +601,7 @@ Certificate includes:
 - Course name and ID
 - Completion date
 - Unique certificate ID
-- DespaQ official seal
+- Kontext official seal
 - Digital signature
 ```
 
@@ -615,7 +615,7 @@ Certificate includes:
 ```
 Route: /training-management
 Required: Admin role
-Navigation: Menu → Training Mgmt (Westport admins only)
+Navigation: Menu → Training Mgmt (Wdlnds admins only)
 ```
 
 #### Dashboard Overview
@@ -880,7 +880,7 @@ await mockAPI.getCourses()
   data: [
     {
       id: 'course-001',
-      title: 'Introduction to DespaQ EDIC Platform',
+      title: 'Introduction to Kontext EDIC Platform',
       description: '...',
       targetRoles: ['Operator', 'Supervisor', 'Admin'],
       duration: 2,
@@ -904,10 +904,10 @@ await mockAPI.getUserEnrollments('user-123')
     {
       courseId: 'course-001',
       userId: 'user-123',
-      enrolledDate: '2024-09-15',
+      enrolledDate: '2025-09-15',
       status: 'completed',
       progress: 100,
-      completedDate: '2024-10-01'
+      completedDate: '2025-10-01'
     },
     ...
   ]
@@ -927,7 +927,7 @@ await mockAPI.getUserCertificates('user-123')
       courseId: 'course-001',
       courseName: '...',
       userId: 'user-123',
-      issuedDate: '2024-10-01',
+      issuedDate: '2025-10-01',
       expiryDate: '2025-10-01',
       status: 'valid'
     },
@@ -982,8 +982,8 @@ await mockAPI.getAdminTrainingStats('org-123')
 ```javascript
 // Get audit log with optional filters
 await mockAPI.getTrainingAuditLog({
-  startDate: '2024-01-01',
-  endDate: '2024-12-31',
+  startDate: '2025-01-01',
+  endDate: '2025-12-31',
   courseId: 'course-001'
 })
 
@@ -992,7 +992,7 @@ await mockAPI.getTrainingAuditLog({
   data: [
     {
       id: 'LOG-1',
-      timestamp: '2024-10-05T10:30:00Z',
+      timestamp: '2025-10-05T10:30:00Z',
       userId: 'user-123',
       action: 'enroll',
       courseId: 'course-002',
@@ -1213,8 +1213,8 @@ A: Admin role required, contact system administrator
 ### Contact Support
 
 **For LMS Questions**:
-- Email: lms-support@despaq.com
-- Phone: +1-800-DESPAQ-1
+- Email: lms-support@KontextSystems.com
+- Phone: +1-800-Kontext-1
 - Hours: Monday-Friday 8am-6pm EST
 
 ---
@@ -1241,11 +1241,11 @@ A: Admin role required, contact system administrator
 | Field | Value |
 |-------|-------|
 | **Version** | 1.0 |
-| **Created** | October 2024 |
-| **Last Updated** | October 2024 |
-| **Author** | DespaQ Solutions |
+| **Created** | October 2025 |
+| **Last Updated** | October 2025 |
+| **Author** | Kontext Solutions |
 | **Status** | Complete |
 
 ---
 
-**DespaQ Learning Management System** ©2024 All Rights Reserved.
+**Kontext Learning Management System** ©2025 All Rights Reserved.

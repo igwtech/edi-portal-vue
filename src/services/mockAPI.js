@@ -43,7 +43,7 @@ const mockData = {
       name: "Maersk", 
       status: "Active", 
       subscribed: ["COPARN", "CODECO"], 
-      dateRegistered: "2024-01-15",
+      dateRegistered: "2025-01-15",
       contacts: [
         { name: "John Smith", email: "john.smith@maersk.com", role: "Technical Lead" }
       ]
@@ -53,7 +53,7 @@ const mockData = {
       name: "CMA CGM", 
       status: "Pending Approval", 
       subscribed: ["COARRI"], 
-      dateRegistered: "2024-02-20",
+      dateRegistered: "2025-02-20",
       contacts: [
         { name: "Marie Dubois", email: "marie.dubois@cma-cgm.com", role: "Integration Manager" }
       ]
@@ -66,7 +66,7 @@ const mockData = {
       type: "COPARN", 
       status: "Validated", 
       sla: "OK",
-      timestamp: "2024-10-05T10:30:00Z",
+      timestamp: "2025-10-05T10:30:00Z",
       channel: "FTP",
       size: "2.5KB",
       processingTime: "1.2s"
@@ -77,7 +77,7 @@ const mockData = {
       type: "CODECO", 
       status: "Failed", 
       sla: "At Risk",
-      timestamp: "2024-10-05T11:15:00Z",
+      timestamp: "2025-10-05T11:15:00Z",
       channel: "API",
       size: "3.1KB",
       processingTime: "0.8s",
@@ -190,7 +190,7 @@ export const mockAPI = {
                 firstName: 'John',
                 lastName: 'Doe',
                 username: 'admin',
-                email: 'john.doe@westport.com',
+                email: 'john.doe@Wdlnds.com',
                 role: 'Administrator'
               }
             }
@@ -208,8 +208,8 @@ export const mockAPI = {
     const courses = [
       {
         id: 'course-001',
-        title: 'Introduction to DespaQ EDIC Platform',
-        description: 'Get started with the DespaQ EDIC 2.0 platform. Learn the fundamentals of EDI messaging and the Westport portal.',
+        title: 'Introduction to Kontext EDIC Platform',
+        description: 'Get started with the Kontext EDIC 2.0 platform. Learn the fundamentals of EDI messaging and the Wdlnds portal.',
         targetRoles: ['Operator', 'Supervisor', 'Admin'],
         duration: 2, // hours
         level: 'Beginner',
@@ -218,7 +218,7 @@ export const mockAPI = {
             id: 'module-001-01',
             title: 'Platform Overview',
             lessons: [
-              { id: 'lesson-001-01-01', title: 'What is DespaQ EDIC?', type: 'video', duration: 5 },
+              { id: 'lesson-001-01-01', title: 'What is Kontext EDIC?', type: 'video', duration: 5 },
               { id: 'lesson-001-01-02', title: 'Key Features Tour', type: 'video', duration: 8 },
               { id: 'lesson-001-01-03', title: 'Dashboard Walkthrough', type: 'interactive', duration: 10 }
             ]
@@ -366,26 +366,26 @@ export const mockAPI = {
       {
         courseId: 'course-001',
         userId,
-        enrolledDate: '2024-09-15',
+        enrolledDate: '2025-09-15',
         status: 'completed',
         progress: 100,
-        completedDate: '2024-10-01'
+        completedDate: '2025-10-01'
       },
       {
         courseId: 'course-002',
         userId,
-        enrolledDate: '2024-10-01',
+        enrolledDate: '2025-10-01',
         status: 'in-progress',
         progress: 65,
-        lastAccessedDate: '2024-10-05'
+        lastAccessedDate: '2025-10-05'
       },
       {
         courseId: 'course-003',
         userId,
-        enrolledDate: '2024-09-20',
+        enrolledDate: '2025-09-20',
         status: 'in-progress',
         progress: 40,
-        lastAccessedDate: '2024-10-04'
+        lastAccessedDate: '2025-10-04'
       }
     ]
     return new Promise((resolve) => {
@@ -400,9 +400,9 @@ export const mockAPI = {
         id: 'cert-001',
         certificateId: 'CERT-1725268800000-abc123def456',
         courseId: 'course-001',
-        courseName: 'Introduction to DespaQ EDIC Platform',
+        courseName: 'Introduction to Kontext EDIC Platform',
         userId,
-        issuedDate: '2024-10-01',
+        issuedDate: '2025-10-01',
         expiryDate: '2025-10-01',
         status: 'valid'
       }
@@ -423,14 +423,14 @@ export const mockAPI = {
       averageScore: 87.5,
       complianceStatus: 'On Track',
       courseProgress: [
-        { courseId: 'course-001', title: 'Introduction to DespaQ EDIC Platform', progress: 100 },
+        { courseId: 'course-001', title: 'Introduction to Kontext EDIC Platform', progress: 100 },
         { courseId: 'course-002', title: 'Managing EDI Messages', progress: 65 },
         { courseId: 'course-003', title: 'Using the Real-Time SLA Dashboard', progress: 40 }
       ],
       recentActivity: [
-        { date: '2024-10-05', action: 'Completed module: Your First Steps', courseId: 'course-002' },
-        { date: '2024-10-04', action: 'Scored 92% on SLA Monitoring quiz', courseId: 'course-003' },
-        { date: '2024-10-03', action: 'Enrolled in Configuration Management course', courseId: 'course-005' }
+        { date: '2025-10-05', action: 'Completed module: Your First Steps', courseId: 'course-002' },
+        { date: '2025-10-04', action: 'Scored 92% on SLA Monitoring quiz', courseId: 'course-003' },
+        { date: '2025-10-03', action: 'Enrolled in Configuration Management course', courseId: 'course-005' }
       ]
     }
     return new Promise((resolve) => {
@@ -447,7 +447,7 @@ export const mockAPI = {
       averageScore: 82.3,
       complianceRate: 95.2,
       topCourses: [
-        { courseId: 'course-001', title: 'Introduction to DespaQ EDIC Platform', enrollments: 145 },
+        { courseId: 'course-001', title: 'Introduction to Kontext EDIC Platform', enrollments: 145 },
         { courseId: 'course-002', title: 'Managing EDI Messages', enrollments: 98 },
         { courseId: 'course-003', title: 'Using the Real-Time SLA Dashboard', enrollments: 75 }
       ],
@@ -466,10 +466,10 @@ export const mockAPI = {
   // Get audit log
   async getTrainingAuditLog(filters) {
     const log = [
-      { id: 'LOG-1', timestamp: '2024-10-05T10:30:00Z', userId: 'user-123', action: 'enroll', courseId: 'course-002', details: 'User enrolled in Managing EDI Messages' },
-      { id: 'LOG-2', timestamp: '2024-10-05T09:15:00Z', userId: 'user-123', action: 'module_complete', courseId: 'course-002', moduleId: 'module-002-01', details: 'Module completed: Message Types' },
-      { id: 'LOG-3', timestamp: '2024-10-04T14:45:00Z', userId: 'user-123', action: 'quiz_passed', courseId: 'course-003', quizId: 'quiz-001', score: 92, details: 'Quiz: SLA Monitoring - Score: 92%' },
-      { id: 'LOG-4', timestamp: '2024-10-01T16:20:00Z', userId: 'user-123', action: 'course_completed', courseId: 'course-001', details: 'Course completed and certificate issued' }
+      { id: 'LOG-1', timestamp: '2025-10-05T10:30:00Z', userId: 'user-123', action: 'enroll', courseId: 'course-002', details: 'User enrolled in Managing EDI Messages' },
+      { id: 'LOG-2', timestamp: '2025-10-05T09:15:00Z', userId: 'user-123', action: 'module_complete', courseId: 'course-002', moduleId: 'module-002-01', details: 'Module completed: Message Types' },
+      { id: 'LOG-3', timestamp: '2025-10-04T14:45:00Z', userId: 'user-123', action: 'quiz_passed', courseId: 'course-003', quizId: 'quiz-001', score: 92, details: 'Quiz: SLA Monitoring - Score: 92%' },
+      { id: 'LOG-4', timestamp: '2025-10-01T16:20:00Z', userId: 'user-123', action: 'course_completed', courseId: 'course-001', details: 'Course completed and certificate issued' }
     ]
     return new Promise((resolve) => {
       setTimeout(() => resolve({ data: log }), 300)

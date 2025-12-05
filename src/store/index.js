@@ -15,7 +15,7 @@ export default createStore({
     isAuthenticated: false,
     loading: false,
     appNotifications: [],
-    viewAs: 'westport' // 'westport', 'partner-uat', 'partner-live'
+    viewAs: 'Wdlnds' // 'Wdlnds', 'partner-uat', 'partner-live'
   },
   getters: {
     userProfile: (state) => state.user.profile,

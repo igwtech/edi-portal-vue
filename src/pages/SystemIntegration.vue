@@ -20,7 +20,7 @@
           <header class="card-header has-background-info-light">
             <p class="card-header-title">
               <font-awesome-icon icon="project-diagram" class="mr-2" />
-              DespaQ EDIC 2.0 Integration Topology
+              Kontext EDIC 2.0 Integration Topology
             </p>
           </header>
           <div class="card-content">
@@ -119,7 +119,7 @@
                   type="text"
                   class="input is-small"
                   v-model="systemTargets.opus.endpoint"
-                  placeholder="https://opus.westport.io/api/v1/messages"
+                  placeholder="https://opus.Wdlnds.io/api/v1/messages"
                 />
               </div>
             </div>
@@ -175,7 +175,7 @@
                   type="text"
                   class="input is-small"
                   v-model="systemTargets.scss.endpoint"
-                  placeholder="https://scss.westport.io/api/v1/messages"
+                  placeholder="https://scss.Wdlnds.io/api/v1/messages"
                 />
               </div>
             </div>
@@ -231,7 +231,7 @@
                   type="text"
                   class="input is-small"
                   v-model="systemTargets.etp.wsUrl"
-                  placeholder="https://etp3.westport.io/ws/messages"
+                  placeholder="https://etp3.Wdlnds.io/ws/messages"
                 />
               </div>
             </div>
@@ -480,19 +480,19 @@ export default {
       systemTargets: {
         opus: {
           enabled: false,
-          endpoint: 'https://opus.westport.io/api/v1/messages',
+          endpoint: 'https://opus.Wdlnds.io/api/v1/messages',
           apiKey: '',
           systemId: ''
         },
         scss: {
           enabled: false,
-          endpoint: 'https://scss.westport.io/api/v1/messages',
+          endpoint: 'https://scss.Wdlnds.io/api/v1/messages',
           apiKey: '',
           facilityCode: ''
         },
         etp: {
           enabled: false,
-          wsUrl: 'https://etp3.westport.io/ws/messages',
+          wsUrl: 'https://etp3.Wdlnds.io/ws/messages',
           username: '',
           password: ''
         },
@@ -612,75 +612,13 @@ export default {
 </script>
 
 <style scoped>
-.button.is-success {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-success:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-success .icon {
-  color: white !important;
-}
-
-.button.is-info {
-  background-color: #082b3f !important;
-  border-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-info:hover {
-  background-color: #0a3a52 !important;
-  border-color: #0a3a52 !important;
-}
-
-.button.is-info .icon {
-  color: white !important;
-}
-
-.tag.is-info {
-  background-color: #082b3f !important;
-  color: white !important;
-}
-
-.button.is-warning {
-  background-color: #ffdd57 !important;
-  border-color: #ffdd57 !important;
-  color: #363636 !important;
-}
-
-.button.is-warning:hover {
-  background-color: #ffd93d !important;
-  border-color: #ffd93d !important;
-}
-
-.button.is-warning .icon {
-  color: #363636 !important;
-}
-
-.tag.is-warning {
-  background-color: #ffdd57 !important;
-  color: #363636 !important;
-}
-
-.has-background-warning-light {
-  background-color: #fffbeb !important;
-}
-
-.has-background-info-light {
-  background-color: #e8f4f8 !important;
-}
-
 .system-integration {
   padding: 1.5rem;
 }
 
 .card {
   transition: all 0.3s ease;
+  height: 100%;
 }
 
 .card:hover {

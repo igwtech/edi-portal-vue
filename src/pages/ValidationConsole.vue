@@ -745,7 +745,7 @@ export default {
           id: 3,
           name: 'Business Rules Engine',
           icon: 'cogs',
-          description: 'Westport-specific business logic',
+          description: 'Wdlnds-specific business logic',
           status: 'Green',
           processed: 1923,
           errors: 8,
@@ -794,7 +794,7 @@ export default {
       // Real-time processing messages
       realTimeMessages: [
         {
-          id: 'MSG-20241005-001',
+          id: 'MSG-20251005-001',
           partner: 'Maersk Line',
           type: 'COPARN',
           validationStage: 'Business Rules',
@@ -802,7 +802,7 @@ export default {
           elapsedTime: 187
         },
         {
-          id: 'MSG-20241005-002',
+          id: 'MSG-20251005-002',
           partner: 'CMA CGM',
           type: 'CODECO',
           validationStage: 'Schema Check',
@@ -810,7 +810,7 @@ export default {
           elapsedTime: 45
         },
         {
-          id: 'MSG-20241005-003',
+          id: 'MSG-20251005-003',
           partner: 'OOCL',
           type: 'BAPLIE',
           validationStage: 'Final Approval',
@@ -868,7 +868,7 @@ export default {
             {
               id: 1,
               name: 'SCN Existence Check',
-              description: 'Verify Service Contract Number exists in Westport systems',
+              description: 'Verify Service Contract Number exists in Wdlnds systems',
               active: true
             },
             {
@@ -937,7 +937,7 @@ export default {
           requirement: 'Data Encryption',
           implementation: 'AES-256 encryption for all messages',
           status: 'Compliant',
-          lastAudit: '2024-09-15T00:00:00Z'
+          lastAudit: '2025-09-15T00:00:00Z'
         },
         {
           id: 2,
@@ -945,7 +945,7 @@ export default {
           requirement: 'Data Retention',
           implementation: 'Automated deletion after 7 years',
           status: 'Compliant',
-          lastAudit: '2024-09-20T00:00:00Z'
+          lastAudit: '2025-09-20T00:00:00Z'
         },
         {
           id: 3,
@@ -953,7 +953,7 @@ export default {
           requirement: 'Audit Trail',
           implementation: 'Complete transaction logging',
           status: 'Compliant',
-          lastAudit: '2024-09-10T00:00:00Z'
+          lastAudit: '2025-09-10T00:00:00Z'
         },
         {
           id: 4,
@@ -961,7 +961,7 @@ export default {
           requirement: 'Payment Data Security',
           implementation: 'Tokenization and secure transmission',
           status: 'Review Required',
-          lastAudit: '2024-08-30T00:00:00Z'
+          lastAudit: '2025-08-30T00:00:00Z'
         }
       ],
 
@@ -982,7 +982,7 @@ export default {
           type: 'Business Rule',
           priority: 'High',
           submittedBy: 'John Smith',
-          submittedDate: '2024-10-03T00:00:00Z',
+          submittedDate: '2025-10-03T00:00:00Z',
           changes: [
             'Add regex pattern for new SCN format',
             'Update validation error messages',
@@ -996,7 +996,7 @@ export default {
           type: 'Schema Update',
           priority: 'Medium',
           submittedBy: 'Jane Doe',
-          submittedDate: '2024-10-02T00:00:00Z',
+          submittedDate: '2025-10-02T00:00:00Z',
           changes: [
             'Import D04A MIG definitions',
             'Update validation schemas',
@@ -1009,33 +1009,33 @@ export default {
       currentErrors: [
         {
           id: 1,
-          messageId: 'MSG-20241005-ERR-001',
+          messageId: 'MSG-20251005-ERR-001',
           partner: 'Maersk Line',
           errorType: 'Schema Validation',
           errorMessage: 'Missing mandatory segment NAD+CZ',
-          failedAt: '2024-10-05T09:15:00Z',
+          failedAt: '2025-10-05T09:15:00Z',
           retryCount: 2,
           maxRetries: 3,
           slaStatus: 'Within SLA'
         },
         {
           id: 2,
-          messageId: 'MSG-20241005-ERR-002',
+          messageId: 'MSG-20251005-ERR-002',
           partner: 'CMA CGM',
           errorType: 'Business Rule',
           errorMessage: 'SCN not found in system',
-          failedAt: '2024-10-05T09:10:00Z',
+          failedAt: '2025-10-05T09:10:00Z',
           retryCount: 1,
           maxRetries: 3,
           slaStatus: 'At Risk'
         },
         {
           id: 3,
-          messageId: 'MSG-20241005-ERR-003',
+          messageId: 'MSG-20251005-ERR-003',
           partner: 'OOCL',
           errorType: 'Field Length',
           errorMessage: 'Container number exceeds 11 characters',
-          failedAt: '2024-10-05T09:05:00Z',
+          failedAt: '2025-10-05T09:05:00Z',
           retryCount: 0,
           maxRetries: 3,
           slaStatus: 'Breached'
@@ -1050,15 +1050,15 @@ export default {
           subject: 'Validation Error: Missing Mandatory Segment',
           type: 'error',
           status: 'Delivered',
-          sentAt: '2024-10-05T09:16:00Z'
+          sentAt: '2025-10-05T09:16:00Z'
         },
         {
           id: 2,
-          recipient: 'admin@westport.com',
+          recipient: 'admin@Wdlnds.com',
           subject: 'SLA Alert: Processing Time Exceeded',
           type: 'warning',
           status: 'Delivered',
-          sentAt: '2024-10-05T09:12:00Z'
+          sentAt: '2025-10-05T09:12:00Z'
         },
         {
           id: 3,
@@ -1066,7 +1066,7 @@ export default {
           subject: 'Business Rule Violation: Invalid SCN',
           type: 'error',
           status: 'Pending',
-          sentAt: '2024-10-05T09:11:00Z'
+          sentAt: '2025-10-05T09:11:00Z'
         }
       ],
 
@@ -1085,14 +1085,14 @@ export default {
           metric: 'Processing Time',
           message: 'Average processing time approaching SLA limit',
           severity: 'warning',
-          timestamp: '2024-10-05T09:20:00Z'
+          timestamp: '2025-10-05T09:20:00Z'
         },
         {
           id: 2,
           metric: 'Error Queue',
           message: '3 messages exceeded maximum retry count',
           severity: 'critical',
-          timestamp: '2024-10-05T09:18:00Z'
+          timestamp: '2025-10-05T09:18:00Z'
         }
       ]
     }

@@ -5,7 +5,7 @@
         <div class="card">
           <div class="card-content">
             <div class="has-text-centered mb-6">
-              <h1 class="title is-3">Westport EDI Portal</h1>
+              <h1 class="title is-3">Wdlnds EDI Portal</h1>
               <p class="subtitle is-6">Please sign in to continue</p>
             </div>
           
@@ -46,8 +46,7 @@
               <div class="control">
                 <button 
                   type="submit" 
-                  class="button is-fullwidth"
-                  style="background-color: #082b3f; border-color: #082b3f; color: white;"
+                  class="button is-primary is-fullwidth is-stripe"
                   :class="{ 'is-loading': $store.state.loading }"
                   :disabled="$store.state.loading"
                 >
@@ -71,7 +70,7 @@
           
           <div class="has-text-centered">
             <p class="is-size-7 mb-3">New Trading Partner?</p>
-            <router-link to="/register" class="button is-fullwidth" style="background-color: #ffdd57; border-color: #ffdd57; color: #0a1821; font-weight: 600;">
+            <router-link to="/register" class="button is-fullwidth is-outlined is-info">
               <span class="icon">
                 <font-awesome-icon icon="user-plus" />
               </span>
@@ -116,78 +115,58 @@ export default {
 <style scoped>
 .login-wrapper {
   position: fixed;
-  top: 52px;
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   width: 100vw;
-  height: calc(100vh - 100px);
+  height: 100vh;
   overflow: hidden;
+  z-index: 1000; /* Ensure it sits on top if necessary */
+  background-color: #f7f9fc;
 }
 
 .login-container {
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding-top: 200px;
-  background-image: linear-gradient(135deg, rgba(8, 43, 63, 0.75) 0%, rgba(10, 58, 82, 0.75) 100%), 
-                    url('@/assets/image.png');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  overflow: hidden;
+  background: radial-gradient(circle at 50% 0, rgba(99, 91, 255, 0.1), rgba(255, 255, 255, 0));
 }
 
 .login-card {
   width: 100%;
-  max-width: 400px;
-  margin: 2rem;
+  max-width: 420px;
+  margin: 1rem;
 }
 
 .card {
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
   border-radius: 8px;
+  border: none;
 }
 
 .card-content {
-  padding: 2.5rem;
+  padding: 3rem;
 }
 
 .title {
-  color: #082b3f;
+  color: #32325d;
   font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 .subtitle {
-  color: #0a3a52;
-}
-
-.button {
-  transition: all 0.3s ease;
-  font-weight: 600;
-}
-
-.button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(8, 43, 63, 0.3);
+  color: #6b7c93;
 }
 
 .label {
-  color: #0a1821;
-  font-weight: 600;
+  color: #6b7c93;
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
 }
 
-.input:focus {
-  border-color: #082b3f;
-  box-shadow: 0 0 0 0.125em rgba(8, 43, 63, 0.25);
-}
-
-.notification.is-danger {
-  background-color: #fde7e7;
-  border-left: 4px solid #f14668;
-  color: #721c24;
-}
 </style>

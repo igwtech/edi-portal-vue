@@ -269,7 +269,7 @@ export default {
       quizCorrect: 0,
       completedLabTasks: [],
       labTasks: [
-        'Log in to the DespaQ EDIC platform',
+        'Log in to the Kontext EDIC platform',
         'Navigate to the Dashboard',
         'Upload a sample message',
         'Review the validation results'
@@ -288,11 +288,11 @@ export default {
           options: ['Service Level Agreement', 'System Load Analysis', 'Safety Labor Authorization', 'Shipping Line Association']
         },
         {
-          text: 'How can you escalate a delayed message in DespaQ?',
+          text: 'How can you escalate a delayed message in Kontext?',
           options: ['Through email', 'In the SLA Dashboard', 'By calling support', 'Manual reprocessing only']
         },
         {
-          text: 'What is the recommended minimum password length for DespaQ accounts?',
+          text: 'What is the recommended minimum password length for Kontext accounts?',
           options: ['6 characters', '8 characters', '12 characters', '16 characters']
         }
       ]
@@ -425,9 +425,9 @@ export default {
 
     getLessonContent(lessonId) {
       const contentMap = {
-        'lesson-001-01-01': 'DespaQ EDIC 2.0 is a comprehensive EDI processing platform designed for port operations, shipping lines, and logistics companies. It streamlines message handling, validation, and processing across multiple channels.',
+        'lesson-001-01-01': 'Kontext EDIC 2.0 is a comprehensive EDI processing platform designed for port operations, shipping lines, and logistics companies. It streamlines message handling, validation, and processing across multiple channels.',
         'lesson-001-01-02': 'Key features include: Real-time message processing, Multi-channel ingestion (FTP, API, Email, Database), Visual mapping engine, SLA monitoring and alerts, Comprehensive audit trails, and Role-based access control.',
-        'default': 'This lesson provides important information about using the DespaQ EDIC platform effectively. Pay close attention to all details and complete the activities to reinforce your learning.'
+        'default': 'This lesson provides important information about using the Kontext EDIC platform effectively. Pay close attention to all details and complete the activities to reinforce your learning.'
       }
       return contentMap[lessonId] || contentMap['default']
     },

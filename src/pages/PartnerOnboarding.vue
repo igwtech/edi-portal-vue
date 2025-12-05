@@ -3,7 +3,7 @@
     <nav class="breadcrumb mt-5" aria-label="breadcrumbs">
       <ul>
         <li><router-link to="/dashboard">Dashboard</router-link></li>
-        <li class="is-active"><router-link to="/partners" aria-current="true">DespaQ Partner Portal</router-link></li>
+        <li class="is-active"><router-link to="/partners" aria-current="true">Kontext Partner Portal</router-link></li>
       </ul>
     </nav>
 
@@ -12,7 +12,7 @@
         <div class="level">
           <div class="level-left">
             <div class="level-item">
-              <h1 class="title">DespaQ Partner Portal</h1>
+              <h1 class="title">Kontext Partner Portal</h1>
             </div>
           </div>
           <div class="level-right">
@@ -1580,7 +1580,7 @@ export default {
             goLiveRequests[index].status = 'Approved'
             goLiveRequests[index].approvalDate = new Date().toISOString()
             goLiveRequests[index].approvalNotes = this.goLiveResponse
-            goLiveRequests[index].adminEmail = this.$store.state.user.profile?.email || 'admin@westport.io'
+            goLiveRequests[index].adminEmail = this.$store.state.user.profile?.email || 'admin@Wdlnds.io'
 
             // Create or update partner status to Active (Production)
             const partner = this.partners.find(p => p.name === this.selectedGoLiveRequest.partnerName)

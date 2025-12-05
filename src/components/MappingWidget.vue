@@ -320,7 +320,7 @@
           </div>
         </div>
 
-        <!-- Right Panel: Westport Required Fields -->
+        <!-- Right Panel: Wdlnds Required Fields -->
         <div class="mapping-panel target-panel" ref="targetPanel">
         <div class="panel-header">
           <p class="heading is-size-6 mb-0">

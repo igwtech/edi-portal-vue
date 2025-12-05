@@ -1,27 +1,27 @@
 <template>
   <div id="wrapper">
-    <nav class="navbar is-dark is-fixed-top">
+    <nav class="navbar is-fixed-top">
       <div class="navbar-brand">
-        <router-link to="/" class="navbar-item has-text-white">
-          <strong>Westport EDI Portal</strong>
+        <router-link to="/" class="navbar-item has-text-blurple">
+          <strong>Wdlnds EDI Portal</strong>
         </router-link>
       </div>
       <div class="navbar-menu has-text-centered">
         <div class="navbar-start has-text-centered">
           <template v-if="$store.state.isAuthenticated">
-            <span class="navbar-item has-text-white has-text-centered">
+            <span class="navbar-item has-text-centered">
               Welcome back, {{ userProfile.firstName }} {{ userProfile.lastName }}!
             </span>
             <!-- View As Dropdown -->
             <div class="navbar-item has-dropdown is-hoverable ml-5">
-              <a class="navbar-link has-text-white">
+              <a class="navbar-link">
                 <font-awesome-icon icon="eye" class="mr-2"></font-awesome-icon>
                 View As: <strong>{{ viewAsRole }}</strong>
               </a>
               <div class="navbar-dropdown is-left">
-                <a class="navbar-item" :class="{ 'is-active': currentViewAs === 'westport' }" @click="switchViewAs('westport')">
+                <a class="navbar-item" :class="{ 'is-active': currentViewAs === 'Wdlnds' }" @click="switchViewAs('Wdlnds')">
                   <font-awesome-icon icon="building" class="mr-2"></font-awesome-icon>
-                  Westport (Admin)
+                  Wdlnds (Admin)
                 </a>
                 <a class="navbar-item" :class="{ 'is-active': currentViewAs === 'partner-uat' }" @click="switchViewAs('partner-uat')">
                   <font-awesome-icon icon="flask" class="mr-2"></font-awesome-icon>
@@ -43,23 +43,23 @@
                 <span v-if="unreadCount > 0" class="badge-counter">{{ unreadCount }}</span>
               </button>
             </div>
-            <router-link to="/profile" class="navbar-item has-text-white pr-5">
+            <router-link to="/profile" class="navbar-item pr-5">
               <font-awesome-icon icon="user" class="icon is-small mr-2"></font-awesome-icon>
               My Profile
             </router-link>
           </template>
           <template v-else>
             <div class="navbar-item">
-              <p>support@despaq.com</p>
+              <p>support@KontextSystems.com</p>
             </div>
           </template>
         </div>
       </div>
     </nav>
 
-    <aside v-if="$store.state.isAuthenticated" class="menu" style="margin-top: 52px;">
+    <aside v-if="$store.state.isAuthenticated" class="menu">
       <div class="menu-header">
-        <img :src="logoUrl" alt="Westport Logo" class="menu-logo">
+        <img :src="logoUrl" alt="Wdlnds Logo" class="menu-logo">
         <p class="menu-role-indicator" :class="'role-' + currentViewAs">
           {{ viewAsRole }}
         </p>
@@ -72,8 +72,8 @@
           </router-link>
         </li>
 
-        <!-- Partners - Westport only -->
-        <li v-if="currentViewAs === 'westport'">
+        <!-- Partners - Wdlnds only -->
+        <li v-if="currentViewAs === 'Wdlnds'">
           <router-link to="/partners" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="users" class="icon is-small"></font-awesome-icon> Partners
           </router-link>
@@ -89,7 +89,7 @@
 
 
         <!-- Message Ingestion (Transactions for Partner LIVE) -->
-        <li v-if="currentViewAs === 'westport' || currentViewAs === 'partner-live'">
+        <li v-if="currentViewAs === 'Wdlnds' || currentViewAs === 'partner-live'">
           <router-link to="/ingestion" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="upload" class="icon is-small"></font-awesome-icon> 
             {{ currentViewAs === 'partner-live' ? 'Transactions' : 'Message Ingestion' }}
@@ -103,28 +103,28 @@
           </router-link>
         </li>
 
-        <!-- Validation Console - Westport only -->
-        <li v-if="currentViewAs === 'westport'">
+        <!-- Validation Console - Wdlnds only -->
+        <li v-if="currentViewAs === 'Wdlnds'">
           <router-link to="/validation" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="check-circle" class="icon is-small"></font-awesome-icon> Validation Console
           </router-link>
         </li>
 
-        <!-- SLA Monitor - Westport only -->
-        <li v-if="currentViewAs === 'westport'">
+        <!-- SLA Monitor - Wdlnds only -->
+        <li v-if="currentViewAs === 'Wdlnds'">
           <router-link to="/sla-monitor" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="chart-line" class="icon is-small"></font-awesome-icon> SLA Monitor
           </router-link>
         </li>
 
-        <!-- Governance & Audit - Westport only -->
-        <li v-if="currentViewAs === 'westport'">
+        <!-- Governance & Audit - Wdlnds only -->
+        <li v-if="currentViewAs === 'Wdlnds'">
           <router-link to="/governance" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="file-alt" class="icon is-small"></font-awesome-icon> Governance & Audit
           </router-link>
         </li>
 
-        <!-- Reporting - Westport only -->
+        <!-- Reporting - Wdlnds only -->
 
         <!-- Adapter Configs - All roles -->
         <li>
@@ -165,8 +165,8 @@
           </router-link>
         </li>
 
-        <!-- Training Management - Westport (Admin) only -->
-        <li v-if="currentViewAs === 'westport'">
+        <!-- Training Management - Wdlnds (Admin) only -->
+        <li v-if="currentViewAs === 'Wdlnds'">
           <router-link to="/training-management" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="chart-bar" class="icon is-small"></font-awesome-icon> Training Mgmt
           </router-link>
@@ -179,15 +179,15 @@
           </router-link>
         </li>
 
-        <!-- AI Assistant - Westport only -->
-        <li v-if="currentViewAs === 'westport'">
+        <!-- AI Assistant - Wdlnds only -->
+        <li v-if="currentViewAs === 'Wdlnds'">
           <router-link to="/ai-assistant" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="robot" class="icon is-small"></font-awesome-icon> AI Assistant
           </router-link>
         </li>
 
-                <!-- Self Test - Westport only -->
-        <li v-if="currentViewAs === 'westport'">
+                <!-- Self Test - Wdlnds only -->
+        <li v-if="currentViewAs === 'Wdlnds'">
           <router-link to="/self-test" class="menu-item" active-class="is-active">
             <font-awesome-icon icon="flask" class="icon is-small"></font-awesome-icon> Self Test
           </router-link>
@@ -214,8 +214,8 @@
       <section class="section">
         <router-view />
       </section>
-      <footer class="footer has-background-light">
-        <p class="has-text-centered">www.westport.com | Copyright (c) 2024</p>
+      <footer class="footer">
+        <p class="has-text-centered">www.Wdlnds.com | Copyright (c) 2025</p>
       </footer>
     </main>
 
@@ -227,7 +227,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 import NotificationsPanel from './components/NotificationsPanel.vue'
-import logo from './assets/Logo_DespaQ.png'
+import logo from './assets/Logo_Wdlnds.svg'
 
 export default {
   name: 'App',
@@ -254,11 +254,11 @@ export default {
     },
     viewAsRole() {
       const roles = {
-        'westport': 'Westport (Admin)',
+        'Wdlnds': 'Wdlnds (Admin)',
         'partner-uat': 'Partner (UAT)',
         'partner-live': 'Partner (LIVE)'
       }
-      return roles[this.currentViewAs] || 'Westport (Admin)'
+      return roles[this.currentViewAs] || 'Wdlnds (Admin)'
     }
   },
   methods: {
@@ -290,258 +290,5 @@ export default {
 </script>
 
 <style lang="scss">
-@use '../node_modules/bulma' as *;
-
-#wrapper {
-  display: flex;
-  min-height: 100vh;
-
-  nav.navbar {
-    z-index: 100;
-    width: 100%;
-    background-color: #0a1821;
-  }
-
-  nav.navbar .navbar-item:hover {
-    background-color: #0a3954;
-  }
-
-  nav.navbar .button {
-    position: relative;
-    border: none;
-    
-    &:hover {
-      background-color: #0a3954;
-    }
-  }
-
-  nav.navbar .navbar-dropdown {
-    background-color: #0a1821;
-    border: 1px solid #0a3954;
-    min-width: 200px;
-  }
-
-  nav.navbar .navbar-dropdown .navbar-item {
-    color: #fff !important;
-    background-color: #0a1821 !important;
-    display: block;
-    padding: 0.75rem 1.5rem;
-    white-space: nowrap;
-    
-    &:hover {
-      background-color: #0a3954 !important;
-      color: #fff !important;
-    }
-    
-    &.is-active {
-      background-color: #3273dc !important;
-      color: #fff !important;
-    }
-  }
-
-  .badge-counter {
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    background-color: #f14668;
-    color: white;
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
-    font-weight: bold;
-  }
-
-  aside.menu {
-    background-color: #082B3F;
-    color: #fff;
-    width: 240px;
-    height: calc(100vh - 52px);
-    position: fixed;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-
-    .menu-header {
-      padding: 1rem;
-      text-align: center;
-    }
-
-    .menu-logo {
-      max-width: 150px;
-    }
-
-    .menu-role-indicator {
-      margin-top: 0.5rem;
-      font-size: 0.75rem;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-      font-weight: bold;
-      display: inline-block;
-      
-      &.role-westport {
-        background-color: #dc3545;
-        color: white;
-      }
-      
-      &.role-partner-uat {
-        background-color: #ffc107;
-        color: #000;
-      }
-      
-      &.role-partner-live {
-        background-color: #28a745;
-        color: white;
-      }
-    }
-
-    .menu-list {
-      padding-top: 0;
-    }
-
-    .menu-item {
-      padding: 0.5rem 1.5rem;
-      color: #fff;
-      background-color: transparent;
-      border-radius: 0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      position: relative;
-
-      &:hover {
-        background-color: #0a3954;
-        color: #fff;
-      }
-    }
-
-    .menu-badge {
-      background-color: #f14668;
-      color: white;
-      border-radius: 50%;
-      width: 24px;
-      height: 24px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: bold;
-      margin-left: auto;
-    }
-
-    .is-active {
-      background-color: #0a3954;
-      color: #fff;
-      border-radius: 0;
-    }
-
-    .icon {
-      margin-right: 0.5rem;
-      font-size: 0.8rem;
-    }
-
-    ul {
-      padding-left: 0;
-      background-color: transparent;
-    }
-
-    .menu-footer {
-      margin-top: auto;
-      padding: 1rem;
-      text-align: center;
-
-      .footer-separator {
-        border-color: #fff;
-      }
-
-      .footer-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.5rem 0;
-      }
-
-      .footer-logout {
-        color: #fff;
-        cursor: pointer;
-
-        &:hover {
-          color: #ff0000;
-        }
-      }
-    }
-  }
-
-  .main-content {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    margin-left: 240px;
-
-    .section {
-      flex-grow: 1;
-    }
-
-    .footer {
-      margin-top: auto;
-      width: 100%;
-      text-align: center;
-      background-color: #f5f5f5;
-      padding: 1rem;
-    }
-  }
-
-  .main-content-centered {
-    margin-left: 0;
-    margin-right: 0;
-    max-width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-}
-
-// Status color utilities
-.status-success {
-  color: #48c774;
-}
-
-.status-warning {
-  color: #ffdd57;
-}
-
-.status-danger {
-  color: #f14668;
-}
-
-.badge {
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: bold;
-  text-transform: uppercase;
-
-  &.is-success {
-    background-color: #48c774;
-    color: white;
-  }
-
-  &.is-warning {
-    background-color: #ffdd57;
-    color: #363636;
-  }
-
-  &.is-danger {
-    background-color: #f14668;
-    color: white;
-  }
-
-  &.is-info {
-    background-color: #3298dc;
-    color: white;
-  }
-}
+// Styles are now managed in src/assets/scss/main.scss and _layout.scss
 </style>

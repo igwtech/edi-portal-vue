@@ -109,7 +109,7 @@
             </p>
           </div>
           <div class="card-content is-size-7">
-            <p class="mb-3"><strong>Objective:</strong> Verify ability to receive status/acknowledgment messages from Westport.</p>
+            <p class="mb-3"><strong>Objective:</strong> Verify ability to receive status/acknowledgment messages from Wdlnds.</p>
             <p class="mb-3"><strong>Validation:</strong> Status message successfully parsed and stored.</p>
             <button 
               @click="runTestScenario('statusMessage')"
@@ -426,7 +426,7 @@
             to promote your account to production.
           </p>
           <p class="mt-3">
-            An approval request will be sent to the Westport administration team. They will review your mapping 
+            An approval request will be sent to the Wdlnds administration team. They will review your mapping 
             configurations, test results, and contact you if any clarifications are needed.
           </p>
         </div>
@@ -686,7 +686,7 @@ export default {
         this.sendGoLiveNotificationEmail(goLiveData)
 
         // Show success message
-        alert('✅ Go-Live request submitted successfully!\n\nThe Westport admin team will review your request and contact you within 24-48 hours.')
+        alert('✅ Go-Live request submitted successfully!\n\nThe Wdlnds admin team will review your request and contact you within 24-48 hours.')
         
         this.showGoLiveModal = false
         this.goLiveRequest = { comments: '', attachmentName: null, attachmentData: null }
@@ -704,7 +704,7 @@ export default {
       // Simulate sending notification email to admin
       console.log('📧 Notification email sent to admin:', goLiveData)
       const adminEmail = {
-        to: 'admin@westport.io',
+        to: 'admin@Wdlnds.io',
         subject: `New Go-Live Request: ${goLiveData.partnerName}`,
         template: 'go_live_request',
         data: {
